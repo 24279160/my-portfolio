@@ -40,7 +40,7 @@ export default function Home(){
  <div className="text">
  <div className="over positioning">{t('產品規劃與專案管理作品集','Product & Project Management Portfolio')}</div>
  <div className="hello"><Greeting /></div>
- <p className="intro-summary">{en?<>I’m Ren Hao Zheng, a <strong>project manager</strong> looking for my next role. I have about three years of experience in product planning and project management, with a focus on cross-team coordination and scheduling. At Reallusion, I managed <strong>3 to 5 projects</strong> at a time. Each cost over <strong>NT$1 million</strong> to develop and produce.</>:<>我是鄭人豪，目前尋找<strong>專案經理</strong>職缺。具備約 3 年產品規劃與專案管理經驗，擅長跨部門協調與時程安排。在甲尚，我曾同時管理 <strong>3 至 5 個專案</strong>，每案開發及製作成本均逾<strong>新台幣 100 萬元</strong>。</>}</p>
+ <p className="intro-summary">{en?<>I’m Ren Hao Zheng. I have about three years of experience in product planning and project management and a background in <strong>UI/UX design</strong>. I bring requirements together, coordinate across teams and plan project schedules. At Reallusion, I managed <strong>3 to 5 projects</strong> at a time. Each cost over <strong>NT$1 million</strong> to develop and produce.</>:<>我是鄭人豪，具備約 3 年產品規劃與專案管理經驗，擁有 <strong>UI／UX 設計背景</strong>，擅長需求整合、跨部門協調與時程安排。在甲尚，我曾同時管理 <strong>3 至 5 個專案</strong>，每案開發及製作成本均逾<strong>新台幣 100 萬元</strong>。</>}</p>
  <ul className="intro-projects" aria-label={t('代表專案','Project highlights')}>
   <li>
    <strong><a href={en?'/en/xr/':'/xr/'}>{t('XR 警政訓練系統','Police XR')}</a></strong>
