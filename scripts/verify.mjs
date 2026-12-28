@@ -78,7 +78,7 @@ for(const id of ['home','en']){
  for(const [,name,card] of cards){
   assert.equal((card.match(/<a /g)||[]).length,1,name+' whole card link')
   const link=card.split('</a>')[0]
-  assert(link.includes('<img ')&&link.includes('<h3 ')&&link.includes('work-meta')&&link.includes('<ul>')&&link.includes('action-arrow')&&!link.includes('read-specific'))
+  assert((name==='job'?link.includes('id="cover-bg"')&&link.includes('id="cover-preview-bg"'):link.includes('<img '))&&link.includes('<h3 ')&&link.includes('work-meta')&&link.includes('<ul>')&&link.includes('action-arrow')&&!link.includes('read-specific'))
  }
  assert(get(id).includes('href="#pass-demo"'))
  assert(get(id).includes(id==='en'?'Product &amp; Project Management Portfolio':'產品規劃與專案管理作品集'))
@@ -104,15 +104,15 @@ for(const id of ['home','en']){
 assert(!get('home').includes('AI 情境示意')&&!get('home').includes('專案交付'))
 assert(!get('home').includes('其他作品'))
 
-for(const text of ['回歸檢查','從收藏選擇目標職缺','暫選 B 後取消','保留已選履歷與職缺','365 天','模擬送出','2026.05 – 2026.08'])assert(get('job').includes(text),text)
-for(const id of ['interactive','interactive2','checkA','checkB','change','expire','retry','page-home','page-resume','page-apply','later','fromApply'])assert(page('job').ids.includes(id),'Missing 1111 control '+id)
+for(const text of ['回歸檢查','從收藏選擇目標職缺','暫選 B 後取消','保留已選履歷與職缺','365 天','選擇職缺','2026.05 – 2026.08'])assert(get('job').includes(text),text)
+for(const id of ['interactive','interactive2','checkA','checkB','change','again2','retry','page-home','page-resume','page-apply','later','fromApply'])assert(page('job').ids.includes(id),'Missing 1111 control '+id)
 assert.equal(get('job').match(/重設情境/g)?.length,2)
 assert(get('xr').includes('AI 情境示意'))
 const controls={
  xr:['xr-play-use-0','xr-play-impact-0','xr-preview','xr-start','xr-next','xr-load-1','xr-edit','xr-prepare-reset','xr-download','xr-report-reset','xr-student-0','xr-student-1','xr-student-2','xr-tool-0','xr-tool-1','xr-tool-2','xr-tool-3','xr-use-0','xr-use-1','xr-impact-0','xr-range-0','xr-range-1','xr-zoom-0','xr-zoom-1'],
  bus:['bp-tour','bp-reset','bp-scene0','bp-scene1','bp-scene2','bp-search','bp-edit','bp-g0','bp-g1','bp-g2'],
  actor:['offer-explain','offer-editor','theme-browser'],
- job:['interactive','interactive2','checkA','checkB','change','expire','retry','page-home','page-resume','page-apply','later']
+ job:['interactive','interactive2','checkA','checkB','change','again2','retry','page-home','page-resume','page-apply','later']
 }
 for(const [key,list] of Object.entries(controls))for(const lang of [false,true]){
  const id=localeKey(key,lang)
@@ -155,7 +155,7 @@ for(const text of ['測試版','修訂版','尚未複測','未上線','href="/#c
 expectImages('store',['wirefight.jpg','wireswat.jpg','wireexplosion.jpg'])
 expectImages('xr',['xrsetup.jpg','xrgroup.jpg','xrreport.jpg','xrcheck.jpg','xrchange.jpg'])
 expectImages('bus',['bushomeold.png','bushomenew.png','busbefore.jpg','buscards.jpg'])
-expectImages('job',['resume.webp','advice.webp'])
+assert(page('job').ids.includes('lead-bg') && page('home').ids.includes('cover-bg'))
 expectImages('actor',['offerwinter.jpg','offergift.jpg','offerthree.png','offerlicense.jpg','offerpage.jpg','actorcore.jpg','search.jpg','motionresults.jpg','themehome.jpg','themetags.jpg','themeresult.jpg'])
 
 // Alternate states, such as the revised Bus+ card, appear only after a click.
@@ -190,7 +190,7 @@ for(const en of [false,true]){
  const home=localeKey('home',en)
  const flow=localeKey('workflow',en)
 
- assert(get(home).includes('class="phone-pair"'))
+ assert(get(home).includes('id="cover-preview-display"'))
  assert(page(flow).ids.includes('review'))
  assert(!pages[localeKey('about',en)])
  assert(get(home).includes(en?'10,000':'1 萬次'))

@@ -16,10 +16,10 @@ export default function Home(){
  const workflow=en?'/en/workflow/':'/workflow/'
  const jobs=[
   ['2026.05 – 2026.08',t('1111 人力銀行','1111 Job Bank'),t('產品經理（產品專員）','Product Manager (Product Specialist)'),
-   t('規劃求職 App 的 AI 履歷健檢入口、履歷更新提醒與兼職搜尋，和設計、工程團隊確認流程並參與版本驗收。','I planned the entry flow for AI résumé reviews, update reminders and part-time job search. I worked with designers and engineers on the flows and helped test the release.'),
-   [t('「我的履歷」改版後，求職者可以直接沿用已選履歷，從收藏挑選健檢的目標職缺。','The updated My Résumés flow lets applicants keep their selected résumé and choose a saved job for the review.'),
-    t('AI 履歷健檢各入口合計成功啟動逾 1 萬次，包含同一人多次啟動。','Across all entry points, the app recorded over 10,000 successful AI review starts, including repeat starts by the same person.'),
-    t('導入 AI 輔助後，我製作一份中型工單的時間從約 3 天縮短至約 1 天，包含人工檢查。','I estimate a medium-sized ticket took me about a day with AI, down from three days, including manual checks.')],
+   t('規劃 AI 履歷健檢入口改版、履歷更新提醒與兼職搜尋。我和設計、前後端工程及 QA 確認開發範圍與交付時程，並追蹤需求變更與驗收結果。','I planned the AI résumé review entry, update reminders and part-time search. I worked with design, front-end and back-end engineers and QA to define scope, agree on a release schedule and track changes through testing.'),
+   [t('「我的履歷」健檢入口如期上線。改版後，健檢各入口合計成功啟動逾 1 萬次，含重複啟動。','The My Résumés update shipped on time. After release, all entry points together recorded over 10,000 successful review starts, including repeats.'),
+    t('規劃首頁、履歷列表及應徵流程的更新提醒。求職者可先應徵，更新一份履歷後，三處提醒同步解除。','I defined reminders on the home screen, résumé list and application form. Applicants can apply first. Updating one résumé clears all three reminders.'),
+    t('依我的估算，導入 AI 輔助後，一份中型工單連同人工檢查從約 3 天縮短至約 1 天。','I estimate a medium-sized ticket took me about a day with AI, down from three days, including manual checks.')],
    [[en?'/en/1111/':'/1111/',t('履歷健檢','Résumé reviews')],[workflow+'#review',t('看 AI 協作與驗證','See how I use and check AI')]]],
   ['2024.10 – 2026.03',t('甲尚 Reallusion','Reallusion'),t('商品化經理','Commercialization Manager'),
    t('參與 ActorCore 的 AI 描述式搜尋規劃，協調主題分類與篩選機制改版，並負責 Content Store 商品企劃與上市。','I helped plan search by description, coordinated new themes and filters on ActorCore and planned product launches for the Content Store.'),
@@ -48,7 +48,7 @@ export default function Home(){
   </li>
   <li>
    <strong><a href={en?'/en/1111/':'/1111/'}>{t('1111 求職 App','1111 Job App')}</a></strong>
-   <span>{en?<>I redesigned the AI résumé review flow so job seekers can keep their selected résumé and choose a target job. Since launch, users have started over <b>10,000</b> reviews across all entry points.</>:<>規劃 AI 履歷健檢改版，讓求職者沿用已選履歷，自行選擇目標職缺。上線後，各入口累計成功啟動逾 <b>1 萬次</b>。</>}</span>
+   <span>{en?<>I redesigned the AI review entry so applicants can reuse their selected résumé and pick a saved job. After release, all entry points recorded over <b>10,000</b> successful starts combined.</>:<>規劃 AI 履歷健檢入口改版，讓求職者沿用已選履歷，並直接從收藏選取目標職缺。改版上線後，健檢各入口累計成功啟動逾 <b>1 萬次</b>。</>}</span>
   </li>
   <li>
    <strong>{t('電商平台','E-commerce')}</strong>

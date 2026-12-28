@@ -1,4 +1,4 @@
-import { CheckCircle2 } from 'lucide-react'
+import { JobArt } from './JobArt'
 
 export default function SelectedWork({en}){
  const t=(zh,eng)=>en?eng:zh
@@ -31,12 +31,12 @@ export default function SelectedWork({en}){
    link:en?'/en/xr/':'/xr/'},
   {id:'job',name:t('1111 求職 App','1111 Job App'),period:'2026.05 – 2026.08',role:t('1111 人力銀行 · 產品經理（產品專員）','1111 Job Bank · Product Manager (Product Specialist)'),
    title:t('AI 履歷健檢與更新提醒','AI résumé reviews and reminders'),
-   context:t('求職者能沿用已選履歷，再從收藏挑選目標職缺，同一份履歷也能對照不同工作。','Applicants keep the selected résumé and choose a saved job to review it against.'),
-   facts:[t('規劃履歷帶入、提醒時機與取消條件。','Proposed carrying over the résumé and defined when reminders start and stop.'),
+   context:t('從履歷卡啟動健檢，求職者可以直接選一筆收藏的職缺，省去重選履歷和再次搜尋的步驟。','Applicants can start a review from a résumé card and pick a saved job without choosing the résumé or searching for the job again.'),
+   facts:[t('規劃健檢選職流程、三處更新提醒與驗收條件。','Designed job selection, reminders across three screens and acceptance criteria.'),
     t('設計、工程與測試團隊。','Design, engineering and QA.'),
-    t('功能已上線。健檢各入口合計成功啟動逾 1 萬次，含重複啟動。','The feature shipped. All review entry points together recorded over 10,000 starts, including repeats.')],
-   cover:<div className="phone-pair"><img alt={t('履歷健檢入口','Résumé review entry')} loading="lazy" src="/images/resume.webp"/><img alt={t('依職缺提供履歷建議','Job-specific suggestions')} loading="lazy" src="/images/advice.webp"/></div>,
-   preview:<div className="preview-slip"><b>{t('AI 履歷健檢','AI résumé review')}</b><span><CheckCircle2/>{t('已帶入我的履歷','Résumé selected')}</span><span><CheckCircle2/>{t('從收藏選擇職缺','Choose a saved job')}</span></div>,
+    t('健檢入口如期上線。改版後各入口合計成功啟動逾 1 萬次，含重複啟動。','Shipped on time. All entry points combined recorded over 10,000 successful starts after release, including repeats.')],
+   cover:<JobArt step={0} en={en} uid="cover"/>,
+   preview:<JobArt step={1} en={en} uid="cover-preview"/>,
    link:en?'/en/1111/':'/1111/'},
   {id:'bus',name:t('Bus+ · 設計提案','Bus+ · Design proposal'),period:'2023.10 – 2024.03',role:t('AAPD · 專案經理兼 UI／UX 設計師','AAPD · Project Manager & UI/UX Designer'),
    title:t('讓通勤族判斷能否趕上公車','Deciding when to leave'),

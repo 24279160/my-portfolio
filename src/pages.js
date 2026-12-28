@@ -3,7 +3,7 @@ export const pages={
  actor:{path:'/actorcore/',title:'ActorCore｜AI 搜尋與 3D 素材探索體驗優化 · 鄭人豪',description:'依創作情境規劃主題分類、篩選與後台設定。從 AI 描述式搜尋到跨系列選材，示範工程與設計如何分批交付。'},
  store:{path:'/content-store/',title:'Content Store｜3D 商品企劃、上市營運與系列延伸 · 鄭人豪',description:'從 HD Alien Mixer 角色套組到 Wire Stunts 三款動作商品，整理商品規劃、創作者協作及上市後的營運調整。'},
  xr:{path:'/xr/',title:'警政 XR｜跨裝置訓練流程與軟硬體整合 · 鄭人豪',description:'規劃教官臺、平板與 VR 的跨裝置操作，與軟硬體工程師確認模擬警具的追蹤與互動，依標案規格執行內部驗收。'},
- job:{path:'/1111/',title:'1111 求職 App｜AI 履歷健檢與履歷更新流程優化 · 鄭人豪',description:'模擬取消改選與職缺失效、更新成功及失敗，檢查畫面、送出資料及跨頁提醒是否一致。'},
+ job:{path:'/1111/',title:'1111 求職 App｜AI 履歷健檢與履歷更新流程優化 · 鄭人豪',description:'試用履歷健檢與更新提醒，檢查畫面、送出資料及跨頁提醒是否一致。'},
  bus:{path:'/bus-plus/',title:'Bus+｜讓通勤族在出門前判斷能否趕上公車 · 鄭人豪',description:'從通勤訪談、資訊編排到可用性測試，對照兩版原型，了解團隊如何釐清未發車的班次狀態。'},
  workflow:{path:'/workflow/',title:'我怎麼用 AI 做產品規劃｜鄭人豪',description:'從規格、原型到營運報表，說明我怎麼分工、修正 AI 初稿，再用範例檢查新規則。'},
  en:{path:'/en/',title:'Ren Hao Zheng | Product Planning & Project Management',description:'Selected work in 3D content marketplaces, XR training and job-search software. Full case studies in English and Traditional Chinese.'}

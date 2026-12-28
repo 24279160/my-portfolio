@@ -52,13 +52,13 @@ def embed(node):
 reader=h.Element('div',id='read-only')
 top=h.Element('div',{'class':'index'})
 stamp=h.Element('strong')
-stamp.text='鄭人豪　／　完整作品集 V16'
+stamp.text='鄭人豪　／　完整作品集 V18'
 top.append(stamp)
 for path in paths:
     top.append(link(labels[path], names[path]))
 reader.append(top)
 hint=h.Element('p',{'class':'sample-note'})
-hint.text='目前為靜態閱讀版。若要操作教官臺、Bus+ 或切換英文，請下載這份 HTML，以 Chrome、Edge 或 Safari 開啟並允許 JavaScript。'
+hint.text='目前為靜態閱讀版。若要操作履歷健檢、更新提醒或切換英文，請下載這份 HTML，以 Chrome、Edge 或 Safari 開啟並允許 JavaScript。'
 reader.append(hint)
 for ordinal,path in enumerate(['/']+paths):
     doc=roots[path]
@@ -78,9 +78,18 @@ for ordinal,path in enumerate(['/']+paths):
         e.set('class','sample-note')
         e.text='以下為重新設計的訓練示意。教官可以切換觀察角度和虛擬角色的行為。當角色叫囂時，教官和學員能從兩個視角同時看見員警抬手喝止。'
         etree.SubElement(e,'img',src='/images/xrchange.jpg',alt='教官與學員示意圖')
+    # Keep the same native SVG for the review fallback as the interactive site.
+    stills=[]
+    for node in main.xpath('.//svg[@role="img"][.//lineargradient or .//defs]'):
+        if path in ('/1111/','/') and node.xpath('.//*[@id="cover-bg" or @id="lead-bg"]'):
+            host=node.getparent()
+            node.set('style','display:block;width:100%;max-width:540px;height:auto;margin:auto;border-radius:14px')
+            stills.append((host,node))
+            host.remove(node)
     for e in select(main,'v9-preview'):
+        if path=='/1111/': continue
         e.clear()
-        etree.SubElement(e,'img',src=('/images/'+{'/actorcore/':'actor-tour.jpg','/xr/':'xr-tour.jpg','/1111/':'resume.webp','/bus-plus/':'buscover.jpg','/content-store/':'store-tour.jpg'}[path]),alt=labels[path])
+        etree.SubElement(e,'img',src=('/images/'+{'/actorcore/':'actor-tour.jpg','/xr/':'xr-tour.jpg','/bus-plus/':'buscover.jpg','/content-store/':'store-tour.jpg'}[path]),alt=labels[path])
         e.set('class','v9-lead-static')
     for kind in ('th9','ac-interactive','offer-now','offer-views','offer-tools','xr-interactive','bus-lab','bus-interactive'):
         for node in select(main,kind):
@@ -140,9 +149,11 @@ for ordinal,path in enumerate(['/']+paths):
         node.tag='div'
     for node in main.xpath('.//section//button[.//img] | .//h1/button'):
         node.drop_tag()
-    for node in select(main,'lab'):
+    for node in select(main,'lab')+select(main,'jp-lab'):
         note=h.Element('div',{'class':'sample-note'})
         note.set('id',node.get('id'))
+        if 'jp-lab' in node.get('class',''):
+            note.text='在瀏覽器開啟此檔案，可操作兩份履歷，透過關鍵字、職類或收藏挑選一筆職缺。' if node.get('id').endswith('interactive') else '成功更新一份履歷，三處提醒同步解除，另一份履歷保留原本的更新日期。'
         for par in node.xpath('.//p'):
             note.append(par)
         node.getparent().replace(node,note)
@@ -200,6 +211,7 @@ for ordinal,path in enumerate(['/']+paths):
     for node in select(main,'ac-reference'):node.set('open','open')
     for img in main.xpath('.//img'):
         embed(img)
+    for host,still in stills:host.insert(0,still)
     main.tag="div"
     main.attrib.pop("id",None)
     article.append(main)
@@ -342,7 +354,7 @@ for(const [path,id] of Object.entries(data.images)){
 }''')
 data['images']=image_ids
 swap(packed,json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))
-source=re.sub(r'(<title>).*?(</title>)',r'\1鄭人豪｜作品集・完整作品集 V16\2',source,count=1)
+source=re.sub(r'(<title>).*?(</title>)',r'\1鄭人豪｜作品集・完整作品集 V18\2',source,count=1)
 final=parse_document(source)
 ids=final.xpath('//*[@id]/@id')
 assert len(ids)==len(set(ids)), [k for k in set(ids) if ids.count(k)>1]

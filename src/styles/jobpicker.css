@@ -1,0 +1,204 @@
+/* Proportions reference the width of the simulated iOS screen. */
+.jp-view .jpk,
+.jp-view .jpk-tree,
+.jp-view .jpk-occupations {
+  position:relative;
+  display:flex;
+  flex:1 1 0;
+  min-width:0;
+  min-height:0;
+  flex-direction:column;
+  overflow:hidden;
+}
+.jp-view .jpk {
+  --jpk-ink:#303033;
+  --jpk-cta:#8975d5;
+  --jpk-teal:#159e9e;
+  color:var(--jpk-ink);
+  background:#f1f4ff;
+  font-size:4cqw;
+  font-weight:400;
+  line-height:1.4;
+  letter-spacing:normal;
+  text-align:left;
+}
+.jp-view .jpk button {
+  cursor:pointer;
+  color:inherit;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  margin:0;
+  padding:0;
+  font:inherit;
+  line-height:inherit;
+  box-shadow:none;
+  text-transform:none;
+  touch-action:manipulation;
+}
+.jp-view .jpk button:focus-visible {outline:2px solid #3e338a;outline-offset:-2px}
+.jp-view .jpk button:active:enabled {opacity:.77}
+.jp-view .jpk svg {flex:none;width:5.2cqw;height:5.2cqw}
+.jp-view .jpk-head {
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:12cqw;
+  flex:none;
+  padding:1.5cqw 15cqw;
+  background:white;
+  text-align:center;
+}
+.jp-view .jpk-head strong {font-size:5cqw;font-weight:650;line-height:1.2}
+.jp-view .jpk .jpk-head button {
+  display:grid;
+  place-items:center;
+  position:absolute;
+  inset:0 auto 0 4cqw;
+  width:12cqw;
+  color:var(--jpk-ink);
+  background:none;
+}
+.jp-view .jpk-head svg {width:6cqw;height:6cqw;stroke-width:1.5}
+.jp-view .jpk-scroll {flex:1 1 0;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#bcbec955 transparent}
+.jp-view .jpk-search,
+.jp-view .jpk-current {
+  flex:none;
+  display:flex;
+  align-items:center;
+  gap:2.5cqw;
+  min-height:11.8cqw;
+  margin:4cqw 6cqw 0;
+  padding:0 1.2cqw 0 5cqw;
+  background:#fff;
+  border:1px solid #d9d9de;
+  border-radius:3.5cqw;
+}
+.jp-view .jpk-search:focus-within {border-color:var(--jpk-cta)}
+.jp-view .jpk-search>svg {color:var(--jpk-cta)}
+.jp-view .jpk-search input {
+  color:var(--jpk-ink);
+  font:inherit;
+  font-size:max(16px,4cqw);
+  padding:1cqw 0;
+  flex:1;
+  min-width:0;
+  border:0;
+  border-radius:0;
+  outline:none;
+  background:transparent;
+  caret-color:var(--jpk-cta);
+}
+.jp-view .jpk-search input::placeholder {color:#909299}
+.jp-view .jpk .jpk-search button,.jp-view .jpk .jpk-current button {
+  flex:none;
+  display:grid;
+  place-items:center;
+  width:11cqw;
+  height:11cqw;
+  border-radius:50%;
+  background:transparent;
+}
+.jp-view .jpk-search button svg,.jp-view .jpk-current button svg {
+  background:#b1b2ba;
+  color:white;
+  border-radius:50%;
+  padding:.55cqw;
+}
+.jp-view .jpk-current>div {min-width:0;flex:1;padding-block:2.3cqw}
+.jp-view .jpk-current span {display:block;font-size:3.25cqw;color:#626576;margin-top:.6cqw}
+.jp-view .jpk-empty {text-align:center;padding:21cqw 6cqw 6cqw;font-size:3.7cqw;line-height:1.5}
+.jp-view .jpk-results {padding:6.7cqw 6cqw 3.5cqw}
+.jp-view .jpk-lead {
+  display:flex;
+  align-items:flex-start;
+  gap:1.45cqw;
+  padding-left:.85cqw;
+  font-size:3.8cqw;
+  font-weight:650;
+  margin-bottom:2.6cqw;
+}
+.jp-view .jpk-lead svg {width:3.5cqw;height:3.5cqw;margin-top:.9cqw;color:var(--jpk-cta);fill:currentColor}
+.jp-view .jpk-options {display:grid;gap:1.6cqw;grid-template-columns:minmax(0,1fr)}
+.jp-view .jpk .jpk-row {
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:3.6cqw;
+  padding:3.9cqw 5.5cqw;
+  text-align:left;
+  min-height:19.4cqw;
+  background:white;
+  border:1px solid #d9d9de;
+  border-radius:3.4cqw;
+  transition:border-color .14s,box-shadow .14s;
+}
+.jp-view .jpk-dot {
+  width:4.1cqw;
+  height:4.1cqw;
+  border-radius:50%;
+  flex:none;
+  border:1px solid #bdbfc4;
+}
+.jp-view .jpk .jpk-row[aria-checked=true] {background:white;border-color:var(--jpk-cta);box-shadow:inset 0 0 0 1px var(--jpk-cta)}
+.jp-view .jpk-row[aria-checked=true] .jpk-dot {border:1.17cqw solid var(--jpk-cta);background:#fff}
+.jp-view .jpk-info {display:block;min-width:0;flex:1}
+.jp-view .jpk-info strong,.jp-view .jpk-line span {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jp-view .jpk-info strong {font-size:4.2cqw;line-height:1.35;font-weight:650}
+.jp-view .jpk-line,.jp-view .jpk-date {display:flex;font-size:3.45cqw;line-height:1.35;gap:2.5cqw;margin-top:1.2cqw}
+.jp-view .jpk-line span:last-child {max-width:50%;flex-shrink:0}
+.jp-view .jpk-date {color:#70727c}
+.jp-view .jpk-end {text-align:center;color:#6d717e;font-size:3.38cqw;margin-top:4.7cqw}
+.jp-view .jpk-foot {
+  z-index:1;
+  flex:none;
+  padding:4cqw 12cqw 7.8cqw;
+  background:white;
+  box-shadow:0 -.8cqw 4cqw #38326312;
+}
+.jp-view .jpk .jpk-foot button {
+  text-align:center;
+  display:block;
+  width:100%;
+  border-radius:3.5cqw;
+  background:var(--jpk-cta);
+  color:white;
+  min-height:11.8cqw;
+  padding:1.8cqw;
+  font-size:4.5cqw;
+  font-weight:650;
+  transition:background .14s;
+}
+.jp-view .jpk .jpk-foot button:disabled {background:#efefef;color:#969696;cursor:default;opacity:1}
+.jp-view .jpk-tree {background:#fff;--jpk-cta:var(--jpk-teal)}
+.jp-view .jpk-tree .jpk-search {margin:2.7cqw 4cqw 4cqw;border-radius:8cqw;padding-left:4cqw}
+.jp-view .jpk-tree .jpk-head {border-bottom:1px solid #ececed}
+.jp-view .jpk-tree .jpk-head button {left:0}
+.jp-view .jpk-tree .jpk-family button,.jp-view .jpk-tree .jpk-leaf {
+  display:flex;
+  width:100%;
+  min-height:13.5cqw;
+  justify-content:space-between;
+  align-items:center;
+  padding:2cqw 4.5cqw;
+  color:var(--jpk-ink);
+  border-bottom:1px solid #e8eaeb;
+  text-align:left;
+}
+.jp-view .jpk-family button svg,.jp-view .jpk-leaf svg {color:#a2a5aa;width:4.5cqw;height:4.5cqw}
+.jp-view .jpk-tree .jpk-family button[aria-expanded=true] {color:#0e8282;background:#edfafa;font-weight:600}
+.jp-view .jpk-family button[aria-expanded=true] svg {transform:rotate(180deg);color:var(--jpk-teal)}
+.jp-view .jpk-tree .jpk-family .jpk-branch {padding-left:8cqw;background:#fafafa}
+.jp-view .jpk-mask {position:absolute;inset:0;display:flex;align-items:flex-end;background:#0006;z-index:2}
+.jp-view .jpk-sub {width:100%;background:#fff;border-radius:5cqw 5cqw 0 0;overflow:auto;padding:1cqw 0 9cqw;max-height:80%}
+.jp-view .jpk-sub .jpk-head strong {font-size:4.25cqw}
+@media (hover:hover) {
+  .jp-view .jpk .jpk-row:hover {border-color:var(--jpk-cta);color:var(--jpk-ink);background:#fff}
+  .jp-view .jpk .jpk-head button:hover,.jp-view .jpk .jpk-family button:hover,.jp-view .jpk .jpk-leaf:hover {color:var(--jpk-cta)}
+  .jp-view .jpk .jpk-foot button:enabled:hover {background:#755fca;color:white}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .jp-view .jpk-sub {animation:jpk-arrive .22s ease-out}
+}
+@keyframes jpk-arrive {from {transform:translateY(26%);opacity:.3} to {transform:none;opacity:1}}

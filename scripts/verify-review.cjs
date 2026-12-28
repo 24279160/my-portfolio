@@ -18,7 +18,7 @@ for(const [path,body] of Object.entries(origin.videos)){
 }
 assert(origin.js===bundle.js,'Browser JavaScript changed during packaging')
 assert.deepEqual(Object.keys(bundle.images).sort(),Object.keys(origin.images).sort())
-assert(header.includes('完整作品集 V16'))
+assert(header.includes('完整作品集 V18'))
 assert(header.includes('<header hidden>'))
 assert.equal((header.match(/<article id="read-[a-z]+"/g)||[]).length,7)
 const assets={}
@@ -82,6 +82,7 @@ const checkPage=page=>{
  assert(!html.includes('src="/assets/'))
  assert(!html.includes('href="/assets/'))
  if(page==='workflow'||page==='en-workflow')assert(body.includes('id="review"')&&body.includes('class="lab-box"'))
+ else if(page==='job'||page==='en-job')assert(body.includes('id="lead-bg"') && body.includes('id="checkB"'))
  else assert(body.includes('src="blob:'),page+' missing inline image')
  const js=html.split('<script type="module">')[1].split('</script>')[0]
  new vm.Script(js)
@@ -101,6 +102,9 @@ const checkPage=page=>{
   assert.equal((body.match(/<section /g)||[]).length,(origin.pages['/bus-plus/'].match(/<section /g)||[]).length)
  }
 }
+checkPage('home')
+go('/1111/');checkPage('job')
+state['#gohome'].onclick()
 checkPage('home')
 assert.equal(state.header.hidden,true);assert.equal(state['#openbar'].hidden,false)
 go('/bus-plus/')
@@ -159,4 +163,4 @@ assert.equal(state['#openbar'].hidden,false)
 state['#openbar'].onclick()
 assert.equal(state.header.hidden,false)
 assert.equal(state['#openbar'].hidden,true)
-console.log('PASS V16, 14 bilingual pages, language events, videos, JS and images, no page dropdown, toolbar, offline navigation, contact links, image mapping, scroll restoration, viewport selector and case anchors.')
+console.log('PASS V18, 14 bilingual pages, language events, videos, JS and images, no page dropdown, toolbar, offline navigation, contact links, image mapping, scroll restoration, viewport selector and case anchors.')

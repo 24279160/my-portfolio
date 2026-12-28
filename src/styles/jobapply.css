@@ -1,0 +1,182 @@
+.jp-view .jpa {
+  --jpa-teal: #59bfbd;
+  --jpa-dark: #0b989e;
+  --jpa-muted: #777;
+  --jpa-gray: #f6f6f6;
+  background: #fff;
+  color: #151515;
+  font: 400 3.87cqw/1.42 -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  letter-spacing: normal;
+  text-align: left;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  overflow: hidden;
+}
+.jp-view .jpa [hidden] { display: none !important }
+.jp-view .jpa button,
+.jp-view .jpa button:enabled:hover,
+.jp-view .jpa textarea,
+.jp-view .jpa input {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  min-width: 0;
+  letter-spacing: inherit;
+  color: inherit;
+  box-shadow: none;
+}
+.jp-view .jpa button, .jp-view .jpa label { cursor: pointer }
+.jp-view .jpa button {
+  display: grid;
+  place-items: center;
+  transition: opacity .16s;
+  touch-action: manipulation;
+}
+.jp-view .jpa button:active { opacity: .72 }
+.jp-view .jpa :is(button,input,textarea):focus-visible { outline: 2px solid #127983; outline-offset: -2px }
+.jp-view .jpa svg { display: block; width: 4.4cqw; height: 4.4cqw; flex: none }
+.jp-view .jpa-head {
+  flex: none;
+  display: grid;
+  align-items: center;
+  position: relative;
+  text-align: center;
+  font-size: 4.65cqw;
+  font-weight: 600;
+  line-height: 11cqw;
+  color: #484848;
+}
+.jp-view .jpa .jpa-back { position: absolute; left: 0; width: 12cqw; height: 100% }
+.jp-view .jpa .jpa-back svg { width: 7cqw; height: 7cqw }
+.jp-view .jpa-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; scrollbar-width: none }
+.jp-view .jpa-job-section { background: var(--jpa-gray); padding: 3cqw 4cqw 3.5cqw }
+.jp-view .jpa-job {
+  background: #fff;
+  padding: 4.6cqw 5cqw 1.8cqw;
+  font-size: 3.7cqw;
+  line-height: 1.6;
+  border-radius: 2.4cqw;
+  margin: 4.7cqw 1cqw 0;
+  color: #505050;
+  box-shadow: 0 0.6cqw 1.5cqw #0002, 0 0.2cqw 2.8cqw #0001;
+}
+.jp-view .jpa-job strong { display: block; color: #101010; font-weight: 600 }
+.jp-view .jpa-meta { display: flex; align-items: center; flex-wrap: wrap; color: var(--jpa-muted); gap: 0 1.6cqw }
+.jp-view .jpa-meta span { color: #369c9a; display: flex; align-items: center; gap: 1.6cqw }
+.jp-view .jpa-meta span::before { content: ""; height: 3.2cqw; width: 1px; background: #e7e7e7 }
+.jp-view .jpa-label { display: flex; align-items: center; justify-content: space-between; font-size: 3.7cqw; color: var(--jpa-muted) }
+.jp-view .jpa-resumes { padding: 2.1cqw 3.8cqw 1.2cqw }
+.jp-view .jpa-resumes .jpa-label { margin-bottom: 1.5cqw }
+.jp-view .jpa-row, .jp-view .jpa-row label, .jp-view .jpa-notify label {
+  display: flex;
+  align-items: center;
+  min-height: 10.8cqw;
+  gap: 2cqw;
+}
+.jp-view .jpa-row { gap: .5cqw; margin-right: -1.2cqw; font-size: 4cqw }
+.jp-view .jpa-row label { flex: 1; min-width: 0 }
+.jp-view .jpa-row button, .jp-view .jpa-row button:enabled:hover {
+  width: 10cqw;
+  min-height: 10.8cqw;
+  color: #808080;
+}
+.jp-view .jpa input { flex: none; cursor: pointer }
+.jp-view .jpa input[type="radio"] { width: 5.4cqw; height: 5.4cqw; border-radius: 50%; border: .4cqw solid #c5c5c5 }
+.jp-view .jpa input[type="radio"]:checked { border: 1.7cqw solid var(--jpa-teal) }
+.jp-view .jpa-letter, .jp-view .jpa-notify { border-top: 4.5cqw solid var(--jpa-gray); padding: 2.5cqw 4cqw }
+.jp-view .jpa .jpa-reset, .jp-view .jpa .jpa-reset:enabled:hover {
+  font-size: 4cqw;
+  color: var(--jpa-dark);
+  min-height: 8.5cqw;
+}
+.jp-view .jpa-tabs {
+  display: flex;
+  gap: 2cqw;
+  margin: 2.3cqw -4cqw 0 0;
+  padding: .4cqw 4cqw .4cqw 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  position: relative;
+}
+.jp-view .jpa .jpa-tabs button,
+.jp-view .jpa .jpa-tabs button:enabled:hover {
+  flex: none;
+  border-radius: 3.8cqw;
+  padding: 0 3.9cqw;
+  font-size: 3.95cqw;
+  min-height: 9.6cqw;
+  border: 1px solid #eee;
+  box-shadow: 0 .1cqw .5cqw #00000006;
+}
+.jp-view .jpa .jpa-tabs button[aria-pressed=true],
+.jp-view .jpa .jpa-tabs button[aria-pressed=true]:enabled:hover { color: #249997; border-color: var(--jpa-teal) }
+.jp-view .jpa-tip {
+  display: flex;
+  align-items: flex-start;
+  background: #fffaf1;
+  color: #79746c;
+  font-size: 3.6cqw;
+  padding: 1.8cqw 1cqw 1.8cqw 1.5cqw;
+  gap: 1.5cqw;
+  margin-top: 4cqw;
+  border-radius: .6cqw;
+}
+.jp-view .jpa-tip > svg { width: 6.4cqw; height: 6.4cqw; margin-top: -.3cqw; stroke-width: 1.4 }
+.jp-view .jpa-tip > button { flex: 0 0 9cqw; align-self: stretch }
+.jp-view .jpa-message { margin: 6.5cqw 1cqw 0 }
+.jp-view .jpa-message .jpa-label { margin-bottom: 4cqw }
+.jp-view .jpa-count { font-size: 3.55cqw; font-variant-numeric: tabular-nums }
+.jp-view .jpa-count span { color: #319e9b }
+.jp-view .jpa textarea {
+  display: block;
+  padding: 1cqw;
+  resize: none;
+  width: 100%;
+  height: 13.8cqw;
+  border-bottom: 1px solid #aaa;
+  font-size: 3.8cqw;
+  line-height: 5.55cqw;
+  text-align: left;
+}
+.jp-view .jpa textarea:focus { border-color: var(--jpa-dark) }
+.jp-view .jpa-notify { padding: 2.3cqw 5cqw 2cqw }
+.jp-view .jpa-notify label { margin: 1.1cqw 0 0 1.6cqw; gap: 4.3cqw; font-size: 3.58cqw }
+.jp-view .jpa input[type="checkbox"] { width: 6cqw; height: 6cqw; border: 1px solid #aaa; border-radius: .8cqw }
+.jp-view .jpa input[type="checkbox"]:checked { background: #129da3; border-color: #129da3 }
+.jp-view .jpa input[type="checkbox"]:checked::after {
+  content: "";
+  display: block;
+  width: 1.9cqw;
+  height: 3.4cqw;
+  margin: .45cqw auto 0;
+  transform: rotate(45deg);
+  border: solid white;
+  border-width: 0 .65cqw .65cqw 0;
+}
+.jp-view .jpa-bottom { padding: 4.2cqw 9.7cqw 5.3cqw; border-top: 1px solid #d6d6d6 }
+.jp-view .jpa .jpa-send, .jp-view .jpa .jpa-send:enabled:hover {
+  text-align:center;
+  background: var(--jpa-teal);
+  color: #fff;
+  font-size: 4.25cqw;
+  min-height: 10cqw;
+  width: 100%;
+  border-radius: 99px;
+}
+.jp-view .jpa .jpa-send:disabled { background: #eee; color: #777 }
+.jp-view .jpa-preview { padding: 0 5cqw; line-height: 1.65 }
+.jp-view .jpa-preview .jpa-label { margin: 7cqw 0 2cqw }
+.jp-view .jpa-preview .jpa-send { margin-block: 8cqw }
+.jp-view .jpa:lang(en) .jpa-row label { font-size: 3.6cqw }
+.jp-view .jpa:lang(en) textarea { height: 19.5cqw }
+@media (hover:hover) {
+  .jp-view .jpa button:hover { opacity: .82 }
+  .jp-view .jpa .jpa-send:enabled:hover { background: #268f93; opacity: 1 }
+}

@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react'
-import { Check, BriefcaseBusiness, FileCheck2, Search } from 'lucide-react'
+import { JobArt } from './JobArt'
 import './styles/opening9.css'
 
 function content(en){
@@ -62,21 +62,21 @@ function content(en){
   job:{
    name:'1111 App',title:t('AI 履歷健檢與履歷更新流程優化','AI résumé reviews and update reminders'),
    meta:t('1111 人力銀行・產品經理（產品專員）','1111 Job Bank · Product Manager (Product Specialist)'),period:'2026.05 – 2026.08',
-   lead:t('1111 求職 App 的 AI 履歷健檢會依目標職缺提供修改建議。原本求職者在「我的履歷」選好履歷後，進入健檢還要再選一次。','The 1111 app suggests résumé edits for a target job. Applicants who started an AI review from My Résumés had to choose the same résumé twice.'),
-   scope:t('提出沿用已選履歷、從收藏挑選職缺，並規劃不中斷應徵的更新提醒。','I proposed keeping the selected résumé and letting applicants choose a saved job. I also planned reminders that let them finish applying first.'),
+   lead:t('1111 求職 App 會依目標職缺提供履歷修改建議。原本，求職者從履歷卡進入健檢後還得再選一次履歷，連收藏過的工作也得重新搜尋。','The 1111 app suggests résumé edits for a specific job. Starting from a résumé card still meant choosing the same résumé twice and searching again for a job the applicant had already saved.'),
+   scope:t('我提出自動帶入履歷、加入「我的收藏」兩項改動，並規劃履歷更新提醒，讓求職者可以先完成應徵。','I proposed carrying the selected résumé into the review and adding Saved Jobs. I also designed reminders that let applicants finish applying first.'),
    team:t('設計師完成介面，App 工程師串接既有服務，QA 依規格設計並執行測試。','Designers created the screens, app engineers connected the existing service and QA wrote and ran tests against the specifications.'),
    result:t('上線功能與使用量','Release and usage'),
    links:[['interactive','試用履歷健檢','Try the AI review'],['interactive2','試用更新提醒','Try reminders'],['delivery','工程與驗收','Implementation and testing']],
    outcomes:[
-    [t('逾 1 萬次','10,000+'),t('AI 履歷健檢成功啟動','Successful AI review starts'),t('全 App 各入口累計，同一人多次啟動會分別計算。','Across all app entry points, including repeat starts by the same person.')],
-    [null,t('沿用已選履歷','Résumé selection retained'),t('從「我的履歷」啟動健檢，可直接沿用已選履歷，並從收藏選擇目標職缺。','Applicants can start a review from My Résumés with the selected résumé and choose a saved job.')],
-    [null,t('更新提醒已上線','Update reminders shipped'),t('求職者收到履歷更新提醒後，仍可先完成應徵，再回頭更新履歷。','Applicants can finish applying first and return to update their résumé later.')]],
+    [t('逾 1 萬次','10,000+'),t('AI 履歷健檢成功啟動','Successful AI review starts'),t('改版上線後，統計全 App 各入口的成功啟動次數。同一人多次啟動會分別計算。','Counted across all app entry points after release. Each successful start counts, including repeats by the same person.')],
+    [null,t('健檢入口如期上線','Review update shipped on time'),t('從「我的履歷」進入健檢會帶入該份履歷。求職者可從收藏選擇目標職缺，也能另找工作。','My Résumés now carries the selected résumé into the review. Applicants can choose a saved job or search for another opening.')],
+    [null,t('更新提醒已上線','Update reminders released'),t('求職者可先應徵，稍後再更新。成功更新任一份履歷後，同帳號的三處提醒會一起解除。','People can apply first and update later. Saving one résumé clears all three reminders for the account.')]],
    work:[
-    ['流程提案','Flow design','比較既有入口與原生視窗的操作差異，提出自動帶入履歷、從收藏挑選職缺兩項改動。','I compared the original flow with a native dialog and proposed preserving the résumé selection and adding saved jobs.'],
-    ['規格撰寫','Specifications','獨立撰寫健檢入口規格，定義取消改選、職缺失效及送出失敗時應保留哪些資料。','I specified what to keep if a selection is cancelled, a job expires or submission fails.'],
-    ['提醒機制','Reminder logic','主導履歷更新提醒規劃，定義各入口的顯示時機、頻率與取消條件。','I led planning for when, where and how often reminders appear and what clears them.'],
-    ['開發與驗收','Delivery','與設計、工程及 QA 確認畫面狀態、送出資料與驗收條件，將其他健檢入口納入回歸檢查。','I aligned screen states, submitted data and acceptance criteria with design, engineering and QA, including regression checks for the other entry points.'],
-    ['AI 協作','AI workflow','提議建立流程圖與互動原型兩套工具，設計生成規則，逐一核對需求文件、流程與原型的例外情境。','I proposed two AI tools, designed generation rules and cross-checked edge cases in the specification, flowchart and prototype.']]
+    ['流程提案','Flow design','比較舊流程與 App 原生視窗，找出可省略的履歷選擇步驟，保留由求職者決定健檢目標的彈性。','I compared the old flow with a native dialog and removed a redundant résumé selection while keeping the choice of target job.'],
+    ['規格撰寫','Specifications','獨立撰寫健檢入口規格，定義履歷和職缺如何帶入，以及取消改選或啟動失敗時要保留哪些資料。','I wrote the entry specification, including which details carry over and what to retain after a cancelled change or failed start.'],
+    ['提醒機制','Reminder rules','定義首頁、履歷列表與應徵流程的提醒時機、頻率及解除條件，區分帳號的提醒狀態與每份履歷的更新日期。','I specified when reminders appear, repeat and clear on three screens. I tracked reminders per account and update dates per résumé.'],
+    ['協調與驗收','Delivery and QA','與設計、前後端工程及 QA 確認改版範圍、時程與驗收條件。參與版本驗收，追蹤需求異動與問題修正。','I agreed on scope, timing and acceptance criteria with designers, front-end and back-end engineers and QA. I helped test the release and followed up on changes and fixes.'],
+    ['AI 協作','AI collaboration','用 AI 協助製作更新提醒原型。我逐一測試略過提醒、儲存失敗與重試，對照需求文件和流程圖確認結果。','I used AI to prototype the reminders, then tested deferral, failed saves and retries against the requirements and user flow.']]
   },
   bus:{
    name:'Bus+',title:t('讓通勤族在出門前判斷能否趕上公車','Helping commuters decide when to leave for the bus'),
@@ -144,16 +144,10 @@ function Preview({id,en}){
    </figcaption>
   </figure>
  }
- const labels=[t('沿用已選履歷','Keep the selected résumé'),t('從收藏挑選職缺','Choose a saved job'),t('啟動履歷健檢','Start the review')]
+ const labels=[t('從履歷卡點選 AI 健檢','Open AI review on a résumé'),t('沿用履歷，從收藏挑選職缺','Keep the résumé and choose a saved job'),t('確認目標職缺，啟動健檢','Confirm the job and start the review')]
  return <figure className="v9-preview job-intro">
   <div className="v9-reel" key={slide}>
-   <div className="v9-mobile-preview"><div className="v9-device">
-     <strong>1111</strong>
-     <span className="v9-subhead">{t('AI 履歷健檢','AI résumé review')}</span>
-     <span className="v9-selection"><FileCheck2/>{t('產品經理履歷','Product manager résumé')}<Check/></span>
-     <span className={'v9-selection '+(!slide?'notyet':'')}><BriefcaseBusiness/>{!slide?t('選擇目標職缺','Select target job'):t('產品企劃專員','Product planner')}{slide>0?<Check/>:<Search/>}</span>
-     <span className={'v9-bottom '+(slide<2?'waiting':'')}>{slide<2?t('開始健檢','Start review'):t('已送出健檢需求','Review requested')}</span>
-   </div></div>
+   <JobArt step={slide} en={en} uid="lead"/>
   </div>
   <figcaption><span><b>{'0'+(slide+1)}</b>{labels[slide]}</span><span className="v9-indicators" aria-hidden="true">{labels.map((_,i)=><i key={i} className={i===slide?'is-current':''}/>)}</span></figcaption>
  </figure>
