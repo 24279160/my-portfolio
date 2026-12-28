@@ -1,0 +1,15 @@
+#reader.buspage .xb8-bus {grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(18px,3vw,32px)}
+#reader.buspage .xb8-bus figure {margin:0 auto;width:min(100%,485px)}
+#reader.buspage .xb8-bus .xb8-switch {margin-inline:auto}
+#reader.buspage .xb8-bus figcaption {min-height:3.2em}
+#reader.buspage .bp-findings {font-size:16px;margin:0}
+#reader.buspage .bp-findings strong {display:block;margin-bottom:2px;color:var(--ink)}
+#reader.buspage .bp-title-spacer {width:40px;flex:none}
+#reader.buspage .bp-device .bp-adds button {min-height:54px;flex-direction:row;gap:6px}
+#reader.buspage .bp-device .bp-adds button:hover {filter:brightness(.94)}
+#reader.buspage .bp-card .bp-expand {min-height:35px}
+#reader.buspage .bp-stop b, #reader.buspage .bp-read strong, #reader.buspage .bp-group-row b {overflow-wrap:anywhere}
+@media(max-width:740px){
+  #reader.buspage .xb8-bus {grid-template-columns:minmax(0,1fr)}
+  #reader.buspage .bp-findings {border-top:1px solid var(--line);padding-top:15px}
+}

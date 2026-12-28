@@ -1,0 +1,25 @@
+.event-demo .pass-notice {
+  margin: auto;
+  width: min(25rem, calc(100vw - 32px));
+  padding: clamp(20px, 4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 16px 60px #11192b26;
+}
+.pass-notice::backdrop { background: #11192b80 }
+.event-demo .pass-notice h4 { font-size: 1.18rem; line-height: 1.4 }
+.event-demo .pass-notice p { margin-block: 12px 20px; font-size: 16px; line-height: 1.7; color: var(--ink2) }
+.event-demo .pass-notice button {
+  display: block;
+  margin-inline-start: auto;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  background: #08746c;
+  color: white;
+  font-weight: 650;
+}
+.event-demo .pass-notice button:hover { background: #12635b }
+.event-demo .pass-notice button:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px }

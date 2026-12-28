@@ -1,0 +1,83 @@
+/* The report follows the same shell, type and controls as the setup view. */
+.xp-debrief .xp-surface{background:color-mix(in srgb,var(--mint) 36%,var(--fog))}
+.xp-debrief .xp-module{padding:clamp(10px,1.4cqw,16px)}
+.xp-debrief .xp-profile{padding:0;margin-bottom:10px}
+.xp-debrief .xp-profile .xp-picks{margin-block:0}
+.xp-debrief .xp-profile .xp-picks button{min-width:clamp(66px,10cqw,108px)}
+.xp-debrief .rp-profile,.xp-debrief .xp-review,.xp-debrief .xp-graphs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.xp-debrief .rp-profile{margin-bottom:10px;align-items:center;padding-block:10px}
+.xp-debrief .rp-profile strong{display:block;margin-bottom:5px}
+.xp-debrief .rp-meta,.xp-debrief .rp-scene{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;font-size:14px}
+.xp-debrief .rp-meta{justify-content:flex-start}
+.xp-debrief .rp-meta span{padding-left:12px;border-left:1px solid var(--border)}
+.xp-debrief .rp-scene{border-left:1px solid var(--border);padding-left:clamp(12px,2cqw,24px);flex-wrap:nowrap}
+.xp-debrief .rp-scene .rp-image{border-radius:8px;flex:0 0 min(43%,178px)}
+.xp-debrief .xp-records strong{display:block;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.xp-debrief .xp-records .xp-picks{gap:4px;margin:8px 0 0}
+.xp-debrief .xp-log{align-items:start;grid-template-columns:clamp(74px,8cqw,90px) minmax(0,1fr);gap:8px;margin-top:10px}
+.xp-debrief .rp-body{text-align:center}
+.xp-debrief .rp-body small{margin-bottom:3px}
+.xp-debrief .xp-human{margin:auto;max-width:90px}
+.xp-debrief .xp-human b{background:var(--teal);box-shadow:0 0 0 4px #1597a82c,0 0 14px 2px #1597a84f}
+.xp-debrief table{border-collapse:collapse;text-align:center;font-size:14px;line-height:1.35;width:100%;margin-top:23px}
+.xp-debrief th,.xp-debrief td{border:1px solid var(--border);padding:3px 4px}
+.xp-debrief th{font-size:13px;font-weight:600;background:var(--fog);height:33px}
+.xp-debrief td.xp-empty{padding:16px 8px}
+.xp-debrief td:first-child,.xp-debrief td:nth-child(3){padding-inline:1px}
+.xp-debrief td label{display:grid;cursor:pointer;place-items:center;min-height:36px}
+.xp-debrief td input{margin:0;width:18px;height:18px;accent-color:var(--teal);cursor:pointer}
+.xp-debrief td button{border-color:transparent;text-decoration:underline;text-underline-offset:3px;font-size:14px;gap:3px;white-space:nowrap;padding:5px 4px}
+.xp-debrief td button svg{width:13px}
+.xp-debrief .xp-graphs{margin-top:10px}
+.xp-debrief .xp-chart-foot button{border-color:transparent}
+.xp-debrief .rp-reel{display:grid;grid-template-columns:2fr 1fr;gap:clamp(12px,2cqw,22px)}
+.xp-debrief .rp-comment{display:flex;flex-direction:column;align-items:start;gap:12px}
+.xp-debrief .xp-time{margin-top:8px}
+.xp-debrief .xp-time .xp-track>div{transform-origin:left}
+@media(prefers-reduced-motion:reduce){.xp-debrief .xp-time .xp-track>div{width:100%}}
+@container (max-width:960px){
+ .xp-debrief .xp-log{grid-template-columns:70px minmax(0,1fr)}
+ .xp-debrief td,.xp-debrief th{padding-inline:2px;font-size:13px}
+ .xp-debrief .rp-meta{gap:5px 8px}
+ .xp-debrief .rp-meta span{padding-left:8px}
+}
+@container (max-width:860px){
+ .xp-debrief .xp-review,.xp-debrief .rp-reel{grid-template-columns:minmax(0,1fr)}
+ .xp-debrief .xp-log{grid-template-columns:88px minmax(0,1fr);gap:12px}
+ .xp-debrief .xp-records .xp-human{max-width:72px}
+ .xp-debrief .xp-chart-top small{display:none}
+}
+@container (max-width:680px){
+ .xp-debrief .rp-profile,.xp-debrief .xp-graphs{grid-template-columns:minmax(0,1fr)}
+ .xp-debrief .rp-scene{border:0;border-top:1px solid var(--border);padding:8px 0 0}
+ .xp-debrief .rp-scene .rp-image{flex-basis:min(42%,128px)}
+ .xp-debrief .xp-profile .xp-picks{width:auto;flex:1}
+ .xp-debrief .xp-profile .xp-picks button{min-width:0;padding-inline:6px}
+ .xp-debrief .xp-records .xp-picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .xp-debrief .xp-records .xp-picks button{padding:6px 2px}
+}
+@container (max-width:485px){
+ .xp-debrief .xp-profile .xp-picks{flex-basis:100%}
+ .xp-debrief #xr-download{flex:1}
+ .xp-debrief .xp-log{grid-template-columns:1fr;gap:6px}
+ .xp-debrief table{margin:0}
+ .xp-debrief .xp-log .xp-human{max-width:70px}
+ .xp-debrief .rp-meta{font-size:13px;gap:5px}
+ .xp-debrief .rp-meta span{padding-left:5px}
+ .xp-debrief .xp-records .xp-picks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .xp-debrief td button{font-size:13px;gap:0;padding-inline:2px}
+ .xp-debrief td button svg{display:none}
+ .xp-debrief .xp-chart-top{font-size:14px}
+ .xp-debrief .xp-chart-foot button{padding-inline:4px}
+ .xp-debrief .xp-toolbar{gap:4px}
+}
+@container (max-width:340px){
+ .xp-debrief .xp-records table{table-layout:fixed}
+ .xp-debrief th:nth-child(1),.xp-debrief th:nth-child(2){width:16%}
+ .xp-debrief th:nth-child(3){width:22%}
+ .xp-debrief th,.xp-debrief td{overflow-wrap:anywhere}
+ .xp-debrief .xp-chart-top span{width:100%}
+ .xp-debrief .xp-quick button{width:100%}
+}
+
+.xp-debrief td button[aria-current=true]{color:var(--teal);background:var(--mint);border-color:var(--teal);text-decoration:none}

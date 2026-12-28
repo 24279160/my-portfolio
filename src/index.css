@@ -1,10 +1,14 @@
-@import "tailwindcss";
-
-body {
-  cursor: none;
-  background-color: #ffffff;
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html{scroll-padding-top:78px}
+body{margin:0}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #aa4803;outline-offset:4px}
+[tabindex="-1"]:focus{outline:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
-
-:root {
-  font-family: 'Urbanist', 'Noto Sans TC', sans-serif;
-}
+#reader .nav a.language,#landing .header-inner nav a.language{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:34px;padding:3px 9px;background:#e9f5f1;border:1px solid #c0e1d7;border-radius:8px;color:#115d52;font-size:13px;font-weight:750;white-space:nowrap;text-decoration:none}
+#reader .nav a.language:hover,#landing .header-inner nav a.language:hover{background:#cfeee4}
+html[lang="en"] #reader .hero h1{line-height:1.15;letter-spacing:-.025em}
+html[lang="en"] #reader .hero .lead,html[lang="en"] #reader section p{line-height:1.65}
+html[lang="en"] #reader .eyebrow{overflow-wrap:anywhere}
+@media(max-width:600px){#reader .nav a.language,#landing .header-inner nav a.language{min-width:34px;min-height:32px;padding-inline:5px}#reader .nav{padding-right:7px}}

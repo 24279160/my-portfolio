@@ -1,0 +1,226 @@
+import {strict as assert} from 'node:assert'
+import {readFile,readdir,stat} from 'node:fs/promises'
+import {pages,identify,basePage,localeKey} from '../src/pages.js'
+
+const documents=new Map(), images=new Set()
+const count={actor:8,store:5,xr:6,job:5,bus:8}
+const phone='tel:+886903832322'
+let links=0
+assert.equal(pages.bus?.path,'/bus-plus/')
+for(const [id,{path,title}] of Object.entries(pages)){
+ const raw=await readFile('dist'+path+'index.html','utf8')
+ assert.equal(identify(path),id)
+ assert(raw.includes('data-page="'+id+'"'))
+ assert(raw.includes('<title>'+title.replaceAll('&','&amp;')+'</title>'),id)
+ assert(!/googleusercontent|file:\/\/|\/Users\/|\/tmp\/|草稿|編輯備註|選材備註|\.xlsx|當前版本|未審稿|V20\.11|搜尋成功率顯著提升|下載CV|內部檢查/.test(raw),id)
+ assert(!/\bhover\s+me\b/i.test(raw),id+' shows a hover prompt')
+ const ids=[...raw.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1])
+ assert.equal(ids.length,new Set(ids).size,id+' duplicate IDs')
+ assert.equal(raw.match(/<h1[ >]/g)?.length,1,id+' heading')
+ const base=basePage(id),english=id.startsWith('en')
+ if(count[base])assert.equal(raw.match(/<section\b/g)?.length,count[base],id+' sections')
+ const alt=pages[localeKey(id,!english)].path
+ assert(raw.includes('href="'+alt+'"'),id+' language switch to '+alt)
+ assert(raw.includes('<html lang="'+(english?'en':'zh-Hant-TW')+'"'),id+' html language')
+ const article=raw.match(/<main[\s\S]*?<\/main>/)?.[0]
+ assert(article,id+' main')
+ if(english){
+  const nonEnglish=article.replace(/<style[^>]*>[\s\S]*?<\/style>/g,'').match(/[一-鿿]+/g)
+  assert(!nonEnglish,id+' untranslated content '+nonEnglish?.slice(0,8))
+ }
+ const pageImages=new Set()
+ for(const [tag] of raw.matchAll(/<img [^>]*>/g)){
+  const file=tag.match(/\ssrc="([^"]+)"/)?.[1]
+  assert(file?.startsWith('/images/')&&tag.includes('alt="'),id+' invalid image '+tag)
+  pageImages.add(file)
+  images.add(file)
+ }
+ documents.set(path,{raw,ids,pageImages})
+}
+for(const [path,{raw}] of documents){
+ for(const m of raw.matchAll(/<a [^>]*href="([^"]+)"/g)){
+  const url=new URL(m[1],'https://preview.invalid'+path)
+  if(url.hostname!=='preview.invalid'){
+   assert(['https:','mailto:'].includes(url.protocol)||m[1]===phone,'Unexpected link '+m[1])
+   continue
+  }
+  const target=documents.get(url.pathname)
+  assert(target,'Missing page '+m[1])
+  if(url.hash)assert(target.ids.includes(url.hash.slice(1)),'Missing anchor '+m[1])
+  links++
+ }
+}
+const page=id=>documents.get(pages[id].path)
+const get=id=>page(id).raw
+const expectImages=(id,names)=>{
+ for(const name of names)assert(page(id).pageImages.has('/images/'+name),id+' missing image '+name)
+}
+for(const id of ['home','en']){
+ assert(get(id).includes('href="'+phone+'"'),id+' phone link')
+ assert(page(id).ids.includes('card-bus'),id+' Bus+ cover')
+ assert(/<h1[^>]*>\s*<button[^>]*class="greeting"[^>]*>[\s\S]*?HI, I AM[\s\S]*?REN\.<\/em>/.test(get(id)),id+' greeting button')
+ expectImages(id,['bus-home.webp','bus-phones.webp','xr-first-person.webp'])
+ const hero=get(id).split('class="intro-summary"')[1].split('class="choices"')[0]
+ const copy=hero.replace(/<[^>]+>/g,'').replace(/\s+/g,' ')
+ assert(copy.includes(id==='en'?'At Reallusion, I managed 3 to 5 projects':'在甲尚，我曾同時管理 3 至 5 個專案'))
+ assert(copy.includes(id==='en'?'Both phases passed acceptance on schedule':'兩期專案皆如期通過驗收'))
+ assert(copy.includes(id==='en'?'10,000':'各入口累計成功啟動逾 1 萬次'))
+ assert.equal((hero.match(/<li>/g)||[]).length,3)
+ assert.deepEqual([...hero.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]),[
+  id==='en'?'/en/xr/':'/xr/',id==='en'?'/en/1111/':'/1111/',
+  'https://actorcore.reallusion.com/3d-motion','https://www.reallusion.com/contentstore/'
+ ])
+ assert.equal((hero.match(/target="_blank" rel="noopener noreferrer"/g)||[]).length,2)
+ const selected=get(id).split('id="selected"')[1].split('</section>')[0]
+ const cards=Array.from(selected.matchAll(/<article id="card-([^"]+)"[^>]*>([\s\S]*?)<\/article>/g))
+ assert.deepEqual(cards.map(m=>m[1]),['actor','store','xr','job','bus'])
+ assert(!/card-pass|活動通行碼|DEMO-OPEN|buscards.jpg|xrchange.jpg/.test(selected))
+ for(const [,name,card] of cards){
+  assert.equal((card.match(/<a /g)||[]).length,1,name+' whole card link')
+  const link=card.split('</a>')[0]
+  assert(link.includes('<img ')&&link.includes('<h3 ')&&link.includes('work-meta')&&link.includes('<ul>')&&link.includes('action-arrow')&&!link.includes('read-specific'))
+ }
+ assert(get(id).includes('href="#pass-demo"'))
+ assert(get(id).includes(id==='en'?'Product &amp; Project Management Portfolio':'產品規劃與專案管理作品集'))
+ const nav=get(id).split('</nav>')[0]
+ assert(nav.includes('class="contact"')&&nav.indexOf('class="language"')>nav.indexOf('class="contact"'))
+ assert(!/查看專案|View project|看分類與篩選機制/i.test(selected))
+ for(let i=0;i<6;i++)assert(page(id).ids.includes('sample-doc-'+i))
+ assert(get(id).includes('href="'+(id==='en'?'/en':'')+'/bus-plus/'),id+' Bus+ link')
+ const labels=get(id).match(/<div class="portrait-labels">([\s\S]+?)<\/div>/)?.[1]
+ assert.equal(labels?.match(/<span[ >]/g)?.length,6,id+' six portrait labels')
+ for(const kind of Object.keys(count)){
+  assert(get(id).includes('href="'+pages[localeKey(kind,id==='en')].path),id+' link to '+kind)
+ }
+}
+for(const text of ['2026.05 – 2026.08','2024.10 – 2026.03','2023.05 – 2024.07','多案管理','排程協調','版本交付', '工作經歷','新台幣 100 萬元','工作文件與原型','QA 驗收','活動通行碼'])assert(get('home').includes(text),text)
+for(const id of ['home','en']){
+ const order=['intro','about','selected','projects','methods','contact'].map(k=>page(id).ids.indexOf(k))
+ assert(order.every((n,i)=>n>=0&&(i===0||n>order[i-1])))
+ assert(!get(id).includes('from=delivery#'))
+ assert.equal((get(id).match(/class="career-row"/g)||[]).length,3)
+ expectImages(id,['xrfield.webp','pass-prd.jpg'])
+}
+assert(!get('home').includes('AI 情境示意')&&!get('home').includes('專案交付'))
+assert(!get('home').includes('其他作品'))
+
+for(const text of ['回歸檢查','從收藏選擇目標職缺','暫選 B 後取消','保留已選履歷與職缺','365 天','模擬送出','2026.05 – 2026.08'])assert(get('job').includes(text),text)
+for(const id of ['interactive','interactive2','checkA','checkB','change','expire','retry','page-home','page-resume','page-apply','later','fromApply'])assert(page('job').ids.includes(id),'Missing 1111 control '+id)
+assert.equal(get('job').match(/重設情境/g)?.length,2)
+assert(get('xr').includes('AI 情境示意'))
+const controls={
+ xr:['xr-play-use-0','xr-play-impact-0','xr-preview','xr-start','xr-next','xr-load-1','xr-edit','xr-prepare-reset','xr-download','xr-report-reset','xr-student-0','xr-student-1','xr-student-2','xr-tool-0','xr-tool-1','xr-tool-2','xr-tool-3','xr-use-0','xr-use-1','xr-impact-0','xr-range-0','xr-range-1','xr-zoom-0','xr-zoom-1'],
+ bus:['bp-tour','bp-reset','bp-scene0','bp-scene1','bp-scene2','bp-search','bp-edit','bp-g0','bp-g1','bp-g2'],
+ actor:['offer-explain','offer-editor','theme-browser'],
+ job:['interactive','interactive2','checkA','checkB','change','expire','retry','page-home','page-resume','page-apply','later']
+}
+for(const [key,list] of Object.entries(controls))for(const lang of [false,true]){
+ const id=localeKey(key,lang)
+ for(const field of list)assert(page(id).ids.includes(field),id+' missing '+field)
+}
+for(const id of ['actor','en-actor']){
+ assert(!get(id).includes('class="query-preview"')&&!get(id).includes('第三個入口是搜尋欄'),'legacy Hand Combat search field')
+ assert.equal(get(id).match(/class="offer-spot /g)?.length,4,id+' interactive Offer map')
+}
+for(const id of ['store','en-store']){
+ assert.equal(get(id).match(/class="pack-open"/g)?.length,3,id+' three products')
+ assert.equal(get(id).match(/class="pack-thumb"/g)?.length,3,id+' clickable thumbnails')
+}
+for(const id of ['xr','en-xr']){
+ for(const name of ['dual-view','scene-end','xc-instructor','xc-trainee','xc-option-0','xc-option-7','scene-reset',...('talk id finish yell refuse calm leave threat stop reset'.split(' ').map(k=>'xc-action-'+k))]) assert(page(id).ids.includes(name),name)
+ assert.equal(get(id).split('class="duo-window"').length,3)
+}
+for (const id of ['home','en']) assert(!/href="(?:\/en)?\/about\/|\/xr\/#report|關於我/.test(get(id)))
+for (const {raw} of documents.values()) assert(!/專案反思|下一步想驗證|交付與反思|查看定格|並排對照|你的第一個判斷|class="reflection"/.test(raw))
+assert(get('actor').includes('2025.02 – 2026.03'))
+for(const term of ['後端資料庫測試','主題分類與篩選機制分批交付','工程團隊依規則實作篩選機制','Hand Combat','分兩週交付'])assert(get('actor').includes(term),term)
+for(const term of ['駕車逃逸','內部驗收','標案'])assert(get('xr').includes(term),term)
+for(const {raw} of documents.values())assert(!/App 宣傳圖|Web 歷史回放 · AI|class="credit-tag"|臨檢盤查教官臺|xr-prepare-source|xr-report-source/.test(raw))
+for (const key of Object.keys(count)) for (const id of [key,'en-'+key]) {
+ const intro = get(id).split('<section id="overview"')[1].split('</section>')[0]
+ assert(intro.includes('class="case-outcome"') && intro.indexOf('case-outcome') > intro.indexOf('class="lead"') && intro.split('class="v9-points"').length===3 && intro.includes('v9-preview') && intro.includes('case-owner'))
+ assert(!intro.includes('sample role'))
+}
+assert(!get('home').includes('頭盔連上系統時') && get('home').includes('軟硬體工程師'))
+assert(get('xr').includes('police-report.png')&&!get('xr').includes('digi.nstc.gov.tw/File/'))
+assert(get('xr').includes('www.npa.gov.tw')&&get('xr').includes('1,000'))
+assert.equal((get('store').match(/class="pk-tile"/g)||[]).length,12)
+for(const term of ['超過 10 個','全部如期上架','pack-controls'])assert(get('store').replace(/<\/?(?:strong|b)>/g,'').includes(term),term)
+assert(get('en').includes('NT$1 million'));assert(get('en-actor').includes('back-end team'))
+for(const id of ['actor','store','xr','job','bus'])assert(get(id).includes('class="case-outcome"'),id)
+for(const {raw} of documents.values())assert(!/角色圖|動作圖|主題圖|製圖工時|14\s*項|Reusing an existing campaign page|沿用既有活動頁/.test(raw),'Remove obsolete copy')
+
+assert(get('store').includes('營運經理負責'))
+for(const text of ['測試版','修訂版','尚未複測','未上線','href="/#card-bus"'])assert(get('bus').includes(text),'Bus+ missing '+text)
+expectImages('store',['wirefight.jpg','wireswat.jpg','wireexplosion.jpg'])
+expectImages('xr',['xrsetup.jpg','xrgroup.jpg','xrreport.jpg','xrcheck.jpg','xrchange.jpg'])
+expectImages('bus',['bushomeold.png','bushomenew.png','busbefore.jpg','buscards.jpg'])
+expectImages('job',['resume.webp','advice.webp'])
+expectImages('actor',['offerwinter.jpg','offergift.jpg','offerthree.png','offerlicense.jpg','offerpage.jpg','actorcore.jpg','search.jpg','motionresults.jpg','themehome.jpg','themetags.jpg','themeresult.jpg'])
+
+// Alternate states, such as the revised Bus+ card, appear only after a click.
+const scripts=(await readdir('dist/assets')).filter(file=>file.endsWith('.js'))
+const bundle=(await Promise.all(scripts.map(file=>readFile('dist/assets/'+file,'utf8')))).join('\n')
+for(const clip of ['fight','swat','explosion','bts','alien-turntable','alien-mixer','actor-tour','store-tour','xr-tour']){
+ const name='/media/'+clip+'.mp4'
+ assert(bundle.includes(name),'Missing media reference '+name)
+ const original=await readFile('public'+name)
+ assert(original.length>1024&&original.includes(Buffer.from('ftyp')),'Invalid MP4 '+name)
+ assert(original.equals(await readFile('dist'+name)),'Video differs from source '+name)
+}
+assert(bundle.includes('/images/busafter.jpg'),'Missing Bus+ revised state')
+const used=new Set([...images,...(bundle.match(/\/images\/[\w.-]+\.(?:jpg|webp|png|gif)/g)||[])])
+const inventory=async dir=>new Set((await readdir(dir)).filter(file=>!file.startsWith('.')).map(file=>'/images/'+file))
+const originals=await inventory('public/images')
+assert.deepEqual(await inventory('dist/images'),originals,'Published assets differ from public/images')
+for(const file of used){
+ assert(originals.has(file),'Referenced image is missing '+file)
+ assert((await stat('dist'+file)).size>1000,'Empty image '+file)
+}
+for(const file of originals)assert(used.has(file),'Unused public image '+file)
+for(const [route,{raw}] of documents){
+ for(const part of ['read-progress','nav-trace'])assert.equal(raw.split('class="'+part+'"').length,2,route+' single shared '+part)
+}
+for(const id of ['en','home']){
+ assert(get(id).includes('class="portrait-plane"')&&get(id).includes('class="portrait-sketch"'))
+ assert(get(id).includes('class="win-number"'))
+}
+assert.equal(documents.size,14,'Two languages × seven pages')
+for(const en of [false,true]){
+ const home=localeKey('home',en)
+ const flow=localeKey('workflow',en)
+
+ assert(get(home).includes('class="phone-pair"'))
+ assert(page(flow).ids.includes('review'))
+ assert(!pages[localeKey('about',en)])
+ assert(get(home).includes(en?'10,000':'1 萬次'))
+ assert(get(localeKey('job',en)).includes(pages[flow].path+'#review'))
+ assert(get(localeKey('actor',en)).includes('id="offer-editor"'))
+ assert(get(localeKey('actor',en)).includes('id="actor-annotation"'))
+ assert(!get(flow).includes('改一份履歷'))
+ for(const stamp of ['05.28','06.02','06.11','07.21']) assert(!get(flow).includes(stamp))
+ for(const [part,n] of Object.entries({task:8,issue:5}))for(let i=0;i<n;i++)assert(page(flow).ids.includes('ai-'+part+'-pick-'+i))
+ assert.equal((get(flow).match(/<button[^>]* aria-pressed/g)||[]).length,13)
+ assert(!/ai10-(audit|flow)|ai-(sample|audit)-pick-|流程圖調整前後|我怎麼建立和驗證一套 Skill/.test(get(flow)))
+ assert.equal((get(home).match(/class="story"/g)||[]).length,5)
+ for(const name of ['actor','store','xr','job','bus'])assert(page(home).ids.includes('card-'+name))
+ for(const name of ['home','actor','store','xr','job','bus','workflow']){
+  const raw=get(localeKey(name,en))
+  assert.equal(raw.split('id="contact"').length,2)
+  assert(raw.includes('mailto:a199b5c20@gmail.com')&&raw.includes('tel:+886903832322'))
+ }
+}
+console.log('Checked',documents.size,'pages,',links,'internal links,',used.size,'images and',2*Object.values(count).reduce((a,b)=>a+b,0),'localized case sections and nine videos.')
+
+for(const en of [true,false]){
+ const xr=get(localeKey('xr',en))
+ const prep=xr.split('id="ready"')[1].split('id="scenario"')[0]
+ const report=xr.split('id="report"')[1].split('id="delivery"')[0]
+ for(const area of [prep,report]){
+  assert(area.includes('xr-preparation.png')&& !area.includes('xrchange.jpg'))
+ }
+ for(const id of ['lesson-check','lesson-traffic','mode-manual','mode-script'])assert(prep.includes('id="xr-'+id+'"'))
+ for(const [name,n] of Object.entries({actor:0,store:2,xr:3,job:1,bus:3})){
+   assert.equal((get(localeKey(name,en)).match(/class="v9-value"/g)||[]).length,n)
+ }
+}

@@ -1,0 +1,125 @@
+#reader .ac8-list {
+  margin: 18px 0;
+  padding-left: 1.25em;
+}
+#reader .ac8-list li + li {margin-top: 9px}
+#reader .ac8-list li::marker {color: var(--copper)}
+#reader .ac8-list b {margin-right: .6em}
+#reader .ac8-lab {
+  margin: 25px 0;
+  font-size: 16px;
+  line-height: 1.65;
+  scroll-margin-top: 20px;
+}
+#reader .ac8-lab h3 {font-size: clamp(20px, 2.3vw, 25px)}
+#reader .ac8-lab button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  margin: 0;
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: color .15s, background-color .15s, border-color .15s;
+}
+#reader .ac8-lab button:is([aria-pressed=true],:not([aria-disabled=true]):hover) {
+  color: var(--copper);
+  background: var(--sand);
+  border-color: var(--copper);
+}
+#reader .ac8-lab button[aria-disabled=true] {opacity: .33; cursor: default}
+#reader .ac8-lab button:focus-visible {outline: 3px solid var(--copper); outline-offset: 2px}
+#reader .ac8-options {display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px}
+#reader .ac8-compare {
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  overflow: hidden;
+  max-width: 100%;
+  grid-template-columns: minmax(0, 35%) minmax(0, 1fr);
+  gap: clamp(16px, 2.6vw, 32px);
+  align-items: center;
+  padding: clamp(14px, 2vw, 24px);
+}
+#reader .ac8-pose {position: relative; width: min(100%, 280px); margin: auto}
+#reader .ac8-pose button {
+  display: block;
+  width: 100%;
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: var(--ink);
+  cursor: zoom-in;
+  border-radius: 10px;
+}
+/* Frame the final pose at (618,69) in the unmodified portfolio illustration. */
+#reader .ac8-pose button img {
+  position: absolute;
+  width: calc(1157 / 280 * 100%);
+  height: auto;
+  max-width: none;
+  top: calc(-69 / 280 * 100%);
+  left: calc(-618 / 280 * 100%);
+}
+#reader .ac8-pose button::after {
+  content: '＋';
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  background: #101829db;
+  color: white;
+  border: 1px solid #ffffff77;
+  border-radius: 50%;
+  font: 500 19px/30px var(--eng);
+  width: 30px;
+}
+#reader .ac8-points {position: absolute; inset: 0; pointer-events: none}
+#reader .ac8-points span, #reader .ac8-clues span {
+  display: inline-grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--ink);
+  font: bold 13px var(--eng);
+}
+#reader .ac8-points span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 5px #ffb98144;
+  border: 1px solid white;
+}
+#reader .ac8-points span:nth-child(1) {left: 72%; top: 32%}
+#reader .ac8-points span:nth-child(2) {left: 38%; top: 46%}
+#reader .ac8-points span:nth-child(3) {left: 43%; top: 90%}
+#reader .ac8-caption strong {
+  display: block;
+  margin: 18px 0 12px;
+  font-size: clamp(18px, 2vw, 23px);
+  line-height: 1.4;
+}
+#reader .ac8-caption p {font-size: 15px; color: var(--dull)}
+#reader .ac8-clues {display: flex; flex-wrap: wrap; gap: 8px 15px; margin: 0 0 14px; padding: 0}
+#reader .ac8-clues li {display: flex; gap: 6px; align-items: center; font-size: 14px; font-weight: 650}
+@media (max-width: 630px) {
+  #reader .ac8-compare {grid-template-columns: minmax(0, 1fr)}
+  #reader .ac8-pose {max-width: 220px}
+  #reader .ac8-options button {padding-inline: 5px}
+  #reader .ac8-caption strong {margin-top: 12px}
+  #reader .ac8-clues {gap: 6px 9px}
+}
+@media (prefers-reduced-motion: reduce) {
+  #reader .ac8-lab button {transition: none}
+}

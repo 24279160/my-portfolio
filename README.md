@@ -1,16 +1,67 @@
-# React + Vite
+# 鄭人豪 · 產品規劃與專案管理作品集 V16
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[中文版](https://ren-hao-portfolio.vercel.app/) · [English](https://ren-hao-portfolio.vercel.app/en/)
 
-Currently, two official plugins are available:
+首頁、五篇專案和 AI 協作各有中英文版，共 14 頁。原始截圖與外部資料保留來源語言。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 本機預覽
 
-## React Compiler
+執行 `npm ci` 和 `npm run dev`。互動展示使用範例資料，重新整理後會重置。
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 導覽與展示
 
-## Expanding the ESLint configuration
+- 首頁依序為自我介紹、工作經歷、精選作品、工作文件、AI 協作和聯絡方式。自介併回首頁，保留人像旁的六個標籤。五篇專案先介紹產品、對象與情境，再以條列說明成果和工作內容。
+- ActorCore 的描述式搜尋以 12 筆範例在本機比對。分別從首頁分類及商品標籤進入 Hand Combat，觀察兩條路徑如何共用篩選和預覽。套組和單件使用範例價格，預覽以定格呈現。
+- Offer 圖解可捲動及放大。換檔原型含 13 個編輯位置（11 個圖文版位及 2 個區塊標題），可選素材或上傳圖片、更改文案、圖片和各按鈕的連結、調整排序。儲存後可在前台核對目的地。New Release 和 Best Seller 由系統帶入，兩列可切換分類、翻頁與查看連結。價格與商品資料為示意，展示的官網檔期為離任後的公開素材。
+- Content Store 收錄 3 款角色與 9 款動作商品。HD Alien Mixer 可看角色原型、混合造型及 Showcase。Wire Stunts 可切換商品頁、示範片、幕後與封面。Explosion Stunts 長頁以官方內容與影片截圖重排。
+- 警政 XR 使用為作品集重新設計的操作介面和示意資料。訓前檢查設備，訓中切換角色反應、不同觀察視角及環境，訓後從學員紀錄查看示意片段。建議使用支援 WebGL 的瀏覽器。
+- ActorCore、Content Store、警政 XR 的導讀使用三段無聲影片，來自個人保存的商城介紹影片、SWAT Stunts 商品頁操作錄影和 TVBS 報導。下方縮圖連向六部 YouTube 影片的相關時間點，需連網觀看。減少動態偏好啟用時，顯示影片封面。
+- 1111 可試用履歷帶入、目標職缺選取、更新提醒、失效、失敗重試及成功儲存。健檢累計啟動次數涵蓋所有入口，同一人可多次啟動。
+- Bus+ 開場使用原作品集的三支手機圖片，只提供已製作的公車流程。可將 508 泰山分駐所加入收藏，展開 903 查看車況，或直接切換測試版與修訂版。提案未上線，修訂版尚未複測。
+- AI 協作涵蓋八項工作、五種修正經驗、如何驗證與責任界線。工時為個人估計。沒有附上原工單或公司內部資料。
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## V16 互動與素材
+
+- 首頁照片有三層視差，滑入才出現介面草圖和判斷流程。六個技能標籤各自浮動，滑鼠離開後回位。觸控裝置可直接閱讀所有內容。
+- 共用導覽與閱讀效果涵蓋首頁、五個專案與 AI 協作的中英文版。首頁五張作品卡在桌機、平板和手機各為三、二、一欄。語言切換在最右側，精選作品每張卡片共用一個連結，滑入或鍵盤聚焦時換圖，專案導讀在原位淡入。頁尾名片可跟著游標傾斜，紙飛機從標題飛到信箱。頁尾提供寄信、電話、複製信箱及 vCard 下載。關閉動畫仍可操作。內頁在小螢幕可橫向捲動目錄。
+- XR 的三階段總覽和訓中情境各有三組圖文，往下捲動時依序顯示，回捲時保留已讀內容。使用鍵盤可直接聚焦，偏好減少動態時完整顯示。
+- 訓中示意的角色與員警共用動作時間，待機更新上限 18 fps，動作上限 36 fps。視窗隱藏或畫面離開可視區時停止更新。實際流暢度取決於裝置。訓前可分別選擇教案（臨檢盤查或交通攔查）與控制方式（手動或腳本）。交通攔查至少需要一輛車。變更後按「套用」，模擬全員就緒、啟動訓練，再進入教官臺。腳本會在展示區可見時推進，可暫停、逐步播放或手動接管。訓後報告沿用教案、場景與起始模式，事件與曲線取自獨立示例。可從時間跳到 5 秒歷史回放。
+- 商品一覽統一以 16:9 顯示，五張新封面沿用提供的原始檔，HD Urban Kings 僅在顯示時隱藏上下黑邊。Avenging Warriors 的來源為 299 × 168，放大後清晰度有限。
+- 首頁以活動通行碼示範規格、流程、原型、專案管理、API 與 QA。模擬甘特圖的六個項目可切換檢視。驗收示範可先提交 DEMO-INVITE，關閉未受邀提示後，改填 DEMO-OPEN 加入場次。
+
+## 開發與驗證
+
+建議使用 Node.js 22.12 以上的 LTS 版本與 npm。單檔閱讀備援及分頁包需要 Python 3 和 lxml。
+
+```sh
+npm ci
+npm run dev
+```
+
+另開終端機，在專案根目錄執行以下指令。
+
+```sh
+npm run lint
+npm run build
+npm run verify
+node scripts/verify-actions.mjs
+node scripts/test-work-sample.mjs
+node scripts/test-xr.mjs
+node scripts/test-scenario.mjs
+node scripts/test-engine.mjs
+node scripts/test-bus.mjs
+node scripts/test-store.mjs
+node scripts/test-search.mjs
+node scripts/test-theme.mjs
+node scripts/test-offer.mjs
+npm run offline
+python3 scripts/build-review.py
+node scripts/verify-review.cjs
+python3 scripts/portable.py Ren-V16.zip
+```
+
+靜態網站在 dist，含中文及英文各七條路徑。單檔交付版由 review.html 更名為 Ren-V16.html。元件和離線導覽測試未涵蓋真機觸控及外部連結的即時可用性。
+
+## 部署
+
+Vercel 使用 Node.js 24、`npm run build` 和輸出目錄 `dist`。正式站從 `main` 分支部署。

@@ -1,0 +1,162 @@
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict')
+const raw=fs.readFileSync(process.argv[2]==='-'?0:(process.argv[2]||__dirname+'/../review.html'),'utf8')
+assert.equal(raw.split('</script>').length,2)
+const code=raw.split('<script>')[1].split('</script>')[0]
+const header=raw.split('<script>')[0]
+const source=fs.readFileSync(process.argv[3]||__dirname+'/../preview.html','utf8')
+const unpack=text=>JSON.parse(text.split('const data=')[1].split('\nconst one=q')[0])
+const origin=unpack(source)
+const bundle=unpack(raw)
+assert.equal(Object.keys(origin.pages).length,14)
+assert.deepEqual(Object.keys(origin.pages).sort(),Object.keys(bundle.pages).sort())
+for(const [path,body] of Object.entries(origin.pages))assert(body===bundle.pages[path],path+' changed during packaging')
+assert.deepEqual(Object.keys(origin.videos).sort(),Object.keys(bundle.videos).sort())
+assert(Object.keys(origin.videos).length>=4)
+for(const [path,body] of Object.entries(origin.videos)){
+ assert(body===bundle.videos[path],path+' changed during packaging')
+ assert.equal(Buffer.from(body,'base64').subarray(4,8).toString(),'ftyp',path)
+}
+assert(origin.js===bundle.js,'Browser JavaScript changed during packaging')
+assert.deepEqual(Object.keys(bundle.images).sort(),Object.keys(origin.images).sort())
+assert(header.includes('完整作品集 V16'))
+assert(header.includes('<header hidden>'))
+assert.equal((header.match(/<article id="read-[a-z]+"/g)||[]).length,7)
+const assets={}
+for (const m of header.matchAll(/<img [^>]*>/g)){
+ const id=m[0].match(/\bid="(asset-\d+)"/)?.[1]
+ const src=m[0].match(/\bsrc="([^"]+)"/)[1]
+ assert(src.startsWith('data:image/'))
+ if(id)assets['#'+id]=src
+}
+for (const [path,id] of Object.entries(bundle.images)){
+  const data=assets['#'+id]
+  assert(data&&data.split(',')[1]===origin.images[path],path)
+  if(path.endsWith('.gif'))assert(data.startsWith('data:image/gif;base64,')&&Buffer.from(origin.images[path],'base64').subarray(0,3).toString()==='GIF',path)
+  if(path.endsWith('.png'))assert(data.startsWith('data:image/png;base64,'),path)
+}
+const phone=origin.pages['/'].match(/href="(tel:[^"]+)"/)[1]
+let current,listener,focus,languageListener
+assert(!header.includes('id="menu"'))
+const state={nav:{setAttribute(){}}}
+const sizes=['100%','768px','390px','320px'].map(width=>({dataset:{width},setAttribute(){}}))
+const fake={
+ documentElement:{},
+ querySelector(q){
+  if(assets[q])return {getAttribute:name=>{assert.equal(name,'src');return assets[q]}}
+  return state[q]??={replaceChildren(target){current=target;target.onload()},focus(){}}
+ },
+ querySelectorAll(){return sizes},
+ createElement(){
+  return {dataset:{},style:{},clientWidth:980,contentWindow:{scrollY:120,scrollTo(x,y){this.scrollY=y}},contentDocument:{
+    addEventListener(t,f){
+      if(t==='click')listener=f
+      if(t==='portfolio-language')languageListener=f
+    },
+    getElementById(id){
+      if(!id)return null
+      assert(current.srcdoc.includes('id="'+id+'"'),id)
+      return {scrollIntoView(){},hasAttribute(){return true},focus(){focus=id}}
+    }
+  }}
+ }
+}
+const context=vm.createContext({URL,atob,Blob,Uint8Array,document:fake,window:{addEventListener(){}},requestAnimationFrame:f=>f()})
+vm.runInContext(code,context)
+const blobs=vm.runInContext('urls',context)
+for(const path of [...Object.keys(origin.images),...Object.keys(origin.videos)]){
+ assert(blobs[path]?.startsWith('blob:'),'Missing object URL '+path)
+}
+const markup=()=>current.srcdoc.split('<script type="module">')[0]
+const go=link=>{
+ let intercepted=false
+ listener({defaultPrevented:false,target:{closest:()=>({classList:{contains:()=>false},getAttribute:()=>link})},preventDefault(){intercepted=true}})
+ assert.equal(intercepted,/^[#/]/.test(link),link)
+}
+const checkPage=page=>{
+ const html=current.srcdoc
+ const body=markup()
+ assert(body.includes('data-page="'+page+'"'),page)
+ assert(!/\/(images|media)\/[a-zA-Z0-9.-]+\.(jpg|png|webp|gif|mp4)/.test(html),page+' unresolved asset reference')
+ assert(!/\bhover\s+me\b/i.test(body),page+' hover prompt')
+ assert(html.includes('<script type="module">'))
+ assert(!html.includes('src="/assets/'))
+ assert(!html.includes('href="/assets/'))
+ if(page==='workflow'||page==='en-workflow')assert(body.includes('id="review"')&&body.includes('class="lab-box"'))
+ else assert(body.includes('src="blob:'),page+' missing inline image')
+ const js=html.split('<script type="module">')[1].split('</script>')[0]
+ new vm.Script(js)
+ if(page==='home'||page==='en'){
+  assert(body.includes('href="'+phone+'"'),page+' phone link')
+  assert(body.includes('id="card-bus"'),page+' Bus+ cover')
+  go(phone)
+ }
+ if(page==='store'||page==='en-store'){
+  for(const path of Object.keys(origin.videos))assert(js.includes(blobs[path]),path+' missing video mapping')
+  for(const name of ['fight','swat','explosion'])assert(body.includes(blobs['/images/wire'+name+'.jpg']),name)
+ }
+ if(page==='bus'||page==='en-bus'){
+  for(const name of ['bushomeold.png','bushomenew.png'])assert(body.includes(blobs['/images/'+name]),name)
+  assert(body.includes(blobs['/images/busbefore.jpg']))
+  assert(js.includes(blobs['/images/busafter.jpg']))
+  assert.equal((body.match(/<section /g)||[]).length,(origin.pages['/bus-plus/'].match(/<section /g)||[]).length)
+ }
+}
+checkPage('home')
+assert.equal(state.header.hidden,true);assert.equal(state['#openbar'].hidden,false)
+go('/bus-plus/')
+assert.equal(current.dataset.renTo,undefined)
+checkPage('bus')
+state['#gohome'].onclick()
+checkPage('home')
+go('#selected');assert.equal(focus,'selected')
+current.contentWindow.scrollY=1500
+go('/1111/');checkPage('job')
+go('#interactive');assert.equal(focus,'interactive')
+go('#interactive2');assert.equal(focus,'interactive2')
+state['#back'].onclick();state['#back'].onclick();state['#back'].onclick()
+checkPage('home');assert.equal(current.contentWindow.scrollY,1500)
+go('/#projects')
+go('/actorcore/?from=delivery#delivery')
+assert.equal(focus,'delivery');assert(markup().includes('data-from="delivery"'));checkPage('actor')
+go('/#projects');assert.equal(focus,'projects')
+go('/actorcore/#offer');checkPage('actor');assert.equal(focus,'offer')
+assert(markup().includes(blobs['/images/offerpage.jpg']))
+go('/actorcore/#theme');checkPage('actor');assert.equal(focus,'theme')
+for(const name of ['home','tags','result'])assert(markup().includes(blobs['/images/theme'+name+'.jpg']))
+go('/content-store/#motion');checkPage('store');assert.equal(focus,'motion')
+go('/xr/#report');checkPage('xr');assert.equal(focus,'report')
+go('#scenario');assert.equal(focus,'scenario')
+go('/bus-plus/#solution');checkPage('bus');assert.equal(focus,'solution')
+assert(markup().includes('id="bp-search"'))
+go('/bus-plus/#revision');checkPage('bus');assert.equal(focus,'revision')
+go('/#card-bus');checkPage('home');assert.equal(focus,'card-bus')
+go('/en/');checkPage('en')
+state['#gohome'].onclick();checkPage('en')
+for(const route of ['/actorcore/','/content-store/','/xr/','/1111/','/bus-plus/']){
+ const english='/en'+route
+ const id=origin.pages[english].match(/data-page="([^"]+)"/)[1]
+ go(english);checkPage(id)
+ assert(markup().includes('lang="en"'),english)
+}
+assert.equal(typeof languageListener,'function','Language event registration')
+languageListener({detail:{route:'/bus-plus/#solution',en:false}})
+assert.equal(vm.runInContext('activePath',context),'/bus-plus/#solution')
+languageListener({detail:{route:'/en/bus-plus/#solution',en:true}})
+assert.equal(vm.runInContext('activePath',context),'/en/bus-plus/#solution')
+go('/en/#card-bus');checkPage('en');assert.equal(focus,'card-bus')
+go('/bus-plus/');checkPage('bus')
+for(const b of sizes){b.onclick();assert.equal(current.style.width,b.dataset.width)}
+for (const [path,page] of Object.entries(origin.pages)){
+ const id=page.match(/data-page="([^"]+)"/)[1]
+ go(path);checkPage(id)
+ for(const [,fragment] of page.matchAll(/<section [^>]*id="([^"]+)"/g)){
+    go('#'+fragment);assert.equal(focus,fragment)
+ }
+}
+state['#closebar'].onclick()
+assert.equal(state.header.hidden,true)
+assert.equal(state['#openbar'].hidden,false)
+state['#openbar'].onclick()
+assert.equal(state.header.hidden,false)
+assert.equal(state['#openbar'].hidden,true)
+console.log('PASS V16, 14 bilingual pages, language events, videos, JS and images, no page dropdown, toolbar, offline navigation, contact links, image mapping, scroll restoration, viewport selector and case anchors.')

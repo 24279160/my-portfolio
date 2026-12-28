@@ -1,0 +1,54 @@
+#reader .pk-showcase{margin:36px 0 42px;padding-top:30px;border-top:1px solid var(--line);line-height:1.5}
+#reader .pk-showcase h3{margin:0;font-size:clamp(21px,2vw,26px);letter-spacing:-.025em}
+#reader .pk-hint{margin-top:6px;color:var(--dull);font-size:15px}
+#reader .pk-showcase h4{display:flex;align-items:center;gap:10px;font-size:17px;margin:25px 0 12px}
+#reader .pk-showcase h4 span{font:700 13px var(--eng);color:var(--copper);padding-left:10px;border-left:1px solid var(--line)}
+#reader .pk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 16px;align-items:start}
+#reader .pk-showcase button{border:0;background:none;color:inherit;cursor:pointer;font:inherit;padding:0;min-width:0;touch-action:manipulation}
+#reader .pk-tile{display:grid;gap:9px;text-align:left;border-radius:12px}
+#reader .pk-thumb{display:block;width:100%;overflow:hidden;border-radius:12px;aspect-ratio:16/9;background:#101216}
+#reader .pk-thumb img,#reader .pk-image img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;object-position:center}
+/* The 640 × 480 frame has 60px black bars above and below the 16:9 artwork. */
+#reader .pk-showcase img[data-letterboxed=true]{object-fit:cover}
+#reader .pk-label{display:flex;align-items:center;justify-content:space-between;gap:4px;font:700 15px/1.4 var(--eng)}
+#reader .pk-label svg{color:var(--copper);flex:none}
+#reader .pk-tile:is(:hover,:focus-visible) .pk-label{color:var(--copper)}
+/* Scale the whole frame so the edges and pack titles remain visible. */
+#reader .pk-showcase .pk-tile:is(:hover,:focus-visible) .pk-thumb img{transform:none}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  #reader .pk-thumb{transition:transform .36s cubic-bezier(.25,.8,.3,1)}
+  #reader .pk-tile:is(:hover,:focus-visible) .pk-thumb{transform:scale(1.035)}
+}
+html:has(dialog.pk-pop[open]){overflow:hidden}
+#reader .pk-pop{width:min(950px,94vw);max-width:none;max-height:93vh;max-height:93dvh;margin:auto;overscroll-behavior:contain;border:none;padding:0;background:white;color:var(--ink);border-radius:16px;overflow:auto}
+#reader .pk-pop::backdrop{background:#0b121fc9}
+#reader .pk-top{display:flex;align-items:center;gap:5px;padding:11px 16px 11px 22px;background:white;position:sticky;top:0;z-index:1}
+#reader .pk-top strong{font:700 clamp(17px,2vw,22px)/1.2 var(--eng);margin-right:auto}
+#reader .pk-counter{font:600 14px var(--eng);font-variant-numeric:tabular-nums;color:var(--dull);margin-right:9px;white-space:nowrap}
+#reader .pk-top button{display:grid;place-items:center;border:1px solid var(--line);width:42px;height:42px;border-radius:50%;flex:none}
+#reader .pk-top button:hover{background:var(--sand);color:var(--copper)}
+#reader .pk-top .pk-close{order:1;margin-left:7px;background:var(--fog);border-color:transparent}
+#reader .pk-image{display:flex;justify-content:center;background:#101216}
+#reader .pk-image img{max-width:108.44vh;max-width:108.44dvh}
+#reader .pk-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:15px 22px 18px}
+#reader .pk-links a{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:600;min-height:42px;text-decoration:none}
+#reader .pk-links a:first-child{color:var(--copper);background:var(--sand);border-radius:8px;padding:0 13px}
+#reader .pk-links a:hover{text-decoration:underline}
+@media(prefers-reduced-motion:no-preference){
+  #reader .pk-pop[open],#reader .pk-image img{animation:pk-enter .24s ease-out}
+  @keyframes pk-enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(max-width:680px){
+  #reader .pk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 12px}
+  #reader .pk-thumb{border-radius:9px}
+  #reader .pk-label{font-size:14px}
+  #reader .pk-top{padding:10px 10px 10px 14px}
+  #reader .pk-top button{width:38px;height:38px}
+  #reader .pk-top .pk-close{margin-left:0}
+  #reader .pk-links{padding:12px 15px;column-gap:13px}
+  #reader .pk-counter{display:none}
+}
+@media(max-width:370px){
+  #reader .pk-label{font-size:13px}
+  #reader .pk-top strong{font-size:15px}
+}

@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+<title>活動通行碼｜互動原型</title>
+<style>
+:root{
+  --page:#f3f6f7;--paper:#fff;--ink:#18292e;--mid:#52676c;--quiet:#64777b;--rule:#dfe7e9;
+  --wash:#f1f5f6;--field:#f8fafb;--turq:#007773;--hover:#e5f6f3;--hero:#e0f4ef;--heroInk:#134945;
+  --heroSub:#35635f;--heroRule:#c3e8de;--accent:#5fd5ce;--soft:#d4e1e3;--radius:19px;
+  --phone:660px;--sans:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC","Segoe UI",Arial,sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(ellipse at 26% 43%,#deecec72,transparent 49%),var(--page);min-height:100vh;color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+button,select,input{font:inherit;color:inherit;min-width:0}
+button,select{cursor:pointer}
+button{background:none;border:0;margin:0;padding:0;touch-action:manipulation}
+button:disabled,select:disabled{cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #1dafa7;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+svg{display:block;flex-shrink:0}
+.ico{width:1.25em;height:1.25em;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none;vertical-align:middle}
+.wrap{width:min(922px,100% - 64px);margin:auto;padding:clamp(26px,4.6vh,60px) 0 22px}
+.mast,.headline,.line,.seg,.tabbar,.titleline,.utility,.mast-end,.foot,.identity{display:flex;align-items:center}
+.mast,.titleline,.line,.foot{justify-content:space-between}
+.mast{gap:14px;margin-bottom:25px}
+.identity{gap:16px}
+.mark{display:grid;place-items:center;border-radius:16px;background:#087d79;color:#fff;box-shadow:inset 0 1px 0 #ffffff40,0 4px 10px #12665a1b;width:56px;height:56px;flex:none}
+.mark .ico{width:37px;height:37px;stroke-width:1.5}
+.headline{gap:14px}
+h1{font-size:28px;line-height:1.3;font-weight:740;letter-spacing:.035em}
+.headline span{border-left:1px solid #afc3c6;padding-left:14px;color:var(--mid);font-size:16px;font-weight:500;letter-spacing:.05em}
+.sub{font-size:14px;color:var(--mid);margin-top:5px}
+.utility{gap:7px;font-size:14px;font-weight:570;white-space:nowrap;min-height:40px;padding:0 15px;border:1px solid var(--soft);border-radius:11px;background:var(--paper);box-shadow:0 2px 3px #051e3005}
+.utility .ico{font-size:14px}
+.mast-end{gap:8px}
+.pocket{display:none}
+.layout{display:grid;grid-template-columns:350px minmax(0,1fr);column-gap:clamp(30px,4.3vw,58px);row-gap:16px;grid-template-rows:max-content auto}
+.emulator{grid-area:1/1/3/2;position:sticky;top:20px;align-self:start;display:flex;justify-content:center;min-width:0}
+.guide{position:relative;display:flex;align-items:center;isolation:isolate;min-height:126px;overflow:hidden;border:1px solid var(--heroRule);border-radius:var(--radius);background:var(--hero);padding:17px 136px 17px 23px;color:var(--heroInk)}
+.guide:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(circle,#50aa9d40 1px,transparent 1.4px) 100% 0/11px 11px;mask-image:linear-gradient(90deg,transparent 52%,#000 105%)}
+.guide h2{font-size:18px;font-weight:700;letter-spacing:.015em;line-height:1.45}
+.guide p{font-size:14px;line-height:1.7;margin-top:6px;color:var(--heroSub);overflow-wrap:anywhere}
+.guide strong{font:600 13px/1.35 var(--mono);color:var(--heroInk);background:#ffffffa8;border:1px solid #489c8e38;padding:2px 5px;border-radius:5px;white-space:nowrap}
+.guide-art{position:absolute;width:145px;right:1px;top:50%;transform:translateY(-50%);z-index:-1;pointer-events:none}
+.guide:not(.warm) .art-alert,.guide.warm .art-check{display:none}
+.guide.warm{--hero:#fff1df;--heroInk:#704116;--heroSub:#7a5121;--heroRule:#f7d9ad}
+.board{min-width:0;align-self:start;background:var(--paper);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:0 8px 24px #13363906,0 2px 5px #25474803;overflow:hidden}
+.tabbar{border-bottom:1px solid var(--rule);height:57px;padding:0 23px;gap:27px}
+.tabbar button{position:relative;height:100%;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--quiet);font-weight:600;font-size:16px;padding:0 3px}
+.tabbar button[aria-pressed=true]{color:var(--turq);font-weight:700}
+.tabbar button[aria-pressed=true]:after{content:"";position:absolute;height:3px;background:var(--turq);bottom:-1px;left:0;right:0;border-radius:4px 4px 0 0}
+.tabbar button:last-child.to-device{margin-left:auto;font-size:13px;color:var(--turq);display:none}
+.opts,.routes{padding:19px 23px 22px}
+.settings{display:grid;gap:11px}
+.line{gap:8px;min-height:37px}
+.line .key{color:var(--mid);font-weight:520;font-size:14px;white-space:nowrap}
+.line .group{width:70%;max-width:315px;min-width:0}
+.seg{padding:3px;background:var(--wash);border-radius:10px;gap:3px}
+.seg button{padding:6px 0;flex:1;line-height:20px;font-size:14px;font-weight:530;color:var(--mid);border-radius:8px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--paper);color:var(--turq);font-weight:670;box-shadow:0 1px 3px #1935351e,0 0 0 1px #17383c09}
+.seg button:disabled{opacity:.6}
+.pick{position:relative}
+.pick select{appearance:none;-webkit-appearance:none;background:var(--field);border:1px solid var(--rule);border-radius:9px;padding:6px 34px 6px 12px;width:100%;font-size:14px;height:38px;text-overflow:ellipsis;line-height:1.3}
+.pick .ico{position:absolute;right:12px;top:10px;width:18px;color:var(--mid);pointer-events:none}
+.noperm{color:var(--mid);font-size:13px;line-height:1.6}
+.codebox{margin-top:19px;border-top:1px solid var(--rule);padding-top:16px}
+.titleline{margin-bottom:11px;gap:5px}
+.titleline h3,.qset h3{font-size:15px;letter-spacing:.025em;font-weight:670}
+.titleline span,.qnote{font-size:13px;color:var(--quiet)}
+.pick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sample{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:13px;min-height:42px;border:1px solid var(--rule);border-radius:9px;background:var(--field);padding:7px 12px;color:var(--mid)}
+.sample span:last-child{font-size:13px;white-space:nowrap}
+.sample b{font:650 13px/1.55 var(--mono);letter-spacing:.01em;color:var(--turq)}
+.sample:last-child b{font:600 13px/1.55 var(--sans)}
+.sample.chosen{border-color:var(--turq);background:var(--hover)}
+.sample:disabled{opacity:.5}
+.routes{display:grid;gap:13px}
+.qnote{line-height:1.65}
+.qset h3{font-size:14px;margin-bottom:7px;color:var(--mid)}
+.paths{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}
+.paths button{padding:7px 12px;min-height:37px;background:var(--field);border:1px solid var(--rule);border-radius:9px;font-size:14px;font-weight:500;line-height:1.45}
+.paths button[aria-pressed=true]{color:var(--turq);background:var(--hover);border-color:var(--turq);font-weight:610}
+.foot{margin-top:22px;padding:14px 0;border-top:1px solid var(--rule);font-size:12px;color:var(--quiet);gap:10px;align-items:flex-start}
+.foot p{display:flex;gap:6px;align-items:flex-start}
+.foot .ico{margin-top:2px}
+.foot details{max-width:55%;text-align:right}
+.foot summary{cursor:pointer;display:inline-flex;align-items:center;gap:4px;color:var(--mid);font-size:13px}
+.foot details[open] summary .ico{transform:rotate(180deg)}
+.foot details div{text-align:left;padding-top:8px;line-height:1.8}
+.foot summary::-webkit-details-marker{display:none}
+@media(hover:hover){.paths button:hover,.utility:hover,.sample:hover:not(:disabled){border-color:var(--turq);color:var(--turq);background:var(--hover)}.tabbar button:hover,.seg button:not(:disabled):hover{color:var(--turq)}}
+
+/* 手機畫面 */
+.device{width:min(100%,332px);height:var(--phone);border:1px solid #656c70;border-radius:45px;padding:8px;background:linear-gradient(126deg,#565f64,#171c1e 12%,#24282a 76%,#484f51);box-shadow:0 21px 36px -16px #0e30385c,0 5px 9px #162e331a,inset 0 0 0 1.5px #92999b,inset 0 0 0 3px #141717;position:relative;color-scheme:dark}
+.device:before,.device:after{content:"";position:absolute;background:#3f4749;width:3px;border-radius:2px;z-index:-1}
+.device:before{height:43px;left:-3px;top:140px;box-shadow:0 56px #3f4749}
+.device:after{height:70px;right:-3px;top:168px}
+.glass{--phoneBase:#0c1012;--edge:#272f32;width:100%;height:100%;isolation:isolate;position:relative;border-radius:37px;overflow:hidden;display:flex;flex-direction:column;background:var(--phoneBase);color:#f5f7f8;box-shadow:0 0 0 2px #060707;-webkit-mask-image:linear-gradient(#000,#000)}
+.phone-time{display:flex;justify-content:space-between;align-items:center;flex:none;height:37px;padding:2px 20px 0 25px;font-size:13px;letter-spacing:.02em;font-weight:690;position:relative;background:var(--phoneBase);color:#f6f8f8}
+.phone-time .island{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:84px;height:23px;background:#010203;border-radius:44px}
+.island:after{content:"";display:block;background:#10191e;box-shadow:inset 0 0 0 2px #080c10;width:9px;height:9px;border-radius:100%;position:absolute;top:7px;right:10px}
+.android .island{width:15px;height:15px;top:11px}.android .island:after{right:3px;top:3px}
+.phone-time svg{width:55px;height:15px}
+.homebar{height:21px;display:grid;place-items:center;flex:none;background:var(--phoneBase)}
+.homebar:after{content:"";width:106px;height:4px;border-radius:4px;background:#e3e7e8}
+.android .homebar:after{width:75px}
+#view{min-height:0;flex:1;display:flex;flex-direction:column;position:relative}
+.screen{display:flex;flex-direction:column;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+.screen::-webkit-scrollbar,.m-list::-webkit-scrollbar{display:none}
+.appbar{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;min-height:48px;border-bottom:1px solid var(--edge);flex-shrink:0}
+.appbar h2{text-align:center;font-size:17px;font-weight:620;letter-spacing:.04em;grid-column:2}
+.appbar button,.symbolBtn{display:grid;place-items:center;height:44px;width:44px;justify-self:center;border-radius:10px}
+.appbar .ico{width:22px;height:22px;stroke-width:2}
+.m-list{display:flex;flex-direction:column;flex:1;min-height:0;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
+.row{width:100%;display:flex;align-items:center;flex:1 0 40px;gap:15px;padding:0 19px;color:#d3dcde;font-size:15px;line-height:1.3;position:relative;text-align:left}
+.row .ico{width:21px;height:21px;color:#5bbdbb;stroke-width:1.7}
+.row:after{content:"";height:1px;background:#20282b;bottom:0;left:55px;right:18px;position:absolute}
+.row:last-child:after,.row.hot:after{display:none}
+.row .chev{width:16px;height:16px;color:#697779;margin-left:auto}
+.row small{color:#84d8d3;font-size:11px;padding:3px 8px;background:#1a3132;border-radius:6px;margin-left:auto}
+.row small+.chev{margin-left:-6px}
+.row.hot{color:#9bf8ed;isolation:isolate;font-weight:650;font-size:16px;flex-grow:1.3}
+.row.hot:before{content:"";position:absolute;inset:0 7px;background:linear-gradient(105deg,#12423f,#11302e);border:1px solid #306e69;border-radius:11px;z-index:-1}
+.row.hot .ico{color:#73e6d9}
+.row.hot .chev{width:18px;height:18px;stroke-width:2.2}
+.row.hot:hover:before{background:#235552}
+.row.hot:focus-visible{outline-offset:-5px}
+.form{padding:23px 19px 25px;display:grid;gap:13px}
+.entry-input{display:flex;align-items:center;width:100%;border:1px solid #637377;border-radius:10px;background:#151c1f;min-height:51px}
+.entry-input:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px #5fd5ce22}
+.entry-input input{flex:1;min-width:0;border:0;outline:0;width:100%;padding:12px 0 12px 13px;background:none;font-size:16px;line-height:1.45;color:#fff;caret-color:var(--accent)}
+.entry-input input::placeholder{font-size:15px;color:#a6b1b3}
+.entry-input button{display:grid;place-items:center;flex:none;width:37px;height:42px;color:#a6b3b5}
+.appbtn{display:flex;justify-content:center;gap:9px;align-items:center;height:48px;width:100%;border-radius:10px;font-size:16px;font-weight:660;background:var(--accent);color:#092826}
+.appbtn.hollow{background:#112022;color:#75ded4;border:1px solid #448c87}
+.appbtn.hollow .ico{width:22px;height:22px}
+.appbtn:disabled{background:#263033;color:#89999c;border-color:#354043}
+.appbtn:active:not(:disabled),.appbar button:active,.symbolBtn:active{opacity:.78}
+.appbtn.processing{color:#9cdcd5}
+.spinner{width:17px;height:17px;border-radius:50%;border:2px solid #59827f;border-top-color:#c7fff8;animation:spin .85s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.form input:disabled,.form button:disabled:not(.processing){opacity:.76}
+.login{padding-top:50px;text-align:center}
+.login .avatar{width:72px;height:72px;display:grid;place-items:center;border-radius:50%;background:#163637;color:var(--accent);margin:0 auto 12px;font-size:30px}
+.login input{height:45px;border-bottom:1px solid #415054;border-left:0;border-top:0;border-right:0;background:none;border-radius:0;pointer-events:none;-webkit-text-fill-color:#d5dedf;opacity:1;padding:0 4px;font-size:16px}
+.login .appbtn{margin-top:17px}
+.modal-bg{position:absolute;inset:0;z-index:6;background:#030709a8;display:grid;place-items:center;padding:18px}
+.dialog{position:relative;max-width:268px;width:100%;text-align:center;overflow:hidden;border-radius:19px;background:#fbfdfd;color:#1c2d31;box-shadow:0 13px 30px #0004}
+.dialog.result{padding:34px 22px 27px}
+.dialog p{font-size:16px;font-weight:610;line-height:1.65;overflow-wrap:anywhere;text-wrap:pretty}
+.dialog .symbolBtn{position:absolute;right:3px;top:2px;color:#435258;font-size:17px}
+.resultMark{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;margin:1px auto 14px;background:#ffefdb;color:#b76712;font-size:28px}
+.resultMark.ok{color:#007d6a;background:#d4f4e8}
+.resultMark .ico{stroke-width:2}
+.dialog.ask{background:#292f32;color:white}
+.ask p{padding:22px 18px 19px}
+.choices{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #ffffff32}
+.choices button{min-height:47px;line-height:1.25;padding:6px 3px;color:#76c3ff;font-size:16px}
+.choices button+button{font-weight:650;border-left:1px solid #ffffff32}
+.choices button:focus-visible{outline-offset:-4px}
+.setLine{display:flex;align-items:center;gap:11px;margin:25px 15px;background:#1f272a;padding:14px 16px;border-radius:12px;font-size:16px}
+.setLine [role=switch]{margin-left:auto;width:50px;height:30px;background:#61696d;border-radius:17px;padding:3px}
+.setLine [role=switch]:after{display:block;content:"";height:24px;width:24px;background:white;border-radius:50%;transition:transform .15s}
+.setLine [aria-checked=true]{background:#20b76c}
+.setLine [aria-checked=true]:after{transform:translateX(20px)}
+.lens{flex:1;display:grid;align-items:center;justify-items:center;position:relative;background:radial-gradient(ellipse at 35% 38%,#485b5d,#222f34 62%,#192326);min-height:260px;overflow:hidden}
+.lens:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(117deg,#fff1 0 15px,transparent 20px 68px);filter:blur(17px)}
+.scanframe{width:74%;position:relative;aspect-ratio:1;display:grid;place-items:center;box-shadow:0 0 0 400px #02060879}
+.scanframe svg{width:74%;transform:rotate(-7deg);box-shadow:0 8px 20px #0004}
+.scanframe i{position:absolute;inset:0;color:#97ffea;background:linear-gradient(currentColor,currentColor) left top,linear-gradient(currentColor,currentColor) right top,linear-gradient(currentColor,currentColor) left bottom,linear-gradient(currentColor,currentColor) right bottom;background-repeat:no-repeat;background-size:24px 3px}
+.scanframe i+i{transform:rotate(90deg)}
+.scanframe:after{content:"";width:100%;height:2px;box-shadow:0 0 12px 2px #3effc6aa;position:absolute;left:0;top:4%;background:#80ffe8;animation:scanning 1.1s ease-in-out infinite alternate}
+@keyframes scanning{to{top:96%}}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important}.scanframe:after{top:50%}}
+@media(prefers-color-scheme:dark){
+ :root{--page:#10191d;--paper:#1b282d;--ink:#edf5f5;--mid:#b6c7c9;--quiet:#a0b5b8;--rule:#304248;--wash:#111d21;--field:#202f34;--turq:#7ce2d7;--hover:#143d3c;--hero:#143a39;--heroInk:#c3fff3;--heroSub:#bae0db;--heroRule:#245450;--soft:#3b4f55}
+ body{background:var(--page)}.guide strong{background:#081f2340}.guide.warm{--hero:#382b20;--heroInk:#ffe5c1;--heroSub:#f2d5b7;--heroRule:#704b32}
+}
+@media(min-width:761px) and (max-height:812px){
+ :root{--phone:612px}
+ .wrap{padding:19px 0 12px}.mast{margin-bottom:17px}.guide{min-height:108px;padding-block:12px}.layout{row-gap:12px}.board .tabbar{height:52px}.opts{padding-block:15px}.settings{gap:8px}.codebox{margin-top:14px;padding-top:12px}.sample{min-height:39px}.foot{margin-top:16px;padding-top:10px}
+ .routes{gap:10px;padding-block:14px}
+}
+@media(min-width:761px) and (max-width:940px){
+ .wrap{width:calc(100% - 40px)}.layout{grid-template-columns:310px minmax(0,1fr);column-gap:24px}.guide{padding-right:105px}.guide-art{width:108px}.opts,.routes{padding-inline:16px}.sample{padding-inline:8px}.paths button{padding-inline:9px}
+}
+@media(max-width:760px){
+ :root{--phone:clamp(568px,72svh,637px)}
+ .screen,.m-list{overscroll-behavior:auto}
+ .wrap{width:min(100% - 28px,512px);padding:17px 0 10px}.mark{width:36px;height:36px;border-radius:11px}.mark .ico{width:25px;height:25px}.identity{gap:9px}
+ .mast{position:relative;margin-bottom:13px;align-items:flex-start;gap:3px;padding-bottom:42px}.headline{gap:8px;min-height:36px}.headline span{font-size:12px;padding-left:8px}.headline h1{font-size:20px;white-space:nowrap}.sub{position:absolute;left:0;right:0;top:43px;font-size:13px;line-height:1.55;margin:0}
+ .layout{display:flex;flex-direction:column;gap:15px}.guide{order:0;min-height:95px;padding:12px 84px 12px 15px;border-radius:15px;scroll-margin:8px}.guide h2{font-size:16px}.guide p{font-size:13px;line-height:1.65;margin-top:3px}.guide-art{width:93px;right:-2px}.guide strong{font-size:12px}
+ .emulator{position:static;order:2;width:100%}.board{order:3;width:100%;scroll-margin:9px}
+ .utility{min-height:36px;padding:0 10px;font-size:13px;gap:5px}.utility .ico{width:16px}
+ .pocket{order:1;display:flex;gap:8px;justify-content:center;margin:-4px 0 -3px}.pocket button{font-weight:570;display:flex;align-items:center;gap:5px;color:var(--turq);font-size:14px;justify-content:center;min-height:36px;padding:0 10px;border-radius:8px}
+ .pocket button+button{position:relative}.pocket button+button:before{content:"";height:16px;width:1px;background:var(--soft);position:absolute;left:-4px}
+ .tabbar button:last-child.to-device{display:flex;font-size:13px;gap:4px}.tabbar{gap:18px;padding:0 16px}.tabbar button{font-size:15px;gap:5px}
+ .opts,.routes{padding:15px}.sample{padding-inline:8px}.sample b,.sample span:last-child{font-size:12px}
+ .foot{flex-direction:column;gap:8px;margin-top:15px}.foot details{max-width:100%;text-align:left}
+ .row{flex-basis:36px;font-size:14px}.row.hot{font-size:15px}
+}
+@media(max-width:389px){
+ .headline span{display:none}.utility{padding-inline:9px}.guide{padding-right:12px}.guide-art{display:none}.tabbar button .ico{display:none}.tabbar{gap:12px}.tabbar button{font-size:14px}
+ .sample{flex-direction:column;gap:0;padding:5px 3px}.line .group{width:72%}.seg button,.line .key{font-size:13px}.seg{gap:1px}.opts,.routes{padding:13px 10px}.pick select{font-size:13px;padding-left:6px}.paths button{padding:7px 9px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+ <symbol id="i-ticket" viewBox="0 0 24 24"><g transform="rotate(-14 12 12)"><path d="M4 5h16a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2Z"/><path d="M15.5 5.5v2m0 3.5v2m0 3.5v2M6.5 12l2 2 4-4"/></g></symbol>
+ <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3.5 11a8.5 8.5 0 1 1 2 6.6M3.5 4.5V11H10"/></symbol>
+ <symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+ <symbol id="i-flash" viewBox="0 0 24 24"><path d="M14 2 4 13h7l-1 9 10-12h-7Z"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+ <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+ <symbol id="i-ok" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+ <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 5v9m0 4v.5"/></symbol>
+ <symbol id="i-clear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m-6 0 6-6"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1.5a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5V21"/></symbol>
+ <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+ <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M6.5 6.5h.1m10.9 0h.1M6.5 17.5h.1M14 14h3v3h-3v4m7-7v3m0 4h-3v-1"/></symbol>
+ <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4m-6 0H5a2 2 0 0 1-2-2v-4m0-3h18M7 7h3m4 0h3M7 17h3m4 0h3"/></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7Zm5 10a2.3 2.3 0 0 0 4 0"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21C10 19 2 14 2 8.5A5.5 5.5 0 0 1 12 5a5.5 5.5 0 0 1 10 3.5C22 14 14 19 12 21Z"/></symbol>
+ <symbol id="i-send" viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3-8-8-3Zm8 3L21 3"/></symbol>
+ <symbol id="i-job" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 5 20 0m-10 1v3"/></symbol>
+ <symbol id="i-date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4M7.5 14h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></symbol>
+ <symbol id="i-task" viewBox="0 0 24 24"><path d="M8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="8" y="2" width="8" height="5" rx="1.5"/><path d="m8 14 3 3 5-6"/></symbol>
+ <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 8h6l10-5v16l-10-5H4a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2Zm6 0v6m-5 0 2 7h4l-2-7"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M9 19H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-5l-5 3Zm-1-9h8m-8 4h5"/></symbol>
+ <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.6 2.5c-1.1.7-1.6 1-1.6 2.5m0 3v.2"/></symbol>
+</defs></svg>
+<main class="wrap">
+  <header class="mast">
+    <div class="identity">
+      <div class="mark"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg></div>
+      <div><div class="headline"><h1>活動通行碼</h1><span>互動原型</span></div>
+      <p class="sub">求職者可輸入通行碼或掃碼加入徵才活動，邀請場次會再核對會員資格。</p></div>
+    </div>
+    <div class="mast-end"><button id="reset" class="utility" data-do="reset"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg>重新開始</button></div>
+  </header>
+  <div class="layout">
+    <section class="emulator" aria-label="求職 App 互動區">
+      <div class="device" id="device">
+        <div class="glass">
+          <div class="phone-time" aria-hidden="true"><span>9:41</span><span class="island"></span>
+            <svg viewBox="0 0 62 15" fill="currentColor"><path d="M1 12V9h3v3zm4 0V7h3v5zm4 0V5h3v7zm4 0V3h3v9z"/><path d="M20 5q8-7 16 0l-1.6 1.6q-6.4-5.4-12.8 0ZM22.8 8q5.2-4.7 10.4 0l-1.6 1.6q-3.6-3-7.2 0ZM25.7 10.8q2.3-2.1 4.6 0L28 13Z"/><rect x="40" y="2" width="19" height="11" rx="3" fill="none" stroke="currentColor" opacity=".72"/><rect x="41.8" y="3.8" width="15.4" height="7.4" rx="1.6"/><path d="M60.5 5.5q3 2 0 4Z"/></svg>
+          </div>
+          <div id="view"></div><div class="homebar" aria-hidden="true"></div><div id="dialogs"></div>
+        </div>
+      </div>
+    </section>
+    <section class="guide" id="guide" aria-label="操作提示">
+      <div aria-live="polite" aria-atomic="true"><h2 id="hintHead">先試試加入一般場次</h2><p id="hint">點選「活動通行碼」，輸入 <strong>DEMO-OPEN</strong> 後按「送出」。</p></div>
+      <svg class="guide-art" aria-hidden="true" viewBox="0 0 156 122">
+        <defs>
+          <linearGradient id="t1" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#3fb5a6"/><stop offset="1" stop-color="#06776e"/></linearGradient>
+          <linearGradient id="t2" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#edfff9"/></linearGradient>
+          <path id="ticketShape" d="M6 0H94Q100 0 100 6V21C92 21 92 33 100 33V48Q100 54 94 54H6Q0 54 0 48V33C8 33 8 21 0 21V6Q0 0 6 0Z"/>
+        </defs>
+        <g transform="translate(40 17) rotate(14 50 27)"><use href="#ticketShape" fill="url(#t1)" stroke="#038276"/><path d="M12 13h36m-36 7h24" fill="none" stroke="#b0fff0" stroke-width="3" stroke-linecap="round"/><path d="M74 2v50" stroke="#9ce6db" stroke-width="1.5" stroke-dasharray="3 3"/></g>
+        <g transform="translate(26 43) rotate(-14 50 27)">
+          <use href="#ticketShape" y="5" fill="#125750" opacity=".16"/><use href="#ticketShape" fill="url(#t2)" stroke="#56ad9e" stroke-width="1.2"/>
+          <path d="M72 1v52" stroke="#8ad7c7" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <path d="M80 10v34m3-34v34m6-34v34" stroke="#0d776e" stroke-width="1.4"/><path d="M86 10v34" stroke="#0d776e" stroke-width="2.7"/>
+          <g class="art-check"><rect x="13" y="12" width="30" height="30" rx="8" fill="#ccf6e9"/><path d="m20 27 5 5 11-11" fill="none" stroke="#007b6d" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/></g>
+          <g class="art-alert"><rect x="13" y="12" width="30" height="30" rx="8" fill="#ffe6c0"/><path d="M28 19v10m0 6v.1" fill="none" stroke="#a95b10" stroke-linecap="round" stroke-width="3.5"/></g>
+          <path d="M49 20h14m-14 7h9m-9 7h12" stroke="#64bbac" stroke-linecap="round" stroke-width="3"/>
+        </g>
+        <path d="M28 15q0 10 9 10-9 0-9 10 0-10-9-10 9 0 9-10M134 76q0 8 7 8-7 0-7 8 0-8-7-8 7 0 7-8" fill="#19a08f"/>
+      </svg>
+    </section>
+    <div class="pocket"><button data-do="jump" data-v="free"><svg class="ico" aria-hidden="true"><use href="#i-tune"/></svg>操作設定</button><button data-do="jump" data-v="cases"><svg class="ico" aria-hidden="true"><use href="#i-flash"/></svg>快速情境</button></div>
+    <section class="board" id="board" aria-label="原型操作設定">
+      <div class="tabbar" role="group" aria-label="操作方式">
+        <button id="tab-free" data-do="tab" data-v="free" aria-controls="free" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-tune"/></svg>自由操作</button>
+        <button id="tab-cases" data-do="tab" data-v="cases" aria-controls="cases" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-flash"/></svg>快速情境</button>
+        <button data-do="back-device" class="to-device"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>回到手機</button>
+      </div>
+      <div class="opts" id="free" aria-labelledby="tab-free">
+        <div class="settings" id="settings"></div>
+        <div class="codebox">
+          <div class="titleline"><h3>測試通行碼</h3><span>點選即可帶入，不會自動送出</span></div>
+          <div class="pick-grid" id="samples"></div>
+        </div>
+      </div>
+      <div class="routes" id="cases" aria-labelledby="tab-cases" hidden></div>
+    </section>
+  </div>
+  <footer class="foot">
+    <p><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>登入、掃碼與驗證皆為模擬，不會開啟相機或傳送資料。</p>
+    <details><summary>展示說明<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></summary><div>本案例依產品開發經驗改寫，僅「活動通行碼」相關功能可操作。兩種會員各自保留參加紀錄，重新開始或重整頁面即可清除。<br>本原型用於討論操作流程，UI 以設計稿為準。相機授權、原生掃碼與網路異常仍須由 QA 在實機驗證。</div></details>
+  </footer>
+  <noscript>請用可執行 JavaScript 的瀏覽器開啟此 HTML 檔案。</noscript>
+</main>
+<script>
+'use strict';
+(function(){
+const qrData={"DEMO-OPEN":"M0 0h7v1H0ZM9 0h2v1H9ZM14 0h7v1H14ZM0 1h1v1H0ZM6 1h1v1H6ZM10 1h3v1H10ZM14 1h1v1H14ZM20 1h1v1H20ZM0 2h1v1H0ZM2 2h3v1H2ZM6 2h1v1H6ZM9 2h2v1H9ZM12 2h1v1H12ZM14 2h1v1H14ZM16 2h3v1H16ZM20 2h1v1H20ZM0 3h1v1H0ZM2 3h3v1H2ZM6 3h1v1H6ZM10 3h3v1H10ZM14 3h1v1H14ZM16 3h3v1H16ZM20 3h1v1H20ZM0 4h1v1H0ZM2 4h3v1H2ZM6 4h1v1H6ZM9 4h2v1H9ZM12 4h1v1H12ZM14 4h1v1H14ZM16 4h3v1H16ZM20 4h1v1H20ZM0 5h1v1H0ZM6 5h1v1H6ZM8 5h1v1H8ZM11 5h2v1H11ZM14 5h1v1H14ZM20 5h1v1H20ZM0 6h7v1H0ZM8 6h1v1H8ZM10 6h1v1H10ZM12 6h1v1H12ZM14 6h7v1H14ZM9 7h4v1H9ZM0 8h1v1H0ZM3 8h1v1H3ZM5 8h2v1H5ZM8 8h1v1H8ZM13 8h1v1H13ZM15 8h1v1H15ZM0 9h2v1H0ZM4 9h1v1H4ZM7 9h1v1H7ZM9 9h2v1H9ZM15 9h1v1H15ZM19 9h1v1H19ZM1 10h3v1H1ZM5 10h2v1H5ZM9 10h1v1H9ZM12 10h1v1H12ZM14 10h2v1H14ZM17 10h2v1H17ZM20 10h1v1H20ZM0 11h2v1H0ZM3 11h1v1H3ZM8 11h1v1H8ZM10 11h2v1H10ZM14 11h2v1H14ZM17 11h1v1H17ZM19 11h2v1H19ZM1 12h1v1H1ZM3 12h8v1H3ZM12 12h1v1H12ZM14 12h1v1H14ZM16 12h1v1H16ZM18 12h3v1H18ZM8 13h1v1H8ZM10 13h2v1H10ZM13 13h2v1H13ZM16 13h1v1H16ZM18 13h1v1H18ZM0 14h7v1H0ZM9 14h2v1H9ZM14 14h3v1H14ZM18 14h2v1H18ZM0 15h1v1H0ZM6 15h1v1H6ZM8 15h2v1H8ZM11 15h3v1H11ZM16 15h1v1H16ZM0 16h1v1H0ZM2 16h3v1H2ZM6 16h1v1H6ZM11 16h1v1H11ZM13 16h4v1H13ZM18 16h2v1H18ZM0 17h1v1H0ZM2 17h3v1H2ZM6 17h1v1H6ZM8 17h1v1H8ZM11 17h1v1H11ZM15 17h1v1H15ZM17 17h4v1H17ZM0 18h1v1H0ZM2 18h3v1H2ZM6 18h1v1H6ZM9 18h1v1H9ZM12 18h1v1H12ZM15 18h3v1H15ZM20 18h1v1H20ZM0 19h1v1H0ZM6 19h1v1H6ZM13 19h2v1H13ZM16 19h2v1H16ZM0 20h7v1H0ZM8 20h1v1H8ZM11 20h2v1H11ZM15 20h1v1H15ZM17 20h1v1H17ZM19 20h1v1H19Z","DEMO-INVITE":"M0 0h7v1H0ZM11 0h2v1H11ZM14 0h7v1H14ZM0 1h1v1H0ZM6 1h1v1H6ZM8 1h4v1H8ZM14 1h1v1H14ZM20 1h1v1H20ZM0 2h1v1H0ZM2 2h3v1H2ZM6 2h1v1H6ZM8 2h2v1H8ZM11 2h1v1H11ZM14 2h1v1H14ZM16 2h3v1H16ZM20 2h1v1H20ZM0 3h1v1H0ZM2 3h3v1H2ZM6 3h1v1H6ZM8 3h1v1H8ZM10 3h1v1H10ZM12 3h1v1H12ZM14 3h1v1H14ZM16 3h3v1H16ZM20 3h1v1H20ZM0 4h1v1H0ZM2 4h3v1H2ZM6 4h1v1H6ZM9 4h1v1H9ZM12 4h1v1H12ZM14 4h1v1H14ZM16 4h3v1H16ZM20 4h1v1H20ZM0 5h1v1H0ZM6 5h1v1H6ZM11 5h1v1H11ZM14 5h1v1H14ZM20 5h1v1H20ZM0 6h7v1H0ZM8 6h1v1H8ZM10 6h1v1H10ZM12 6h1v1H12ZM14 6h7v1H14ZM8 7h1v1H8ZM0 8h1v1H0ZM6 8h1v1H6ZM8 8h2v1H8ZM11 8h1v1H11ZM13 8h2v1H13ZM17 8h3v1H17ZM1 9h5v1H1ZM7 9h2v1H7ZM11 9h8v1H11ZM20 9h1v1H20ZM1 10h1v1H1ZM3 10h1v1H3ZM5 10h2v1H5ZM9 10h1v1H9ZM12 10h1v1H12ZM14 10h1v1H14ZM17 10h3v1H17ZM0 11h2v1H0ZM3 11h1v1H3ZM5 11h1v1H5ZM8 11h1v1H8ZM11 11h3v1H11ZM16 11h3v1H16ZM0 12h3v1H0ZM4 12h1v1H4ZM6 12h3v1H6ZM11 12h4v1H11ZM17 12h2v1H17ZM20 12h1v1H20ZM8 13h1v1H8ZM12 13h1v1H12ZM14 13h1v1H14ZM17 13h1v1H17ZM0 14h7v1H0ZM9 14h3v1H9ZM13 14h1v1H13ZM17 14h3v1H17ZM0 15h1v1H0ZM6 15h1v1H6ZM10 15h1v1H10ZM13 15h7v1H13ZM0 16h1v1H0ZM2 16h3v1H2ZM6 16h1v1H6ZM11 16h1v1H11ZM13 16h1v1H13ZM15 16h2v1H15ZM18 16h1v1H18ZM20 16h1v1H20ZM0 17h1v1H0ZM2 17h3v1H2ZM6 17h1v1H6ZM12 17h2v1H12ZM17 17h1v1H17ZM0 18h1v1H0ZM2 18h3v1H2ZM6 18h1v1H6ZM9 18h1v1H9ZM11 18h4v1H11ZM16 18h1v1H16ZM19 18h2v1H19ZM0 19h1v1H0ZM6 19h1v1H6ZM9 19h5v1H9ZM15 19h1v1H15ZM18 19h1v1H18ZM0 20h7v1H0ZM8 20h2v1H8ZM11 20h2v1H11ZM16 20h1v1H16ZM19 20h1v1H19Z","DEMO-SOON":"M0 0h7v1H0ZM8 0h1v1H8ZM11 0h2v1H11ZM14 0h7v1H14ZM0 1h1v1H0ZM6 1h1v1H6ZM8 1h5v1H8ZM14 1h1v1H14ZM20 1h1v1H20ZM0 2h1v1H0ZM2 2h3v1H2ZM6 2h1v1H6ZM11 2h2v1H11ZM14 2h1v1H14ZM16 2h3v1H16ZM20 2h1v1H20ZM0 3h1v1H0ZM2 3h3v1H2ZM6 3h1v1H6ZM8 3h1v1H8ZM10 3h1v1H10ZM12 3h1v1H12ZM14 3h1v1H14ZM16 3h3v1H16ZM20 3h1v1H20ZM0 4h1v1H0ZM2 4h3v1H2ZM6 4h1v1H6ZM9 4h1v1H9ZM11 4h1v1H11ZM14 4h1v1H14ZM16 4h3v1H16ZM20 4h1v1H20ZM0 5h1v1H0ZM6 5h1v1H6ZM9 5h1v1H9ZM11 5h2v1H11ZM14 5h1v1H14ZM20 5h1v1H20ZM0 6h7v1H0ZM8 6h1v1H8ZM10 6h1v1H10ZM12 6h1v1H12ZM14 6h7v1H14ZM8 7h1v1H8ZM11 7h2v1H11ZM0 8h1v1H0ZM2 8h2v1H2ZM5 8h3v1H5ZM9 8h4v1H9ZM14 8h1v1H14ZM17 8h1v1H17ZM19 8h2v1H19ZM0 9h3v1H0ZM4 9h1v1H4ZM8 9h2v1H8ZM11 9h5v1H11ZM17 9h2v1H17ZM2 10h2v1H2ZM5 10h2v1H5ZM10 10h2v1H10ZM13 10h1v1H13ZM15 10h1v1H15ZM19 10h2v1H19ZM4 11h1v1H4ZM8 11h4v1H8ZM15 11h1v1H15ZM17 11h1v1H17ZM19 11h1v1H19ZM4 12h3v1H4ZM8 12h1v1H8ZM12 12h1v1H12ZM16 12h1v1H16ZM18 12h2v1H18ZM8 13h4v1H8ZM13 13h1v1H13ZM18 13h1v1H18ZM20 13h1v1H20ZM0 14h7v1H0ZM8 14h2v1H8ZM11 14h7v1H11ZM0 15h1v1H0ZM6 15h1v1H6ZM8 15h2v1H8ZM16 15h4v1H16ZM0 16h1v1H0ZM2 16h3v1H2ZM6 16h1v1H6ZM10 16h1v1H10ZM12 16h1v1H12ZM14 16h1v1H14ZM17 16h1v1H17ZM0 17h1v1H0ZM2 17h3v1H2ZM6 17h1v1H6ZM8 17h1v1H8ZM10 17h2v1H10ZM14 17h6v1H14ZM0 18h1v1H0ZM2 18h3v1H2ZM6 18h1v1H6ZM8 18h1v1H8ZM12 18h1v1H12ZM14 18h1v1H14ZM17 18h1v1H17ZM0 19h1v1H0ZM6 19h1v1H6ZM13 19h1v1H13ZM15 19h1v1H15ZM17 19h1v1H17ZM20 19h1v1H20ZM0 20h7v1H0ZM8 20h1v1H8ZM10 20h1v1H10ZM13 20h1v1H13ZM15 20h1v1H15ZM18 20h1v1H18Z","DEMO-END":"M0 0h7v1H0ZM8 0h1v1H8ZM10 0h1v1H10ZM12 0h1v1H12ZM14 0h7v1H14ZM0 1h1v1H0ZM6 1h1v1H6ZM10 1h2v1H10ZM14 1h1v1H14ZM20 1h1v1H20ZM0 2h1v1H0ZM2 2h3v1H2ZM6 2h1v1H6ZM9 2h2v1H9ZM14 2h1v1H14ZM16 2h3v1H16ZM20 2h1v1H20ZM0 3h1v1H0ZM2 3h3v1H2ZM6 3h1v1H6ZM8 3h1v1H8ZM11 3h2v1H11ZM14 3h1v1H14ZM16 3h3v1H16ZM20 3h1v1H20ZM0 4h1v1H0ZM2 4h3v1H2ZM6 4h1v1H6ZM8 4h1v1H8ZM11 4h2v1H11ZM14 4h1v1H14ZM16 4h3v1H16ZM20 4h1v1H20ZM0 5h1v1H0ZM6 5h1v1H6ZM8 5h3v1H8ZM12 5h1v1H12ZM14 5h1v1H14ZM20 5h1v1H20ZM0 6h7v1H0ZM8 6h1v1H8ZM10 6h1v1H10ZM12 6h1v1H12ZM14 6h7v1H14ZM8 7h1v1H8ZM0 8h1v1H0ZM4 8h1v1H4ZM6 8h3v1H6ZM12 8h6v1H12ZM20 8h1v1H20ZM1 9h1v1H1ZM3 9h1v1H3ZM5 9h1v1H5ZM7 9h2v1H7ZM10 9h1v1H10ZM12 9h1v1H12ZM14 9h1v1H14ZM17 9h4v1H17ZM1 10h2v1H1ZM4 10h4v1H4ZM9 10h1v1H9ZM12 10h1v1H12ZM16 10h1v1H16ZM19 10h1v1H19ZM0 11h4v1H0ZM5 11h1v1H5ZM7 11h1v1H7ZM9 11h4v1H9ZM15 11h1v1H15ZM0 12h2v1H0ZM6 12h6v1H6ZM13 12h4v1H13ZM18 12h1v1H18ZM20 12h1v1H20ZM8 13h2v1H8ZM11 13h2v1H11ZM17 13h1v1H17ZM19 13h2v1H19ZM0 14h7v1H0ZM8 14h4v1H8ZM14 14h1v1H14ZM16 14h1v1H16ZM19 14h1v1H19ZM0 15h1v1H0ZM6 15h1v1H6ZM9 15h1v1H9ZM13 15h2v1H13ZM16 15h1v1H16ZM0 16h1v1H0ZM2 16h3v1H2ZM6 16h1v1H6ZM8 16h2v1H8ZM12 16h4v1H12ZM18 16h2v1H18ZM0 17h1v1H0ZM2 17h3v1H2ZM6 17h1v1H6ZM9 17h1v1H9ZM12 17h3v1H12ZM17 17h1v1H17ZM19 17h2v1H19ZM0 18h1v1H0ZM2 18h3v1H2ZM6 18h1v1H6ZM9 18h1v1H9ZM12 18h2v1H12ZM16 18h1v1H16ZM18 18h1v1H18ZM0 19h1v1H0ZM6 19h1v1H6ZM9 19h4v1H9ZM16 19h2v1H16ZM0 20h7v1H0ZM8 20h2v1H8ZM11 20h1v1H11ZM14 20h3v1H14ZM20 20h1v1H20Z","A-9":"M0 0h7v1H0ZM10 0h3v1H10ZM14 0h7v1H14ZM0 1h1v1H0ZM6 1h1v1H6ZM10 1h1v1H10ZM12 1h1v1H12ZM14 1h1v1H14ZM20 1h1v1H20ZM0 2h1v1H0ZM2 2h3v1H2ZM6 2h1v1H6ZM8 2h1v1H8ZM10 2h3v1H10ZM14 2h1v1H14ZM16 2h3v1H16ZM20 2h1v1H20ZM0 3h1v1H0ZM2 3h3v1H2ZM6 3h1v1H6ZM8 3h1v1H8ZM11 3h2v1H11ZM14 3h1v1H14ZM16 3h3v1H16ZM20 3h1v1H20ZM0 4h1v1H0ZM2 4h3v1H2ZM6 4h1v1H6ZM8 4h1v1H8ZM12 4h1v1H12ZM14 4h1v1H14ZM16 4h3v1H16ZM20 4h1v1H20ZM0 5h1v1H0ZM6 5h1v1H6ZM8 5h1v1H8ZM10 5h2v1H10ZM14 5h1v1H14ZM20 5h1v1H20ZM0 6h7v1H0ZM8 6h1v1H8ZM10 6h1v1H10ZM12 6h1v1H12ZM14 6h7v1H14ZM8 7h3v1H8ZM0 8h1v1H0ZM2 8h5v1H2ZM11 8h1v1H11ZM14 8h5v1H14ZM0 9h1v1H0ZM2 9h1v1H2ZM5 9h1v1H5ZM7 9h2v1H7ZM11 9h4v1H11ZM17 9h1v1H17ZM20 9h1v1H20ZM2 10h7v1H2ZM12 10h1v1H12ZM14 10h2v1H14ZM17 10h2v1H17ZM7 11h1v1H7ZM9 11h1v1H9ZM11 11h4v1H11ZM18 11h2v1H18ZM0 12h2v1H0ZM5 12h4v1H5ZM10 12h1v1H10ZM12 12h1v1H12ZM15 12h1v1H15ZM17 12h1v1H17ZM8 13h1v1H8ZM12 13h1v1H12ZM15 13h1v1H15ZM0 14h7v1H0ZM9 14h3v1H9ZM13 14h1v1H13ZM16 14h4v1H16ZM0 15h1v1H0ZM6 15h1v1H6ZM8 15h1v1H8ZM10 15h1v1H10ZM15 15h2v1H15ZM18 15h3v1H18ZM0 16h1v1H0ZM2 16h3v1H2ZM6 16h1v1H6ZM8 16h4v1H8ZM13 16h1v1H13ZM16 16h1v1H16ZM18 16h1v1H18ZM0 17h1v1H0ZM2 17h3v1H2ZM6 17h1v1H6ZM8 17h2v1H8ZM11 17h4v1H11ZM17 17h1v1H17ZM0 18h1v1H0ZM2 18h3v1H2ZM6 18h1v1H6ZM8 18h2v1H8ZM12 18h1v1H12ZM14 18h2v1H14ZM0 19h1v1H0ZM6 19h1v1H6ZM9 19h1v1H9ZM11 19h4v1H11ZM17 19h1v1H17ZM0 20h7v1H0ZM8 20h2v1H8ZM12 20h1v1H12ZM15 20h1v1H15ZM18 20h2v1H18Z","   ":"M0 0h7v1H0ZM8 0h1v1H8ZM14 0h7v1H14ZM0 1h1v1H0ZM6 1h1v1H6ZM9 1h1v1H9ZM12 1h1v1H12ZM14 1h1v1H14ZM20 1h1v1H20ZM0 2h1v1H0ZM2 2h3v1H2ZM6 2h1v1H6ZM9 2h1v1H9ZM12 2h1v1H12ZM14 2h1v1H14ZM16 2h3v1H16ZM20 2h1v1H20ZM0 3h1v1H0ZM2 3h3v1H2ZM6 3h1v1H6ZM8 3h2v1H8ZM12 3h1v1H12ZM14 3h1v1H14ZM16 3h3v1H16ZM20 3h1v1H20ZM0 4h1v1H0ZM2 4h3v1H2ZM6 4h1v1H6ZM8 4h3v1H8ZM12 4h1v1H12ZM14 4h1v1H14ZM16 4h3v1H16ZM20 4h1v1H20ZM0 5h1v1H0ZM6 5h1v1H6ZM8 5h1v1H8ZM11 5h1v1H11ZM14 5h1v1H14ZM20 5h1v1H20ZM0 6h7v1H0ZM8 6h1v1H8ZM10 6h1v1H10ZM12 6h1v1H12ZM14 6h7v1H14ZM8 7h1v1H8ZM11 7h2v1H11ZM0 8h1v1H0ZM4 8h1v1H4ZM6 8h3v1H6ZM11 8h1v1H11ZM13 8h5v1H13ZM20 8h1v1H20ZM0 9h4v1H0ZM5 9h1v1H5ZM8 9h5v1H8ZM15 9h1v1H15ZM18 9h2v1H18ZM0 10h1v1H0ZM4 10h3v1H4ZM9 10h3v1H9ZM14 10h4v1H14ZM0 11h1v1H0ZM2 11h3v1H2ZM8 11h1v1H8ZM10 11h1v1H10ZM13 11h2v1H13ZM16 11h2v1H16ZM1 12h4v1H1ZM6 12h3v1H6ZM10 12h1v1H10ZM12 12h3v1H12ZM19 12h2v1H19ZM8 13h2v1H8ZM12 13h3v1H12ZM18 13h2v1H18ZM0 14h7v1H0ZM8 14h3v1H8ZM12 14h2v1H12ZM17 14h1v1H17ZM0 15h1v1H0ZM6 15h1v1H6ZM11 15h2v1H11ZM15 15h1v1H15ZM17 15h1v1H17ZM19 15h2v1H19ZM0 16h1v1H0ZM2 16h3v1H2ZM6 16h1v1H6ZM8 16h1v1H8ZM11 16h1v1H11ZM14 16h3v1H14ZM18 16h3v1H18ZM0 17h1v1H0ZM2 17h3v1H2ZM6 17h1v1H6ZM9 17h4v1H9ZM15 17h1v1H15ZM17 17h1v1H17ZM19 17h2v1H19ZM0 18h1v1H0ZM2 18h3v1H2ZM6 18h1v1H6ZM9 18h1v1H9ZM11 18h1v1H11ZM14 18h5v1H14ZM0 19h1v1H0ZM6 19h1v1H6ZM9 19h1v1H9ZM13 19h2v1H13ZM16 19h1v1H16ZM18 19h1v1H18ZM0 20h7v1H0ZM8 20h1v1H8ZM10 20h1v1H10ZM12 20h3v1H12ZM18 20h1v1H18ZM20 20h1v1H20Z"};
+const $=id=>document.getElementById(id);
+function icon(name,more=''){return '<svg class="ico '+more+'" aria-hidden="true"><use href="#i-'+name+'"/></svg>'}
+const messages={
+  SUCCESS:'你已成功加入這場活動。',
+  NOT_STARTED:'活動還沒開始，請稍後再試。',
+  ENDED:'這場活動已結束，無法再加入。',
+  ALREADY_JOINED:'你已經加入這場活動，無需再次驗證。',
+  INVITE_REQUIRED:'本場次限受邀會員參加，請確認是否使用受邀帳號登入。',
+  NOT_FOUND:'找不到對應的活動，請檢查通行碼後再試。'
+};
+const examples=[
+  ['DEMO-OPEN','一般場'],['DEMO-INVITE','邀請場'],['DEMO-SOON','未開始'],['DEMO-END','已結束'],['A-9','查無活動'],['   ','不可送出']
+];
+const shortcuts=[
+ ['基本流程',[['login','未登入'],['type','手動輸入'],['scan','掃碼回填'],['edit','掃碼後修改']]],
+ ['掃碼與權限',[['first','首次拒絕相機權限'],['again','已拒絕權限'],['cancel','取消掃碼'],['fail','無法啟動']]],
+ ['參加資格',[['invite','受邀會員'],['reject','未受邀會員'],['already','重複參加']]],
+ ['活動狀態',[['soon','尚未開始'],['end','活動已結束'],['wrong','查無活動']]],
+ ['連線與重試',[['wait','等待回應'],['offline','離線'],['timeout','逾時後重試'],['unavailable','服務異常']]]
+];
+const menuRows=[['bell','職缺通報'],['flash','快速配對'],['heart','我的收藏'],['send','應徵紀錄'],['job','職涯百寶箱'],['date','我的面試'],['task','我的任務'],['news','活動訊息'],['qr','活動通行碼'],['chat','系統公告'],['tune','我的設定'],['help','問題回報']];
+let state, scanClock, nextRequest=0, tab='free';
+const timers=new Set();
+function fresh(){
+  return {page:'member',logged:true,account:'normal',platform:'ios',access:'new',scan:'0',
+    code:'',dialog:'',waiting:0,source:'',issue:'',scenario:'',note:'',queued:'',afterWait:false,
+    history:{normal:new Set(),guest:new Set()}};
+}
+function later(ms,fn){const t=setTimeout(()=>{timers.delete(t);fn()},ms);timers.add(t);return t}
+function clearTimers(){timers.forEach(t=>clearTimeout(t));timers.clear();scanClock=null}
+function restart(){clearTimers();state=fresh();nextRequest++}
+function narrow(){return window.matchMedia('(max-width:760px)').matches}
+function jumpPhone(){if(narrow())$('guide').scrollIntoView({block:'start'})}
+function putFocus(id){const el=$(id);if(el)el.focus({preventScroll:true})}
+function switchTab(name){
+  tab=name;
+  for(const mode of ['free','cases']){
+    $(mode).hidden=mode!==name;$('tab-'+mode).setAttribute('aria-pressed',String(name===mode));
+  }
+}
+function buildControls(){
+  function row(title,key,opts){
+    return '<div class="line"><span class="key">'+title+'</span><div class="group seg" role="group" aria-label="'+title+'" id="seg-'+key+'">'+opts.map(([v,t])=>'<button data-do="set" data-key="'+key+'" data-v="'+v+'">'+t+'</button>').join('')+'</div>'+(key==='access'?'<div class="group noperm" id="androidHelp" hidden>Android 使用系統掃碼，App 不另要求相機權限。</div>':'')+'</div>';
+  }
+  $('settings').innerHTML=row('登入狀態','logged',[['true','已登入'],['false','未登入']])+
+    row('邀請資格','account',[['normal','未受邀'],['guest','已受邀']])+
+    row('手機平台','platform',[['ios','iOS'],['android','Android']])+
+    row('相機權限','access',[['new','首次詢問'],['allowed','已允許'],['denied','已拒絕']])+
+    '<div class="line"><label for="scanValue" class="key">掃碼內容</label><div class="group pick"><select id="scanValue">'+examples.map(([c,name],i)=>'<option value="'+i+'">'+(i===5?'純空白':c)+'　'+name+'</option>').join('')+'<option value="fail">無法啟動掃碼服務</option></select>'+icon('down')+'</div></div>';
+  $('samples').innerHTML=examples.map(([code,text],i)=>'<button class="sample" data-do="sample" data-v="'+i+'"><b>'+(i===5?'純空白':code)+'</b><span>'+text+'</span></button>').join('');
+  $('cases').innerHTML='<p class="qnote">選擇情境會重設示範資料，並切換到對應畫面。接著可在手機上繼續操作。</p>'+shortcuts.map(([title,items])=>'<section class="qset"><h3>'+title+'</h3><div class="paths">'+items.map(([key,label])=>'<button data-do="scenario" data-v="'+key+'">'+label+'</button>').join('')+'</div></section>').join('');
+}
+function updateControls(){
+  const s=state;
+  const locked=!!s.waiting||s.page==='scanner'||!!s.dialog;
+  $('device').classList.toggle('android',s.platform==='android');
+  for(const el of $('settings').querySelectorAll('button')){
+    el.setAttribute('aria-pressed',String(String(s[el.dataset.key])===el.dataset.v));
+    el.disabled=locked;
+  }
+  $('seg-access').hidden=s.platform==='android';$('androidHelp').hidden=s.platform!=='android';
+  $('scanValue').value=s.scan;$('scanValue').disabled=locked;
+  for(const el of $('samples').querySelectorAll('button')){
+    el.disabled=locked;el.classList.toggle('chosen',s.page==='entry'&&s.code===examples[el.dataset.v][0]);
+  }
+  for(const el of $('cases').querySelectorAll('button'))el.setAttribute('aria-pressed',String(s.scenario===el.dataset.v));
+}
+function hint(){
+  const s=state,joined=s.history[s.account],invite=s.account==='guest';
+  const h=(head,body,warm=false)=>{
+    if($('hintHead').textContent!==head)$('hintHead').textContent=head;
+    if($('hint').innerHTML!==body)$('hint').innerHTML=body;
+    $('guide').classList.toggle('warm',warm);
+  };
+  const open='<strong>DEMO-OPEN</strong>',special='<strong>DEMO-INVITE</strong>';
+  if(s.dialog==='ask')return h(s.scenario==='first'?'試試首次拒絕相機權限':'首次使用 iOS 掃碼','選「不允許」後仍可手動輸入。再次點選掃碼，才會出現設定提示。');
+  if(s.dialog==='settings')return h('相機權限已關閉','選「前往設定」開啟相機，返回後再按一次掃碼。也可以取消後手動輸入。');
+  if(s.dialog){
+    const labels={
+      SUCCESS:['加入成功','關閉提示會回到會員中心。再用同一帳號送出相同通行碼，可查看重複參加的提示。'],
+      ALREADY_JOINED:['這個帳號已參加過',s.scenario==='timeout'?'剛才逾時的那筆已加入成功。即使再送一次，仍只有一筆參加紀錄。':'同一會員只能加入同一場次一次。可改試其他場次，或重新開始。'],
+      INVITE_REQUIRED:['這個帳號未受邀',joined.has('DEMO-OPEN')?'關閉提示後，將邀請資格切換為「已受邀」，再送出相同的通行碼。':'關閉提示後，用同一帳號改填 '+open+'，即可試著加入一般場次。'],
+      NOT_STARTED:['場次還沒開始','關閉提示後可留在原頁改碼，或等場次開放後再試。'],
+      ENDED:['場次已經結束','關閉提示後可重新掃碼，或改用其他開放中的場次。'],
+      NOT_FOUND:['找不到這組通行碼','關閉提示後仍可編輯。試著把原本的內容改成 '+open+' 再送出。']
+    };
+    const d=labels[s.dialog];return h(d[0],d[1],s.dialog!=='SUCCESS');
+  }
+  if(s.waiting&&s.scenario!=='wait'&&!s.afterWait)return h('正在等待驗證結果','已送出通行碼。等待期間可以返回，其他操作會暫時停用。');
+  if(s.waiting)return h('正在等待驗證結果',s.afterWait?'這是第二筆請求。先前的回應不會中斷這次驗證或改變畫面。':'等候期間只能返回。試著先返回再進入，上一筆回應不會跳出，也不會自動重送。');
+  if(s.issue){
+    const info={
+      offline:['離線後重新連線','上次送出時沒有網路，通行碼已保留。現在連線恢復了，請按「送出」重試。'],
+      timeout:['回應逾時，已完成加入','模擬後端已加入，App 卻沒收到回應。請再次送出相同通行碼，確認是否會重複加入。'],
+      unavailable:['服務暫時異常','已解除等待並保留通行碼。按「送出」即可模擬服務恢復後重試。'],
+      cancel:['掃碼已取消','沒有送出任何資料。可重新掃描，或手動輸入 '+open+'。'],
+      fail:['掃碼服務無法啟動','仍可手動輸入 '+open+' 並送出。也可從「自由操作」更換掃碼內容。'],
+      denied:['已拒絕相機權限','可直接輸入通行碼。再按「掃描 QR Code」就會看到前往設定的提示。'],
+      returned:['已返回通行碼頁','請再點一次「掃描 QR Code」。從設定返回時，不會自動打開相機。']
+    };const entry=info[s.issue];return h(entry[0],entry[1],!['returned','cancel'].includes(s.issue));
+  }
+  if(s.page==='login')return h('先完成會員登入','示範帳號已填妥，直接按「登入」即可回到活動通行碼頁。請勿輸入真實個資。');
+  if(s.page==='settings')return h('開啟相機權限',s.access==='allowed'?'權限已開啟。按左上角返回，再點「掃描 QR Code」。':'打開相機開關，再按左上角返回。這裡只會變更示範狀態。');
+  if(s.page==='scanner')return h('模擬掃描 QR Code','掃描完成後只會帶入文字。也可按左上角關閉掃碼，改用手動輸入。');
+  if(s.page==='member'){
+    if(!s.logged)return h('從未登入的狀態開始','點選「活動通行碼」，先完成模擬登入，再進入通行碼頁。');
+    if(s.afterWait)return h('已離開等待中的頁面','再點選「活動通行碼」，送出 '+open+'。前一筆回應不會覆蓋新畫面。');
+    if(s.note==='joined')return h('已返回會員中心','同一帳號的參加紀錄已保留。再次進入並送出相同通行碼，即可查看重複參加的提示。');
+    if(joined.has(invite?'DEMO-INVITE':'DEMO-OPEN'))return h('這個帳號已有參加紀錄','進入「活動通行碼」，再次送出 '+(invite?special:open)+' 就會顯示已加入。');
+    if(invite)return h('試試加入邀請場次','點選「活動通行碼」，輸入 '+special+' 後按「送出」。目前使用受邀帳號。');
+    return h('先試試加入一般場次','點選「活動通行碼」，輸入 '+open+' 後按「送出」。也可以直接選下方的測試通行碼。');
+  }
+  if(s.code!==''&&!s.code.trim())return h('純空白無法送出','清空或改填通行碼。只要有一個非空白字元，就能按「送出」。');
+  if(s.source==='scan'&&s.code)return h('掃碼只會帶入文字',s.code==='A-9'?'可直接送出或先改成 '+open+'。驗證會使用你按下「送出」時的內容。':'確認後再按「送出」。也可以先修改或清空，掃碼不會自動送出。');
+  if(s.code&&joined.has(s.code))return h('再送一次相同通行碼','這個帳號已經加入該場次。按「送出」即可查看重複參加的提示。');
+  if(s.code==='DEMO-INVITE')return h(invite?'目前使用受邀帳號':'目前的帳號未受邀','按「送出」檢查邀請資格。切換邀請資格會換成另一個帳號，兩者各自保留參加紀錄。');
+  if(s.code)return h('確認通行碼後送出','可以先修改、清空或重新掃描。按「送出」後才會檢查場次與會員資格。');
+  if(s.access==='denied'&&s.platform==='ios')return h('相機權限已拒絕','試著按「掃描 QR Code」查看設定提示，或手動輸入 '+(invite?special:open)+'。');
+  if(s.scan==='fail')return h('試試掃碼無法啟動時的操作','點「掃描 QR Code」模擬啟動失敗，接著仍可改用手動輸入。');
+  const scanName=s.scan==='5'?'純空白':'<strong>'+examples[s.scan][0]+'</strong>';
+  if(scanName===(invite?special:open))return h('輸入通行碼或掃碼','輸入 '+scanName+'，或按「掃描 QR Code」帶入同一組通行碼。確認後再送出。');
+  return h('輸入通行碼或掃碼','試著輸入 '+(invite?special:open)+'，或按「掃描 QR Code」帶入'+(s.scan==='5'?'純空白。':' '+scanName+'。'));
+}
+function bar(title,action='back',close=false){
+  return '<div class="appbar"><button data-do="'+action+'" aria-label="'+(close?'關閉掃碼':'返回')+'">'+icon(close?'close':'left')+'</button><h2>'+title+'</h2></div>';
+}
+function member(){
+  return '<div class="appbar"><h2>會員中心</h2></div><div class="m-list">'+menuRows.map(([id,label])=>{
+    const hot=id==='qr';
+    return (hot?'<button class="row hot" id="entry" data-do="enter">':'<div class="row">')+icon(id)+'<span>'+label+'</span>'+(id==='flash'?'<small>立即體驗</small>':'')+icon('right','chev')+(hot?'</button>':'</div>');
+  }).join('')+'</div>';
+}
+function pageMarkup(){
+  const s=state;
+  switch(s.page){
+    case 'member':return member();
+    case 'login':return bar('會員登入')+'<div class="form login"><div class="avatar">'+icon('user')+'</div><input disabled value="'+(s.account==='guest'?'member02':'member01')+'@example.invalid" aria-label="示範帳號"><input disabled value="••••••••" aria-label="示範密碼"><button class="appbtn" id="login" data-do="login">登入</button></div>';
+    case 'entry':return bar('活動通行碼')+
+     '<div class="form"><div class="entry-input"><input id="code" aria-label="活動通行碼" placeholder="填入現場提供的通行碼" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><button data-do="clear" id="clear" aria-label="清空通行碼">'+icon('clear')+'</button></div><button id="scan" class="appbtn hollow" data-do="scan">'+icon('scan')+'掃描 QR Code</button><button class="appbtn" id="submit" data-do="submit">送出</button></div>';
+    case 'settings':return bar('求職服務','settingsBack')+'<div class="setLine">'+icon('camera')+'相機<button data-do="allowSwitch" role="switch" id="switch" aria-label="相機權限" aria-checked="'+(s.access==='allowed')+'"></button></div>';
+    case 'scanner':return bar('','cancelScan',true)+'<div class="lens"><div class="scanframe"><svg viewBox="-4 -4 29 29" aria-label="模擬 QR Code" role="img" shape-rendering="crispEdges"><rect x="-4" y="-4" width="29" height="29" fill="white"/><path d="'+qrData[examples[s.scan][0]]+'" fill="#101819"/></svg><i></i><i></i></div></div>';
+  }
+}
+function dialogMarkup(){
+  const key=state.dialog;if(!key)return '';
+  const ask=key==='ask'||key==='settings';
+  let inside;
+  if(ask){
+    const first=key==='ask';
+    inside='<p id="prompt">'+(first?'允許「求職服務」取用相機嗎？':'要掃描通行碼，請先允許使用相機。')+'</p><div class="choices"><button id="dialogStart" data-do="'+(first?'deny':'stay')+'">'+(first?'不允許':'取消')+'</button><button data-do="'+(first?'allow':'goSettings')+'">'+(first?'允許':'前往設定')+'</button></div>';
+  }else{
+    const ok=key==='SUCCESS';
+    inside='<button id="dialogStart" data-do="close" class="symbolBtn" aria-label="關閉提示">'+icon('close')+'</button><div class="resultMark '+(ok?'ok':'')+'">'+icon(ok?'ok':'alert')+'</div><p id="prompt">'+messages[key]+'</p>';
+  }
+  return '<div class="modal-bg"><div class="dialog '+(ask?'ask':'result')+'" role="dialog" aria-labelledby="prompt">'+inside+'</div></div>';
+}
+function inputState(){
+  if(state.page!=='entry'||!$('code'))return;
+  const busy=!!state.waiting;
+  $('code').disabled=busy;$('clear').disabled=busy;$('clear').hidden=state.code==='';
+  $('scan').disabled=busy;
+  $('submit').disabled=busy||!state.code.trim();
+  $('submit').classList.toggle('processing',busy);
+  $('submit').setAttribute('aria-busy',String(busy));
+  if(busy)$('submit').innerHTML='<span class="spinner" aria-hidden="true"></span>處理中';
+  else if($('submit').textContent!=='送出')$('submit').textContent='送出';
+}
+function draw(focus=''){
+  $('view').innerHTML='<div class="screen">'+pageMarkup()+'</div>';
+  if(state.page==='entry')$('code').value=state.code;
+  $('view').inert=!!state.dialog;
+  $('dialogs').innerHTML=dialogMarkup();
+  inputState();updateControls();hint();
+  if(state.dialog)putFocus('dialogStart');
+  else if(focus)putFocus(focus);
+}
+function enter(code=''){
+  const s=state;
+  s.note='';s.issue='';s.source='';s.dialog='';
+  s.queued=s.logged?'':code;s.code=s.logged?code:'';
+  s.page=s.logged?'entry':'login';
+}
+function toMember(){
+  const s=state;
+  s.page='member';s.code='';s.source='';s.issue='';s.dialog='';s.queued='';
+  s.afterWait=!!s.waiting;s.waiting=0;s.note='';
+}
+function codeChanged(value){
+  state.code=value;state.issue='';state.source='manual';
+  inputState();updateControls();hint();
+}
+function openScan(){
+  const s=state;s.issue='';s.dialog='';
+  if(s.scan==='fail'){s.issue='fail';s.page='entry';draw('scan');return}
+  s.page='scanner';draw();
+  scanClock=later(1950,()=>{
+    if(s!==state||s.page!=='scanner')return;
+    s.page='entry';s.code=examples[s.scan][0];s.source='scan';scanClock=null;draw();
+  });
+}
+function scan(){
+  const s=state;
+  if(s.page!=='entry'||s.waiting||s.dialog)return;
+  s.issue='';
+  if(s.platform==='android'||s.access==='allowed')openScan();
+  else {s.dialog=s.access==='new'?'ask':'settings';draw()}
+}
+// 每位模擬會員分開記錄。送出前不查驗通行碼。
+function resultFor(code,account,history){
+  if(code==='DEMO-SOON')return 'NOT_STARTED';
+  if(code==='DEMO-END')return 'ENDED';
+  if(code!=='DEMO-OPEN'&&code!=='DEMO-INVITE')return 'NOT_FOUND';
+  if(history[account].has(code))return 'ALREADY_JOINED';
+  if(code==='DEMO-INVITE'&&account!=='guest')return 'INVITE_REQUIRED';
+  return 'SUCCESS';
+}
+function submit(mode='normal',immediate=false){
+  const s=state;
+  if(!s.logged||s.page!=='entry'||s.waiting||s.dialog||!s.code.trim())return;
+  const code=s.code,account=s.account,request=++nextRequest;
+  s.waiting=request;s.issue='';s.source='';
+  const respond=()=>{
+    if(state!==s||s.waiting!==request||s.page!=='entry')return;
+    s.waiting=0;s.afterWait=false;
+    if(mode==='offline'||mode==='unavailable'){s.issue=mode;draw();return}
+    const res=resultFor(code,account,s.history);
+    if(res==='SUCCESS')s.history[account].add(code);
+    if(mode==='timeout'){s.issue='timeout';draw();return}
+    s.dialog=res;draw();
+  };
+  if(immediate){respond();return}
+  draw();
+  later(mode==='wait'?7200:s.afterWait?2300:870,respond);
+}
+function scenario(key){
+  restart();
+  const s=state;s.scenario=key;
+  if(key==='login')s.logged=false;
+  if(key==='invite')s.account='guest';
+  const prefill={type:'DEMO-OPEN',scan:'DEMO-OPEN',edit:'A-9',invite:'DEMO-INVITE',reject:'DEMO-INVITE',already:'DEMO-OPEN',soon:'DEMO-SOON',end:'DEMO-END',wrong:'A-9',wait:'A-9',offline:'DEMO-OPEN',timeout:'DEMO-OPEN',unavailable:'DEMO-OPEN'};
+  enter(prefill[key]||'');
+  if(key==='scan'||key==='edit'){s.access='allowed';s.source='scan';if(key==='edit')s.scan='4'}
+  if(key==='first'){s.dialog='ask'}
+  if(key==='again'){s.access='denied';s.dialog='settings'}
+  if(key==='cancel'){s.access='allowed';s.issue='cancel'}
+  if(key==='fail'){s.platform='android';s.issue='fail'}
+  if(key==='already')s.history.normal.add('DEMO-OPEN');
+  if(['reject','already','soon','end','wrong'].includes(key))submit('normal',true);
+  else if(['offline','timeout','unavailable'].includes(key))submit(key,true);
+  else if(key==='wait')submit('wait');
+  else draw();
+  jumpPhone();
+}
+function configure(key,v){
+  const s=state;
+  if(s.dialog||s.waiting||s.page==='scanner')return;
+  const val=key==='logged'?v==='true':v;
+  if(s[key]===val)return;
+  s[key]=val;s.scenario='';s.issue='';s.note='';s.afterWait=false;
+  if(key==='logged'||s.page==='settings')toMember();
+  draw();
+}
+function act(button){
+  const s=state,action=button.dataset.do,v=button.dataset.v;
+  if(button.disabled)return;
+  switch(action){
+    case 'tab':switchTab(v);return;
+    case 'jump':switchTab(v);$('board').scrollIntoView({block:'start'});return;
+    case 'back-device':jumpPhone();return;
+    case 'reset':restart();switchTab('free');draw();if(narrow())window.scrollTo(0,0);return;
+    case 'set':configure(button.dataset.key,v);return;
+    case 'scenario':scenario(v);return;
+    case 'sample':
+      if(s.waiting||s.dialog||s.page==='scanner')return;
+      s.scenario='';enter(examples[v][0]);draw();jumpPhone();return;
+  }
+  if(s.waiting&&action!=='back')return;
+  if(s.dialog&&!['deny','allow','stay','goSettings','close'].includes(action))return;
+  switch(action){
+    case 'enter':enter();draw();break;
+    case 'login':s.logged=true;enter(s.queued);draw();break;
+    case 'back':toMember();draw('entry');break;
+    case 'clear':$('code').value='';codeChanged('');putFocus('code');break;
+    case 'scan':scan();break;
+    case 'deny':s.dialog='';s.access='denied';s.issue='denied';draw();break;
+    case 'allow':s.access='allowed';openScan();break;
+    case 'stay':s.dialog='';s.issue='';draw();break;
+    case 'goSettings':s.dialog='';s.page='settings';draw();break;
+    case 'allowSwitch':s.access=s.access==='allowed'?'denied':'allowed';draw('switch');break;
+    case 'settingsBack':s.page='entry';s.issue=s.access==='allowed'?'returned':'denied';draw();break;
+    case 'cancelScan':clearTimeout(scanClock);timers.delete(scanClock);scanClock=null;s.page='entry';s.issue='cancel';draw();break;
+    case 'submit':submit();break;
+    case 'close':
+      if(s.dialog==='SUCCESS'){toMember();s.note='joined';draw('entry')}
+      else{s.dialog='';s.source='';s.issue='';draw()}
+      break;
+  }
+}
+document.addEventListener('click',event=>{
+ const btn=event.target.closest('button[data-do]');if(btn)act(btn);
+});
+document.addEventListener('input',event=>{
+ if(event.target.id==='code'&&!state.waiting&&!state.dialog)codeChanged(event.target.value);
+});
+buildControls();
+$('scanValue').addEventListener('change',e=>configure('scan',e.target.value));
+document.addEventListener('keydown',e=>{
+ if(e.isComposing||e.repeat)return;
+ if(e.key==='Enter'&&e.target.id==='code'){e.preventDefault();submit()}
+ if(e.key==='Escape'){
+   let btn=state.dialog?$('dialogStart'):$('view').querySelector('[data-do="back"],[data-do="cancelScan"],[data-do="settingsBack"]');
+   if(btn){e.preventDefault();act(btn)}
+ }
+});
+restart();draw();
+})();
+</script>
+</body>
+</html>

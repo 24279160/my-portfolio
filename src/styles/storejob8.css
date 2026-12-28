@@ -1,0 +1,173 @@
+#reader .sj-point {
+  display:block;
+  position:relative;
+  padding-inline-start:1em;
+}
+#reader .sj-point + .sj-point {margin-top:7px}
+#reader .sj-point::before {
+  content:"";
+  position:absolute;
+  top:.71em;
+  left:0;
+  width:.34em;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:var(--copper);
+}
+#reader .sj-list {
+  list-style:disc;
+  margin:16px 0 20px;
+  padding-inline-start:1.3em;
+  text-wrap:pretty;
+}
+#reader .results .sj-list {margin:0}
+#reader .sj-list li::marker {color:var(--copper)}
+#reader .sj-list li + li {margin-top:8px}
+#reader .sj-review {
+  display:inline-flex;
+  align-items:center;
+  gap:.6em;
+  color:var(--copper);
+  line-height:1.55;
+  min-height:44px;
+  margin-top:12px;
+  font-weight:700;
+  text-decoration:none;
+}
+#reader .sj-review:is(:hover,:focus-visible) {text-decoration:underline;color:var(--ink)}
+
+/* Keep the five sources visible as the example changes. */
+#reader .sj-signals {
+  display:grid;
+  grid-template-columns:minmax(178px,28%) minmax(0,1fr);
+  margin:24px 0 20px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:hidden;
+}
+#reader .sj-choices {
+  display:grid;
+  grid-auto-rows:1fr;
+  border-right:1px solid var(--line);
+}
+#reader .sj-choices button {
+  cursor:pointer;
+  display:flex;
+  text-align:start;
+  align-items:center;
+  gap:12px;
+  padding:14px 16px;
+  min-height:50px;
+  border:0;
+  color:var(--ink);
+  background:white;
+  font:inherit;
+  font-size:16px;
+  font-weight:650;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+  touch-action:manipulation;
+}
+#reader .sj-choices button + button {border-top:1px solid var(--line)}
+#reader .sj-choices button span {color:var(--dull);font:700 12px var(--eng)}
+#reader .sj-choices button:hover {background:var(--fog)}
+#reader .sj-choices button[aria-pressed=true] {
+  background:var(--sand);
+  color:var(--copper);
+  box-shadow:inset 4px 0 var(--accent);
+}
+#reader .sj-choices button[aria-pressed=true] span {color:inherit}
+#reader .sj-choices button:focus-visible {outline:3px solid var(--copper);outline-offset:-4px}
+#reader #sj-reading {
+  align-self:center;
+  padding:clamp(20px,3vw,36px);
+}
+#reader #sj-reading .sj-index {
+  color:var(--copper);
+  font-weight:700;
+  letter-spacing:.035em;
+  font-size:14px;
+}
+#reader #sj-reading h3 {
+  margin:10px 0 14px;
+  line-height:1.42;
+  text-wrap:pretty;
+  font-size:clamp(20px,1.85vw,25px);
+}
+#reader #sj-reading p {line-height:1.72;font-size:16px}
+#reader #sj-reading p + p {margin-top:12px}
+#reader #sj-reading p:first-of-type {color:var(--dull)}
+
+#reader .wire .pack-tile .pack-thumb {
+  padding:10px 10px 14px;
+  border-bottom:3px solid transparent;
+  flex:1;
+  justify-content:flex-start;
+  cursor:pointer;
+}
+#reader .wire .pack-tile.active .pack-thumb {
+  color:var(--copper);
+  border-bottom-color:var(--accent);
+}
+#reader .wire .wire-steps {display:flex;align-items:center}
+#reader .wire .wire-controls .wire-steps button {
+  display:grid;
+  place-items:center;
+  border:0;
+  min-width:35px;
+  min-height:44px;
+  background:none;
+}
+#reader .wire-steps button::before {
+  content:"";
+  width:8px;
+  height:8px;
+  background:var(--line);
+  border-radius:9px;
+}
+#reader .wire-steps button:hover::before {background:var(--dull)}
+#reader .wire-steps button[aria-pressed=true]::before {width:22px;background:var(--copper)}
+#reader .app-pics button[aria-haspopup=dialog] {overflow:hidden}
+
+@media (max-width:740px) {
+  #reader .wire .pack-tile .pack-thumb {padding:6px 4px 10px}
+  #reader .sj-signals {display:block}
+  #reader .sj-choices {
+    border:0;
+    border-bottom:1px solid var(--line);
+    grid-template-columns:repeat(6,minmax(0,1fr));
+  }
+  #reader .sj-choices button {
+    grid-column:span 2;
+    justify-content:center;
+    font-size:14px;
+    padding:9px 5px;
+    text-align:center;
+  }
+  #reader .sj-choices button span {display:none}
+  #reader .sj-choices button:nth-child(-n+3) {border-top:0}
+  #reader .sj-choices button:nth-child(n+4) {grid-column:span 3}
+  #reader .sj-choices button:nth-child(2),
+  #reader .sj-choices button:nth-child(3),
+  #reader .sj-choices button:nth-child(5) {border-left:1px solid var(--line)}
+  #reader .sj-choices button[aria-pressed=true] {box-shadow:inset 0 -3px var(--accent)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #reader #sj-reading > div {animation:sj-in .2s ease-out}
+  @keyframes sj-in {from{opacity:.4}to{opacity:1}}
+}
+#reader :is(.app-pics button,.pack-tile .pack-thumb,.pack-open,.pk-tile,.alien-launchers button) img {
+  transform:none;
+  transition:none;
+}
+#reader :is(.app-pics button,.pack-tile .pack-thumb,.pack-open,.pk-tile,.alien-launchers button):is(:hover,:focus-visible) img {
+  transform:none;
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  #reader :is(.app-pics button,.pack-tile .pack-thumb,.pack-open,.pk-tile,.alien-launchers button) img {
+    transition:transform .36s cubic-bezier(.25,.8,.3,1);
+  }
+  #reader :is(.app-pics button,.pack-tile .pack-thumb,.pack-open,.pk-tile,.alien-launchers button):is(:hover,:focus-visible) img {
+    transform:scale(1.035);
+  }
+}

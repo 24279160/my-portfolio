@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+.build-render/
+preview.html
+
+review.html
+
+.check-events/

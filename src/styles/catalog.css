@@ -1,0 +1,91 @@
+#reader .pack-directory {
+  margin:24px 0 0;
+  border:1px solid var(--line);
+  border-radius:12px;
+  color:var(--ink);
+  background:white;
+  font-size:15px;
+  line-height:1.5;
+}
+#reader .pack-directory summary {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  list-style:none;
+  cursor:pointer;
+  padding:11px 13px;
+  min-height:46px;
+  border-radius:8px;
+  font-weight:600;
+}
+#reader .pack-directory summary::-webkit-details-marker{display:none}
+#reader .pack-directory > summary {
+  flex-wrap:wrap;
+  column-gap:18px;
+  row-gap:3px;
+  padding:16px 18px;
+  font-size:17px;
+}
+#reader .pack-directory > summary span {
+  color:var(--dull);
+  font-size:14px;
+  font-weight:500;
+}
+#reader .pack-directory summary::after {
+  content:"";
+  width:7px;
+  height:7px;
+  flex:none;
+  border:solid var(--copper);
+  border-width:0 2px 2px 0;
+  margin:-3px 3px 0 auto;
+  transform:rotate(45deg);
+}
+#reader .pack-directory[open] > summary::after,
+#reader .catalog-pack[open] > summary::after{transform:rotate(225deg);margin-top:3px}
+#reader .pack-directory summary:hover{background:var(--fog)}
+#reader .pack-directory summary:focus-visible,
+#reader .pack-directory a:focus-visible{outline:3px solid var(--copper);outline-offset:-3px}
+#reader .catalog-body {
+  border-top:1px solid var(--line);
+  padding:15px 18px 20px;
+  color:var(--dull);
+  font-size:14px;
+}
+#reader .catalog-body h3{color:var(--ink);font-size:15px;margin:18px 0 7px}
+#reader .catalog-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:start;
+  gap:6px 10px;
+}
+#reader .catalog-pack {
+  min-width:0;
+  border:1px solid var(--line);
+  border-radius:9px;
+  color:var(--ink);
+}
+#reader .catalog-pack[open] > summary {background:var(--sand);color:var(--copper)}
+#reader .catalog-links a {
+  padding:7px 13px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:44px;
+  gap:6px;
+  text-decoration:none;
+  color:var(--ink);
+}
+#reader .catalog-links a+a{border-top:1px solid var(--fog)}
+#reader .catalog-links span,#reader .catalog-links a:hover{color:var(--copper)}
+#reader .catalog-links a:hover{text-decoration:underline}
+@media(max-width:940px) {
+  #reader .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:550px) {
+  #reader .catalog-grid{grid-template-columns:minmax(0,1fr)}
+  #reader .catalog-body{padding:13px}
+  #reader .pack-directory > summary{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:12px 14px}
+  #reader .pack-directory > summary::after{grid-column:2;grid-row:1/3}
+  #reader .pack-directory > summary span{grid-column:1}
+}
