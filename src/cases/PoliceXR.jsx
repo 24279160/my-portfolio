@@ -226,6 +226,6 @@ export default function PoliceXR() {
   <a className="source" href="https://www.npa.gov.tw/ch/app/data/doc?detailNo=1340978389414055936&amp;module=govinfo&amp;type=s#page=7" rel="noopener noreferrer" target="_blank">{en?'Open the National Police Agency report (PDF, page 7) ↗':'警政署特別決算原文（PDF 第 7 頁）↗'}</a>
 </details></div>
 </div></section></main>
-<footer className="wrap subnav"><a href={en?"/en/#card-xr":"/#card-xr"}>{en?"← Selected work":"← 精選作品"}</a><a href={en?"/en/#projects":"/#projects"}>{en?"Work samples":"工作文件"}</a><a href={en?"/en/1111/":"/1111/"}>{en?"Next · 1111 Job App →":"下一篇 1111 求職 App →"}</a></footer></div>
+<footer className="wrap subnav"><a href={en?"/en/#card-xr":"/#card-xr"}>{en?"← Selected work":"← 精選作品"}</a><a href={en?"/en/#projects":"/#projects"}>{en?"Work samples":"文件範例"}</a><a href={en?"/en/1111/":"/1111/"}>{en?"Next · 1111 Job App →":"下一篇 1111 求職 App →"}</a></footer></div>
   )
 }

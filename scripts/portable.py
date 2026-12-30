@@ -5,10 +5,7 @@ from zipfile import ZipFile,ZIP_DEFLATED
 from lxml import html
 from urllib.parse import urlsplit
 root=Path(__file__).resolve().parent.parent
-out=Path(sys.argv[1] if len(sys.argv)>1 else 'Ren-V18.zip').resolve()
-def repl(m):
-    quote=m[1];slug=m[2].strip('/').replace('/','-') or 'index'
-    return quote+slug+'.html'+(m[3] or '')+quote
+out=Path(sys.argv[1] if len(sys.argv)>1 else 'Ren-V20.zip').resolve()
 with tempfile.TemporaryDirectory() as temp:
     tmp=Path(temp)
     for name in ['index.html','package.json','package-lock.json','vite.config.js','postcss.config.js']:
@@ -16,11 +13,30 @@ with tempfile.TemporaryDirectory() as temp:
     for name in ['scripts','public','src']:
         shutil.copytree(root/name,tmp/name)
     (tmp/'node_modules').symlink_to((root/'node_modules').resolve(),target_is_directory=True)
-    for p in [*(tmp/'src').rglob('*.jsx'),tmp/'src/language.js']:
+
+    # Resolve each link once the complete href is known, including paths
+    # composed of a locale prefix, an article slug and a section fragment.
+    for p in [*(tmp/'src').rglob('*.jsx'), *(tmp/'src').rglob('*.js')]:
         s=p.read_text()
-        s=re.sub(r"""(["'])(/(?:en/)?(?:(?:actorcore|content-store|xr|1111|bus-plus|workflow)/)?)([?#][^'"]*)?\1""",repl,s)
         s=re.sub(r"""(["'])/(images|media)/""",r'\1\2/',s)
+        if p.name=='WorkNotes.jsx':
+            s=s.replace('location.pathname+location.search+hash',"location.href.split('#')[0]+hash")
+        if p.suffix=='.jsx' and re.search(r'<a(?=\s)',s):
+            s=re.sub(r'<a(?=\s)','<PortableLink',s).replace('</a>', '</PortableLink>')
+            depth=len(p.relative_to(tmp/'src').parents)-1
+            s="import PortableLink from '"+('../'*depth or './')+"PortableLink.js'\n"+s
         p.write_text(s)
+    (tmp/'src/PortableLink.js').write_text("""
+import {createElement} from 'react'
+export default function PortableLink({href,...props}){
+ if(href?.startsWith('/')&&!href.startsWith('//')){
+  const route=new URL(href,'https://preview.invalid')
+  const file=route.pathname.slice(1,-1).replaceAll('/','-')||'index'
+  href=file+'.html'+route.search+route.hash
+ }
+ return createElement('a',{...props,href})
+}
+""")
     p=tmp/'src/pages.js'
     p.write_text(p.read_text()+"""
 for(const page of Object.values(pages)) page.path=(page.path.slice(1,-1).replaceAll('/','-')||'index')+'.html'
@@ -32,7 +48,7 @@ for(const page of Object.values(pages)) page.path=(page.path.slice(1,-1).replace
     subprocess.run(['npm','run','build'],cwd=tmp,check=True)
     dist=tmp/'dist'
     pages={p.name:html.fromstring(p.read_text()) for p in dist.glob('*.html')}
-    assert len(pages)==14
+    assert len(pages)==24
     count=0
     for file,page in pages.items():
         for href in page.xpath('//@src|//@href|//@poster'):
@@ -45,5 +61,5 @@ for(const page of Object.values(pages)) page.path=(page.path.slice(1,-1).replace
             if target in pages:count+=1
     with ZipFile(out,'w',ZIP_DEFLATED,compresslevel=6) as archive:
         for p in sorted(dist.rglob('*')):
-            if p.is_file():archive.write(p,'Ren-V18/'+p.relative_to(dist).as_posix())
+            if p.is_file():archive.write(p,'Ren-V20/'+p.relative_to(dist).as_posix())
     print('Verified',len(pages),'pages with',count,'local links.',out.name)

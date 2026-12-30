@@ -1,0 +1,88 @@
+/* The archive shares the cards and the reading view with the homepage. */
+#landing .wn-supplement{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:space-between;margin-top:24px}
+#landing .wn-supplement .wn-all{padding:12px 20px;border:1px solid #197262;border-radius:30px;gap:14px;color:#095a4b;font-size:16px;font-weight:700;margin-left:auto;transition:background .16s,color .16s;white-space:nowrap}
+#landing .wn-all:is(:hover,:focus-visible){background:#105f52;color:white;text-decoration:none}
+#landing .wn-supplement a:not(.wn-all){max-width:100%}
+#landing .wn-card>*{min-width:0}
+#landing .wn-card img{background:#f1f4ef}
+#landing .wn-card :is(h2,h3){font-family:inherit;font-size:clamp(20px,1.7vw,25px);line-height:1.46;letter-spacing:-.022em;font-weight:800;line-break:strict;text-wrap:balance;overflow-wrap:break-word}
+#landing .wn-card :is(h2,h3)>span{display:inline;color:inherit}
+.wn-body h2{line-break:strict;text-wrap:balance}
+.wn-card:is(:hover,:focus-visible) h2{color:var(--rust);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.wn-archive main{padding-block:clamp(24px,3.2vw,52px) clamp(64px,7vw,116px)}
+.wn-archive-head,.wn-tools,.wn-filters,.wn-search,.wn-count,.wn-enlarge,.wn-expanded form button{display:flex;align-items:center}
+.wn-archive-head,.wn-tools{justify-content:space-between;gap:20px}
+.wn-archive-head{align-items:flex-end;margin:clamp(24px,3.2vw,54px) 0 28px}
+#landing .wn-archive-head h1{line-height:1.18;letter-spacing:-.04em;font-size:clamp(41px,4.6vw,66px);font-weight:850;margin:9px 0 0}
+.wn-archive-head h1 span{color:var(--orange)}
+.wn-search{width:min(42%,410px);border:1px solid #bac7c7;border-radius:12px;color:#42605e;gap:12px;font-size:16px;min-height:52px;padding-left:16px;margin-bottom:3px}
+.wn-search:focus-within{box-shadow:0 0 0 3px #e0f4ed;border-color:#216b60}
+.wn-search svg{flex:none}
+.wn-search input{min-width:0;flex:1;font:inherit;color:var(--ink);border:none;background:none;padding:10px 8px 10px 0;line-height:1.5;appearance:none}
+.wn-search input:focus-visible{outline:none}
+.wn-search input::-webkit-search-cancel-button{display:none}
+.wn-search input::placeholder{color:#657181;opacity:1}
+.wn-search button,.wn-filter,.wn-reset,.wn-enlarge,.wn-expanded form button{font-family:inherit;font-size:15px;font-weight:650;line-height:1.5;background:none;border:0;color:inherit;cursor:pointer;padding:0}
+.wn-search button{height:44px;width:44px;display:grid;place-items:center}
+.wn-tools{border-bottom:1px solid var(--line);margin:0 0 clamp(24px,3.2vw,39px);padding:0 0 19px;flex-wrap:wrap}
+.wn-filters{gap:6px 22px;flex-wrap:wrap}
+.wn-filter{padding:9px 0;color:#465565;border-bottom:3px solid transparent}
+.wn-filter:hover{color:#095c50}
+.wn-filter[aria-pressed=true]{color:#095c50;border-color:#18816b}
+.wn-count{color:#526175;font-size:14px;white-space:nowrap;line-height:1.7}
+.wn-count span::before{content:"·";margin:0 .65em}
+.wn-archive .wn-grid{row-gap:44px}
+.wn-empty{text-align:center;background:#f4f8f6;padding:48px 16px 40px;border-radius:14px}
+.wn-empty svg{color:#136356}
+.wn-empty h2{font-size:24px;margin:5px 0 8px}
+.wn-empty p{font-size:16px}
+.wn-reset{display:block;min-height:44px;margin:20px auto 0;color:#116155;text-underline-offset:5px;text-decoration:underline}
+#landing .wn-reading h1,.wn-top h1{overflow-wrap:break-word}
+#landing .wn-top h1{font-size:clamp(31px,3.15vw,46px)}
+.wn-toc{display:flex;gap:4px 20px;align-items:center;flex-wrap:wrap;border-block:1px solid var(--line);padding-block:10px;margin-bottom:clamp(24px,3vw,42px)}
+.wn-toc a{display:inline-flex;align-items:center;gap:8px;font-size:16px;color:#10594e;line-height:1.42;font-weight:700;min-height:44px}
+.wn-toc small{font:650 12px var(--en);color:var(--rust);letter-spacing:.03em}
+.wn-toc a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+.wn-body section[id]{scroll-margin-top:16px}
+.wn-enlarge,.wn-expanded form button{display:flex;gap:8px;align-items:center;color:#176254;font-size:14px;min-height:36px;margin:12px 0 -6px auto}
+.wn-enlarge:hover,.wn-expanded form button:hover{text-decoration:underline}
+body:has(.wn-expanded[open]){overflow:hidden}
+.wn-expanded{width:min(95vw,1180px);max-width:95vw;max-height:94dvh;overflow:auto;border:0;color:var(--ink);padding:0;border-radius:18px;margin:auto}
+.wn-expanded::backdrop{background:#07182dd4}
+.wn-expanded form{padding:9px 22px}
+.wn-expanded form button{margin:0 0 0 auto;font-size:16px}
+.wn-exp-scroll{overflow:auto;overscroll-behavior:contain;padding:0 2.5% 2.5%}
+.wn-expanded .wn-figure{margin:0;width:100%;border:0;border-radius:0}
+.wn-expanded .wn-figure :is(th,td,li strong,li p,li b){font-size:clamp(17px,1.55vw,21px)}
+.wn-expanded .wn-figure figcaption{font-size:clamp(22px,2vw,28px)}
+.wn-expanded .wn-figure table{min-width:700px;display:table}
+.wn-expanded .wn-trend .wn-compact,.wn-expanded .wn-mobile-caption{display:none}
+.wn-expanded .wn-table-caption{display:block}
+@media(max-width:900px){
+ .wn-archive .wn-grid{row-gap:26px}
+ .wn-count{font-size:13px}
+ .wn-tools{row-gap:12px}
+ .wn-filters{gap:6px 16px}
+ .wn-info{row-gap:8px}
+ .wn-search{width:min(55%,385px)}
+}
+@media(max-width:650px){
+ .wn-archive-head{align-items:stretch;flex-direction:column;margin:19px 0 11px;gap:22px}
+ .wn-search{width:100%;min-height:48px}
+ .wn-tools{flex-direction:column;align-items:flex-start;padding:0 0 12px}
+ .wn-filters{gap:3px 16px}
+ .wn-filter{font-size:14px}
+ .wn-archive[lang=zh-Hant] .wn-filters{width:100%;justify-content:space-between;gap:3px}
+ .wn-archive[lang=zh-Hant] .wn-filter{font-size:clamp(13px,3.7vw,15px)}
+ #landing .wn-card :is(h2,h3){font-size:22px}
+ #landing .wn-supplement a:not(.wn-all){line-height:1.75}
+ #landing .wn-top h1{font-size:clamp(26px,6.65vw,36px);text-wrap:balance}
+ .wn-toc{gap:2px 16px}
+ .wn-toc a{font-size:15px;gap:6px}
+ .wn-toc:has(>a:nth-child(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px}
+ .wn-expanded .wn-figure{padding:16px 10px}
+ .wn-expanded .wn-figure:has(table){min-width:750px}
+ .wn-expanded .wn-figure.wn-comparison tr>th:first-child{width:22%}
+ .wn-meta{gap:8px}
+}
+@media print{.wn-enlarge,.wn-toc,.wn-search,.wn-filters,.wn-reset,.wn-all{display:none!important}}

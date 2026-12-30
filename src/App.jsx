@@ -6,6 +6,10 @@ import {useReadingMotion} from './reading-motion.js'
 import { useEffect, useRef, useState, useLayoutEffect } from 'react'
 import {LanguageContext} from './language.js'
 import {pages,basePage,localeKey} from './pages.js'
+import {SummerNote,CampaignNote,WireNote,PrdNote,NoteArchive} from './WorkNotes.jsx'
+import archiveStyles from './styles/archive.css?inline'
+import newNotesStyles from './styles/new-notes.css?inline'
+import notesStyles from './styles/notes.css?inline'
 import Workflow from './Workflow.jsx'
 import v8 from './styles/v8.css?inline'
 import Home from './Home.jsx'
@@ -24,8 +28,8 @@ import xr from './styles/xr.css?inline'
 import job from './styles/job.css?inline'
 import extra from './styles/extra.css?inline'
 
-const views={home:Home,workflow:Workflow,actor:ActorCore,store:ContentStore,xr:PoliceXR,job:Job,bus:BusPlus}
-const styles={home,workflow:home,en:home,actor,store,xr,job,bus:store}
+const views={home:Home,notes:NoteArchive,wire:WireNote,prd:PrdNote,summer:SummerNote,campaign:CampaignNote,workflow:Workflow,actor:ActorCore,store:ContentStore,xr:PoliceXR,job:Job,bus:BusPlus}
+const styles={home,notes:home,wire:home,prd:home,summer:home,campaign:home,workflow:home,en:home,actor,store,xr,job,bus:store}
 export default function App({page:initial}) {
  const page=basePage(initial)
  useReadingMotion(page)
@@ -34,7 +38,7 @@ export default function App({page:initial}) {
  const pending=useRef(null)
  const alternate=pages[localeKey(page,!en)].path
  const Component=views[page]
- const isCase=!['home','workflow'].includes(page)
+ const isCase=!['home','workflow','summer','campaign','notes','wire','prd'].includes(page)
  function toggle(event){
    if (event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return
    event.preventDefault()
@@ -52,7 +56,7 @@ export default function App({page:initial}) {
    pending.current=null
    const id=localeKey(page,en)
    const root=document.getElementById('root')
-   const fragment=saved.block?.id || saved.block?.closest('section[id]')?.id || ''
+   const fragment=page==='notes'?(root.dataset.noteHash??location.hash).slice(1):saved.block?.id || saved.block?.closest('section[id]')?.id || ''
    const route=pages[id].path+(root.dataset.from?'?from='+root.dataset.from:location.search)+(fragment?'#'+fragment:'')
    document.documentElement.lang=en?'en':'zh-Hant-TW'
    document.title=pages[id].title
@@ -89,7 +93,7 @@ export default function App({page:initial}) {
    return ()=>{current?.link.removeAttribute("aria-current");cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule)}
  },[isCase,en])
  return <LanguageContext.Provider value={{en,alternate,toggle}}>
-   <style>{styles[page]+(isCase?reader:'')+extra+(page==='bus'?busStyles:'')+intro+v8+motionStyles+shared}</style>
+   <style>{styles[page]+(isCase?reader:'')+extra+(page==='bus'?busStyles:'')+intro+v8+motionStyles+shared+notesStyles+archiveStyles+newNotesStyles}</style>
    <a className="skip" href={isCase?'#overview':'#intro'}>{en?'Skip to content':'跳至主要內容'}</a>
    <i aria-hidden="true" className="read-progress"/>
    <Component/>

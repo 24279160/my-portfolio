@@ -104,6 +104,6 @@ export default function BusPlus(){
     </figure>
    </div></section>
   </main>
-  <footer className="wrap subnav"><a href={en?'/en/#card-bus':'/#card-bus'}>← {l('返回作品','Back to work')}</a><a href={en?'/en/#projects':'/#projects'}>{l('工作文件','Work samples')}</a><a href={en?'/en/#about':'/#about'}>{l('工作經歷','Experience')} →</a></footer>
+  <footer className="wrap subnav"><a href={en?'/en/#card-bus':'/#card-bus'}>← {l('返回作品','Back to work')}</a><a href={en?'/en/#projects':'/#projects'}>{l('文件範例','Work samples')}</a><a href={en?'/en/#about':'/#about'}>{l('工作經歷','Experience')} →</a></footer>
  </div>
 }

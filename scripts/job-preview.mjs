@@ -16,4 +16,4 @@ document.addEventListener('click',e=>{
 ${js.replace(/<\/script/ig,'<\\/script')}
 </script></body>`)
 if(out.includes('src="/assets/')||out.includes('href="/assets/'))throw Error('Missing assets')
-await writeFile('Ren-V18-1111.html',out)
+await writeFile('Ren-V20-1111.html',out)

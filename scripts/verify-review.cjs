@@ -7,7 +7,7 @@ const source=fs.readFileSync(process.argv[3]||__dirname+'/../preview.html','utf8
 const unpack=text=>JSON.parse(text.split('const data=')[1].split('\nconst one=q')[0])
 const origin=unpack(source)
 const bundle=unpack(raw)
-assert.equal(Object.keys(origin.pages).length,14)
+assert.equal(Object.keys(origin.pages).length,24)
 assert.deepEqual(Object.keys(origin.pages).sort(),Object.keys(bundle.pages).sort())
 for(const [path,body] of Object.entries(origin.pages))assert(body===bundle.pages[path],path+' changed during packaging')
 assert.deepEqual(Object.keys(origin.videos).sort(),Object.keys(bundle.videos).sort())
@@ -18,9 +18,13 @@ for(const [path,body] of Object.entries(origin.videos)){
 }
 assert(origin.js===bundle.js,'Browser JavaScript changed during packaging')
 assert.deepEqual(Object.keys(bundle.images).sort(),Object.keys(origin.images).sort())
-assert(header.includes('完整作品集 V18'))
+assert(header.includes('完整作品集 V20'))
 assert(header.includes('<header hidden>'))
-assert.equal((header.match(/<article id="read-[a-z]+"/g)||[]).length,7)
+for(const [path,page] of Object.entries(origin.pages)){
+ if(path.startsWith('/en/'))continue
+ const id=page.match(/data-page="([^"]+)"/)[1]
+ assert(header.includes('<article id="read-'+id+'"'),path+' missing from fallback reader')
+}
 const assets={}
 for (const m of header.matchAll(/<img [^>]*>/g)){
  const id=m[0].match(/\bid="(asset-\d+)"/)?.[1]
@@ -35,7 +39,7 @@ for (const [path,id] of Object.entries(bundle.images)){
   if(path.endsWith('.png'))assert(data.startsWith('data:image/png;base64,'),path)
 }
 const phone=origin.pages['/'].match(/href="(tel:[^"]+)"/)[1]
-let current,listener,focus,languageListener
+let current,listener,focus,languageListener,filterListener
 assert(!header.includes('id="menu"'))
 const state={nav:{setAttribute(){}}}
 const sizes=['100%','768px','390px','320px'].map(width=>({dataset:{width},setAttribute(){}}))
@@ -51,9 +55,11 @@ const fake={
     addEventListener(t,f){
       if(t==='click')listener=f
       if(t==='portfolio-language')languageListener=f
+      if(t==='portfolio-filter')filterListener=f
     },
     getElementById(id){
       if(!id)return null
+      if(id==='root')return {dataset:{noteHash:''}}
       assert(current.srcdoc.includes('id="'+id+'"'),id)
       return {scrollIntoView(){},hasAttribute(){return true},focus(){focus=id}}
     }
@@ -76,7 +82,7 @@ const checkPage=page=>{
  const html=current.srcdoc
  const body=markup()
  assert(body.includes('data-page="'+page+'"'),page)
- assert(!/\/(images|media)\/[a-zA-Z0-9.-]+\.(jpg|png|webp|gif|mp4)/.test(html),page+' unresolved asset reference')
+ assert(!/\/(images|media)\/[a-zA-Z0-9.-]+\.(jpe?g|png|webp|gif|mp4|svg)/.test(html),page+' unresolved asset reference')
  assert(!/\bhover\s+me\b/i.test(body),page+' hover prompt')
  assert(html.includes('<script type="module">'))
  assert(!html.includes('src="/assets/'))
@@ -112,7 +118,39 @@ assert.equal(current.dataset.renTo,undefined)
 checkPage('bus')
 state['#gohome'].onclick()
 checkPage('home')
-go('#selected');assert.equal(focus,'selected')
+for(const locale of ['', '/en']){
+ go(locale+'/#methods');assert.equal(focus,'methods')
+ const notes=locale+'/notes/'
+ const notesId=locale?'en-notes':'notes'
+ assert(markup().includes('href="'+notes+'"'),'Missing archive on '+locale)
+ go(notes)
+ checkPage(notesId)
+ assert.equal(typeof filterListener,'function')
+ for(const slug of ['summer','campaign','wire-stunts','prd']){
+  const href=notes+slug+'/'
+  assert(markup().includes('href="'+href+'"'),'Missing note '+href)
+  go(href)
+  checkPage(origin.pages[href].match(/data-page="([^"]+)"/)[1])
+  go(notes);checkPage(notesId)
+ }
+ go(locale+'/workflow/#revisions')
+ assert.equal(focus,'revisions')
+ checkPage(locale?'en-workflow':'workflow')
+ go(notes)
+ const hash='#topic=planning&q=PRD+%E5%B1%A5%E6%AD%B7'
+ filterListener({detail:{hash}})
+ assert.equal(vm.runInContext('activePath',context),notes+hash)
+ go(notes+'prd/')
+ state['#back'].onclick()
+ checkPage(notesId)
+ assert(markup().includes('data-note-hash="'+hash.replace('&','&amp;')+'"'),'Missing filter on preview back')
+ go(notes+'prd/')
+ go(notes)
+ assert(markup().includes('data-note-hash="'+hash.replace('&','&amp;')+'"'),'Missing filter on archive return')
+ filterListener({detail:{hash:''}})
+ assert.equal(vm.runInContext('activePath',context),notes)
+}
+go('/#selected');assert.equal(focus,'selected')
 current.contentWindow.scrollY=1500
 go('/1111/');checkPage('job')
 go('#interactive');assert.equal(focus,'interactive')
@@ -163,4 +201,4 @@ assert.equal(state['#openbar'].hidden,false)
 state['#openbar'].onclick()
 assert.equal(state.header.hidden,false)
 assert.equal(state['#openbar'].hidden,true)
-console.log('PASS V18, 14 bilingual pages, language events, videos, JS and images, no page dropdown, toolbar, offline navigation, contact links, image mapping, scroll restoration, viewport selector and case anchors.')
+console.log('PASS V20, 24 bilingual pages, language events, videos, JS and images, no page dropdown, toolbar, offline navigation, contact links, image mapping, scroll restoration, viewport selector and case anchors.')

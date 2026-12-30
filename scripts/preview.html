@@ -22,7 +22,7 @@ header button[aria-pressed=true]{background:#fff2e8;color:#98430b;border-color:#
 @media(max-width:500px){#openbar{position:static;flex:none;border-radius:0;min-height:27px;padding:4px;background:#f7f9fb;border:0;border-top:1px solid #e3e7eb;box-shadow:none;color:#45536a}}
 </style></head>
 <body>
-<header hidden><b id="version">完整作品集 V18</b><button id="gohome">作品集首頁</button><button id="back" disabled>← 返回</button>
+<header hidden><b id="version">完整作品集 V20</b><button id="gohome">作品集首頁</button><button id="back" disabled>← 返回</button>
 <nav aria-label="切換預覽寬度"><button data-width="100%" aria-pressed="true">全寬</button><button data-width="768px" aria-pressed="false">平板 768</button><button data-width="390px" aria-pressed="false">手機 390</button><button data-width="320px" aria-pressed="false">小螢幕 320</button></nav>
 <span id="width"></span><button id="closebar">隱藏工具列</button></header>
 <main><noscript>請以支援 JavaScript 的瀏覽器開啟這份本機預覽。</noscript></main><button id="openbar" hidden>預覽工具</button>
@@ -31,7 +31,7 @@ const data=__PACKAGE__
 const one=q=>document.querySelector(q)
 const urls={}
 for(const [name,body] of Object.entries(data.images)){
- const blob=new Blob([Uint8Array.from(atob(body),ch=>ch.charCodeAt(0))],{type:name.endsWith('gif')?'image/gif':name.endsWith('webp')?'image/webp':name.endsWith('png')?'image/png':'image/jpeg'})
+ const blob=new Blob([Uint8Array.from(atob(body),ch=>ch.charCodeAt(0))],{type:name.endsWith('.svg')?'image/svg+xml':name.endsWith('gif')?'image/gif':name.endsWith('webp')?'image/webp':name.endsWith('png')?'image/png':'image/jpeg'})
  urls[name]=URL.createObjectURL(blob)
 }
 for(const [name,body] of Object.entries(data.videos)){
@@ -39,15 +39,23 @@ for(const [name,body] of Object.entries(data.videos)){
  for(let n=0;n<body.length;n+=65536)parts.push(Uint8Array.from(atob(body.slice(n,n+65536)),ch=>ch.charCodeAt(0)))
  urls[name]=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}))
 }
-const imagePaths=s=>s.replace(/\/(?:images|media)\/[a-zA-Z0-9_./-]+\.(?:jpg|webp|png|gif|mp4)/g,x=>urls[x]||x)
+const imagePaths=s=>s.replace(/\/(?:images|media)\/[a-zA-Z0-9_./-]+\.(?:jpe?g|webp|png|gif|mp4|svg)/g,x=>urls[x]||x)
 const bundle=imagePaths(data.js)
 let frame,activePath='',size='100%'
 const stack=[]
+const archive=path=>path==='/notes/'||path==='/en/notes/'
+const filterHash=hash=>/^#(?:q|topic)=/.test(hash)?hash:''
+const savedFilters=new Map()
+function rememberFilter(pathname,hash){
+ const filter=filterHash(hash)
+ savedFilters.set(pathname,filter)
+ return pathname+filter
+}
 const base='https://portfolio.invalid'
 function localize(en){
  document.documentElement.lang=en?'en':'zh-Hant-TW'
- document.title=en?'Ren Hao Zheng | Portfolio V18':'鄭人豪｜完整作品集 V18'
- const labels={'#gohome':['作品集首頁','Portfolio'],'#version':['完整作品集 V18','Portfolio V18'],'#back':['← 返回','← Back'],'#closebar':['隱藏工具列','Hide bar'],'#openbar':['預覽工具','Preview']}
+ document.title=en?'Ren Hao Zheng | Portfolio V20':'鄭人豪｜完整作品集 V20'
+ const labels={'#gohome':['作品集首頁','Portfolio'],'#version':['完整作品集 V20','Portfolio V20'],'#back':['← 返回','← Back'],'#closebar':['隱藏工具列','Hide bar'],'#openbar':['預覽工具','Preview']}
  for(const [key,pair] of Object.entries(labels))if(one(key))one(key).textContent=pair[+en]
  one('nav').setAttribute('aria-label',en?'Preview width':'切換預覽寬度')
  document.querySelectorAll('button[data-width]').forEach((b,i)=>b.textContent=(en?['Full','Tablet 768','Phone 390','Small 320']:['全寬','平板 768','手機 390','小螢幕 320'])[i])
@@ -64,29 +72,45 @@ function jump(id,y){
 function navigate(path,isBack=false,y){
  const next=new URL(path,base)
  if(next.origin!==base||!Object.hasOwn(data.pages,next.pathname))return
+ const current=new URL(activePath||'/',base)
+ if(!isBack&&archive(next.pathname)&&!next.hash&&
+    (current.pathname.includes('/notes/')||current.pathname.endsWith('/workflow/'))){
+  next.hash=savedFilters.get(next.pathname)||''
+  path=next.pathname+next.search+next.hash
+ }
  if(!isBack&&frame&&activePath!==path)stack.push({path:activePath,y:frame.contentWindow.scrollY})
  one('#back').disabled=!stack.length
 
  localize(next.pathname.startsWith('/en/'))
 
 
- const current=new URL(activePath||'/',base)
  activePath=path
- if(frame&&current.pathname===next.pathname&&current.search===next.search){
-  jump(next.hash.slice(1),y);return
+ if(frame&&current.pathname===next.pathname&&current.search===next.search&&
+    !(archive(next.pathname)&&filterHash(current.hash)!==filterHash(next.hash))){
+  jump(filterHash(next.hash)?'':next.hash.slice(1),y);return
  }
  const target=document.createElement('iframe')
  target.title=next.pathname.startsWith('/en/')?'Ren Hao Zheng | Interactive portfolio':'鄭人豪作品集互動預覽'
  target.style.width=size
  const ref=next.searchParams.get('from')
  const from=ref==='delivery'||ref==='en'?ref:''
- const raw=imagePaths(data.pages[next.pathname]).replace('data-page=', 'data-from="'+from+'" data-page=')
+ // srcdoc has no real route. Pass the filter as a data attribute for hydration.
+ const attributes='data-from="'+from+'" '+(archive(next.pathname)?
+   'data-note-hash="'+filterHash(next.hash).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')+'" ':'')
+ const raw=imagePaths(data.pages[next.pathname]).replace('data-page=',()=>attributes+'data-page=')
  target.onload=()=>{
   if(frame!==target)return
   const doc=target.contentDocument
+  doc.addEventListener('portfolio-filter',e=>{
+   if(target!==frame)return
+   const {pathname}=new URL(activePath,base)
+   if(archive(pathname))activePath=rememberFilter(pathname,e.detail.hash||'')
+  })
   doc.addEventListener('portfolio-language',e=>{
    if(target!==frame)return
-   activePath=e.detail.route
+   const route=new URL(e.detail.route,base)
+   activePath=archive(route.pathname)?
+    rememberFilter(route.pathname,doc.getElementById('root')?.dataset.noteHash||filterHash(route.hash)):e.detail.route
    localize(e.detail.en)
    target.title=e.detail.en?'Ren Hao Zheng | Interactive portfolio':'鄭人豪作品集互動預覽'
 
@@ -104,7 +128,7 @@ function navigate(path,isBack=false,y){
    }
   })
   titleWidth()
-  requestAnimationFrame(()=>{if(target===frame)jump(next.hash.slice(1),y)})
+  requestAnimationFrame(()=>{if(target===frame)jump(filterHash(next.hash)?'':next.hash.slice(1),y)})
  }
  const script='<script type="module">'+bundle.replace(/<\/script/gi,'<\\/script')+'<\/script>'
  target.srcdoc=raw.replace('</body>',()=>script+'</body>')
@@ -123,7 +147,9 @@ for(const b of document.querySelectorAll('button[data-width]'))b.onclick=()=>{
 one('#closebar').onclick=()=>{one('header').hidden=true;one('#openbar').hidden=false;one('#openbar').focus()}
 one('#openbar').onclick=()=>{one('header').hidden=false;one('#openbar').hidden=true;one('#closebar').focus()}
 window.addEventListener('resize',titleWidth)
-navigate('/')
+const entry=window.location?.hash?.slice(1)||''
+const requested=entry.startsWith('/')&&Object.hasOwn(data.pages,entry.split(/[?#]/)[0])?entry:entry==='methods'?'/#methods':'/'
+navigate(requested)
 one('header').hidden=true
 one('#openbar').hidden=false
 </script></body></html>

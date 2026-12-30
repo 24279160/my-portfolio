@@ -16,13 +16,17 @@ def parse_document(text):
     return h.fromstring(text, parser=h.HTMLParser(huge_tree=True))
 roots = {path:parse_document(doc) for path,doc in data['pages'].items()}
 names = {path:'read-'+html.xpath('//*[@data-page]/@data-page')[0] for path,html in roots.items() if not path.startswith('/en/')}
-assert len(names)==7 and len(roots)==14 and names['/']=='read-home'
+assert len(names)==12 and len(roots)==24 and names['/']=='read-home'
 assert all('/en'+p in roots for p in names)
-paths = [p for p in roots['/'].xpath('//main//article//a[starts-with(@href,"/")]/@href') if p in names]
+paths = [p for p in roots['/'].xpath('//main//article//a[starts-with(@href,"/")]/@href') if p in names and p not in ('/','/workflow/') and not p.startswith('/notes/')]
 paths = list(dict.fromkeys(paths))
 assert len(paths)==5,paths
-paths+=['/workflow/']
-labels = {'/actorcore/':'ActorCore','/content-store/':'Content Store','/xr/':'警政 XR','/1111/':'1111 求職 App','/bus-plus/':'Bus+ 團隊提案','/workflow/':'AI 協作'}
+paths.append('/notes/')
+cards=roots['/notes/'].xpath('//main//a[contains(concat(" ",normalize-space(@class)," ")," wn-card ")]/@href')
+assert len(cards)==5 and len(set(cards))==5, cards
+paths.extend(cards)
+assert set(paths)==set(names)-{'/'}, paths
+labels = {'/notes/':'全部工作筆記','/notes/wire-stunts/':'商品組合規劃','/notes/prd/':'需求撰寫與驗收','/actorcore/':'ActorCore','/content-store/':'Content Store','/xr/':'警政 XR','/1111/':'1111 求職 App','/bus-plus/':'Bus+ 團隊提案','/notes/summer/':'暑期產品策略','/notes/campaign/':'跨部門需求','/workflow/':'AI 協作'}
 normalized = lambda t: re.sub(r'\s+','',t)
 image_ids = {}
 excerpts = []
@@ -39,7 +43,7 @@ def select(node, key):
 def embed(node):
     path=node.get('src')
     assert path in images,path
-    media={'.gif':'gif','.png':'png','.webp':'webp','.jpg':'jpeg','.jpeg':'jpeg'}[Path(path).suffix.lower()]
+    media={'.svg':'svg+xml','.gif':'gif','.png':'png','.webp':'webp','.jpg':'jpeg','.jpeg':'jpeg'}[Path(path).suffix.lower()]
     node.set('src','data:image/'+media+';base64,'+images[path])
     if path not in image_ids:
         image_ids[path]='asset-'+str(len(image_ids)+1)
@@ -52,19 +56,36 @@ def embed(node):
 reader=h.Element('div',id='read-only')
 top=h.Element('div',{'class':'index'})
 stamp=h.Element('strong')
-stamp.text='鄭人豪　／　完整作品集 V18'
+stamp.text='鄭人豪　／　完整作品集 V20'
 top.append(stamp)
 for path in paths:
     top.append(link(labels[path], names[path]))
 reader.append(top)
 hint=h.Element('p',{'class':'sample-note'})
-hint.text='目前為靜態閱讀版。若要操作履歷健檢、更新提醒或切換英文，請下載這份 HTML，以 Chrome、Edge 或 Safari 開啟並允許 JavaScript。'
+hint.text='目前為靜態閱讀版。若要搜尋文章、操作履歷健檢、更新提醒或切換英文，請下載這份 HTML，以 Chrome、Edge 或 Safari 開啟並允許 JavaScript。'
 reader.append(hint)
 for ordinal,path in enumerate(['/']+paths):
     doc=roots[path]
     id_=names[path]
     main=doc.xpath('//main')[0]
     for item in select(main,'portrait-sketch')+select(main,'preview-layer'): item.drop_tree()
+    if path.startswith('/notes/'):
+        for dialog in main.xpath('.//dialog'):strip(dialog)
+        # Readers without JavaScript should still be able to compare both outcomes.
+        for example in select(main,'wn-accept'):
+            caption=example.xpath('./figcaption')[0]
+            caption.clear()
+            caption.text='兩種操作對健檢目標的影響'
+            for actions in select(example,'wn-actions'):
+                before=actions.getprevious()
+                before.text=before.text.rstrip('⋯…')+'「返回」。'
+                strip(actions)
+            etree.SubElement(example,'p').text='若按「選擇職缺」確認改選，視窗顯示和送出的職缺都會改為「專案管理」。'
+    if path=='/notes/':
+        for search in main.xpath('.//*[self::form or @role="search"][.//input[@type="search"]]'):
+            if not select(search,'wn-card'):strip(search)
+        for label in main.xpath('.//label[@for="notes-search"]'):
+            strip(label)
     # Discard live controls before recording the text expected in the reading view.
     # Preserve the standalone report screenshots and the store's static gallery.
     for e in main.xpath('.//*[@id="offer-editor"]'):
@@ -193,7 +214,13 @@ for ordinal,path in enumerate(['/']+paths):
             strip(tip)
     for node in select(main,'choose'):
         strip(node)
+    if path.startswith('/notes/'):
+        for button in main.xpath('.//button[.//img]'):button.drop_tag()
     for node in main.xpath('.//button|.//svg|.//input|.//script|.//style'):
+        if path.startswith('/notes/') and node.tag=='svg' and node.get('role')=='img':
+            stills.append((node.getparent(),node))
+            node.getparent().remove(node)
+            continue
         strip(node)
     for node in main.xpath('.//figcaption'):
         for part in node.xpath('.//span'):
@@ -232,6 +259,23 @@ assert set(images)==set(image_ids), set(images)-set(image_ids)
 reader_html=h.tostring(reader,encoding='unicode',method='html')
 css="""
 header[hidden],#openbar[hidden]{display:none}
+#read-only .wn-compact,#read-only .wn-mobile-caption{display:none}
+#read-only .wn-foot a,#read-only .notes-cross{display:block;margin-top:1em}
+#read-only .wn-card{display:block;padding:15px 0;border-bottom:1px solid #d8dee5;text-decoration:none}
+#read-only .wn-card img{max-height:220px;margin-bottom:12px}
+#read-only .wn-card p{color:#35475a}
+#read-only .wn-jump{text-decoration:underline}
+#read-only .wn-body article,#read-only .wn-body blockquote{margin:18px 0}
+#read-only .wn-body blockquote{padding:8px 15px;border-left:3px solid #ec8e4b}
+#read-only #read-prd table,#read-only #read-wire table{min-width:0;text-align:left}
+#read-only .wn-card .wn-meta{display:flex;gap:8px}
+#read-only .wn-toc{display:flex;gap:8px 15px;flex-wrap:wrap;margin:1em 0}
+#read-only .wn-toc small{margin-right:6px}
+#read-only .wn-figure table{width:100%;font-size:clamp(12px,2vw,16px);border-collapse:collapse}
+#read-only .wn-figure th,#read-only .wn-figure td{padding:7px 4px;border:1px solid #dde3e6}
+#read-only .wn-figure .down{background:#fff1dd}
+#read-only .wn-figure .keep,#read-only .wn-comparison td:last-child{background:#e4f6ee}
+@media(max-width:480px){#read-only .wn-compact,#read-only .wn-mobile-caption{display:block}#read-only .wn-trend table,#read-only .wn-table-caption{display:none}}
 #read-only .v9-lead-static img{max-height:350px;object-fit:contain}#read-only .v9-points li{margin:9px 0}#read-only .v9-points strong,#read-only .v9-byline strong{margin-right:10px}#read-only .case-outcome{margin:22px 0;border-block:1px solid #d8dee5;padding:14px 0}
 #read-only .case-label,#read-only .outcome-main strong{color:#98430b}
 #read-only .outcome-main{font-size:22px;font-weight:bold}
@@ -268,6 +312,11 @@ main:has(#read-only){display:block;overflow:visible}
 #read-only .end,#read-only .index{padding:14px 0;border-block:1px solid #dbe0e8;font-size:15px}
 #read-only .end,#read-only article .index{justify-content:space-between}
 #read-only article{scroll-margin-top:14px}
+#read-only [id^="read-"] figure svg{max-width:100%;height:auto}
+#read-only #read-home-methods img{margin-top:1.25rem}
+#read-only #read-home-methods a{display:block}
+#read-only :is(#read-summer,#read-campaign) figure>div{line-height:1.6;padding:.75rem;border:1px solid #dbe0e8}
+#read-only :is(#read-summer,#read-campaign) figure div+div{margin-top:.35rem}
 #read-only>article{margin-bottom:80px}
 #read-only section{padding:28px 0}
 #read-only section+section{border-top:1px solid #dae1e8}
@@ -354,7 +403,7 @@ for(const [path,id] of Object.entries(data.images)){
 }''')
 data['images']=image_ids
 swap(packed,json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))
-source=re.sub(r'(<title>).*?(</title>)',r'\1鄭人豪｜作品集・完整作品集 V18\2',source,count=1)
+source=re.sub(r'(<title>).*?(</title>)',r'\1鄭人豪｜作品集・完整作品集 V20\2',source,count=1)
 final=parse_document(source)
 ids=final.xpath('//*[@id]/@id')
 assert len(ids)==len(set(ids)), [k for k in set(ids) if ids.count(k)>1]
@@ -363,7 +412,7 @@ for ref in final.xpath('//*[@id="read-only"]//a/@href'):
 for key,element in image_ids.items():
     val=final.get_element_by_id(element).get('src')
     assert val.split(',',1)[1]==images[key],key
-    assert len(base64.b64decode(images[key],validate=True))>1000
+    assert len(base64.b64decode(images[key],validate=True))>(0 if key.endswith('.svg') else 1000)
 plain=normalized(final.get_element_by_id('read-only').text_content())
 for text in excerpts: assert text in plain,text[:50]
 for key,count in sections.items():

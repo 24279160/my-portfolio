@@ -1,3 +1,4 @@
+import {WorkNotes} from './WorkNotes.jsx'
 import Portrait from './Portrait.jsx'
 import { useEnglish } from './language.js'
 import WorkSample from './WorkSample.jsx'
@@ -55,7 +56,7 @@ export default function Home(){
    <span>{t('參與規劃 ','I helped plan the AI search flow for ')}<a href="https://actorcore.reallusion.com/3d-motion" target="_blank" rel="noopener noreferrer" aria-label={t('ActorCore 官網，另開分頁','ActorCore website, opens in a new tab')}>ActorCore</a>{t(' 的 AI 搜尋流程，並負責 ', ' and planned product pages for the ')}<a href="https://www.reallusion.com/contentstore/" target="_blank" rel="noopener noreferrer" aria-label={t('Content Store 官網，另開分頁','Content Store website, opens in a new tab')}>Content Store</a>{en?<>. All <b>10+</b> products launched on schedule.</>:<> 的商品頁規劃，超過 <b>10 項商品</b>皆如期上架。</>}</span>
   </li>
  </ul>
- <div className="choices"><a className="primary" href="#selected">{t('看精選作品','View work')} <span>↓</span></a><a href="#methods">{t('看 AI 協作','AI workflow')} <span>↓</span></a></div>
+ <div className="choices"><a className="primary" href="#selected">{t('看精選作品','View work')} <span>↓</span></a><a href={workflow}>{t('看 AI 協作','AI workflow')} <span>↗</span></a></div>
  </div>
  <Portrait/>
  </section></div>
@@ -80,19 +81,6 @@ export default function Home(){
 </section>
 
  <WorkSample demo={sample} onDemo={tryPass}/>
- <section className="frame method-block" id="methods" tabIndex="-1">
- <div className="heading"><div className="over">{en?'Behind the work':'Methods'}</div>
- <h2>{t('AI 協作與工作流程','Working with AI')}<span>.</span></h2></div>
- <div className="method-links">
- <a href={workflow}>
- <small>01 / AI WORKFLOW</small>
- <h3>{t('我怎麼用 AI 做產品規劃','How I use AI in product planning')}</h3>
- <p>{t('從數據整理、需求排序到撰寫規格，我會先決定哪些工作能交給 AI。遇到反覆出現的錯誤，我把修正方式寫成規則，再用測試範例驗證。','I decide where AI can help with analysis, prioritization and specifications. When an error recurs, I turn the correction into a rule and test it against examples.')}</p>
- <b>{t('看我怎麼分工、修正和驗證','See how I revise and verify AI drafts')} →</b></a>
- <a href={workflow+'#revisions'}><small>02 / REVIEW</small>
- <h3>{t('我怎麼找出 AI 初稿裡的問題','How I check an AI draft')}</h3>
- <p>{t('如果工單寫的是「保留原本選擇」，原型卻把欄位清空，交給工程的版本就有歧義。我會對照決議、規格與實際操作，再把這類錯誤加入下次的檢查。','A ticket might say “keep the selection” while the prototype clears the field. I compare the decision with the spec and the working flow, then add that case to my next review.')}</p>
- <b>{t('看五種常見問題與修正方式','See five issues and how I fixed them')} →</b></a></div>
- </section>
+ <WorkNotes/>
  </main><Footer/></div>
 }

@@ -52,7 +52,7 @@ function readBar(page){
  let frame=0,over=null,focus=null,previous=-1
  function point(){
   if(!here)return
-  const active=focus||over||nav.querySelector('a[aria-current]')||(page==='workflow'&&nav.querySelector('a[href$="#methods"]'))
+  const active=focus||over||nav.querySelector('a[aria-current]')||(['workflow','summer','campaign','wire','prd','notes'].includes(page)&&nav.querySelector('a[href$="#methods"]'))
   if(!active||active.classList.contains('contact')||!active.offsetWidth){here.style.opacity='0';return}
   const parent=here.offsetParent||nav
   const x=active.getBoundingClientRect().left-parent.getBoundingClientRect().left+parent.scrollLeft

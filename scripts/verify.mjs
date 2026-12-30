@@ -12,7 +12,10 @@ for(const [id,{path,title}] of Object.entries(pages)){
  assert.equal(identify(path),id)
  assert(raw.includes('data-page="'+id+'"'))
  assert(raw.includes('<title>'+title.replaceAll('&','&amp;')+'</title>'),id)
- assert(!/googleusercontent|file:\/\/|\/Users\/|\/tmp\/|草稿|編輯備註|選材備註|\.xlsx|當前版本|未審稿|V20\.11|搜尋成功率顯著提升|下載CV|內部檢查/.test(raw),id)
+ assert(!/googleusercontent|file:\/\/|\/Users\/|\/tmp\/|編輯備註|選材備註|\.xlsx|當前版本|未審稿|V20\.11|搜尋成功率顯著提升|下載CV|內部檢查/.test(raw),id)
+ if(basePage(id)!=='prd')assert(!raw.includes('草稿'),id+' contains draft text')
+ assert(!/私人編輯稿|後續選題庫|僅保留私人題目|工作反思素材|首批五篇|公開意願尚未確認/.test(raw),id+' contains private planning notes')
+ assert(!/工作文件/.test(raw),id+' shows a retired label')
  assert(!/\bhover\s+me\b/i.test(raw),id+' shows a hover prompt')
  const ids=[...raw.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1])
  assert.equal(ids.length,new Set(ids).size,id+' duplicate IDs')
@@ -93,7 +96,7 @@ for(const id of ['home','en']){
   assert(get(id).includes('href="'+pages[localeKey(kind,id==='en')].path),id+' link to '+kind)
  }
 }
-for(const text of ['2026.05 – 2026.08','2024.10 – 2026.03','2023.05 – 2024.07','多案管理','排程協調','版本交付', '工作經歷','新台幣 100 萬元','工作文件與原型','QA 驗收','活動通行碼'])assert(get('home').includes(text),text)
+for(const text of ['2026.05 – 2026.08','2024.10 – 2026.03','2023.05 – 2024.07','多案管理','排程協調','版本交付', '工作經歷','新台幣 100 萬元','文件範例','QA 驗收','活動通行碼'])assert(get('home').includes(text),text)
 for(const id of ['home','en']){
  const order=['intro','about','selected','projects','methods','contact'].map(k=>page(id).ids.indexOf(k))
  assert(order.every((n,i)=>n>=0&&(i===0||n>order[i-1])))
@@ -148,7 +151,8 @@ assert.equal((get('store').match(/class="pk-tile"/g)||[]).length,12)
 for(const term of ['超過 10 個','全部如期上架','pack-controls'])assert(get('store').replace(/<\/?(?:strong|b)>/g,'').includes(term),term)
 assert(get('en').includes('NT$1 million'));assert(get('en-actor').includes('back-end team'))
 for(const id of ['actor','store','xr','job','bus'])assert(get(id).includes('class="case-outcome"'),id)
-for(const {raw} of documents.values())assert(!/角色圖|動作圖|主題圖|製圖工時|14\s*項|Reusing an existing campaign page|沿用既有活動頁/.test(raw),'Remove obsolete copy')
+for(const {raw} of documents.values())assert(!/角色圖|動作圖|主題圖|製圖工時|14\s*項/.test(raw),'Remove obsolete copy')
+for(const id of ['store','en-store','actor','en-actor'])assert(!/Reusing an existing campaign page|沿用既有活動頁/.test(get(id)),'Keep the campaign story in the work note')
 
 assert(get('store').includes('營運經理負責'))
 for(const text of ['測試版','修訂版','尚未複測','未上線','href="/#card-bus"'])assert(get('bus').includes(text),'Bus+ missing '+text)
@@ -185,10 +189,37 @@ for(const id of ['en','home']){
  assert(get(id).includes('class="portrait-plane"')&&get(id).includes('class="portrait-sketch"'))
  assert(get(id).includes('class="win-number"'))
 }
-assert.equal(documents.size,14,'Two languages × seven pages')
+assert.equal(documents.size,24,'Two languages × twelve pages')
 for(const en of [false,true]){
  const home=localeKey('home',en)
  const flow=localeKey('workflow',en)
+ const feed=get(home).split('id="methods"')[1].split('</section>')[0]
+ const archive=localeKey('notes',en)
+ const paths=html=>[...html.matchAll(/<a\s[^>]*>/g)].map(v=>v[0])
+   .filter(tag=>/class="[^"]*\bwn-card\b[^"]*"/.test(tag))
+   .map(tag=>tag.match(/href="([^"]+)"/)?.[1])
+ const recent=paths(feed)
+ const all=paths(get(archive))
+ assert.equal(recent.length,3,home+' previews exactly three notes')
+ assert.equal(all.length,5,archive+' lists all five notes')
+ assert.deepEqual(recent,all.slice(0,3),home+' previews are the three newest')
+ assert(feed.includes('href="'+pages[archive].path+'"'),home+' link to all notes')
+ assert(/<input [^>]*type="search"/.test(get(archive))&&page(archive).ids.includes('notes-search'),archive+' search')
+ const titles=['summer','campaign','workflow','wire','prd']
+ assert.deepEqual(new Set(all),new Set(titles.map(name=>pages[localeKey(name,en)].path)))
+ assert(recent.includes(pages[localeKey('wire',en)].path)&&recent.includes(pages[localeKey('prd',en)].path))
+ for(const name of titles) {
+    const id=localeKey(name,en)
+    assert(get(id).includes('href="'+pages[home].path+'#methods"')||get(id).includes('href="'+pages[archive].path+'"'),id+' notes return link')
+ }
+ expectImages(archive,['notes-summer.webp','notes-campaign.webp','notes-ai.webp','notes-wire.webp','notes-prd.webp'])
+ expectImages(home,['notes-wire.webp','notes-prd.webp'])
+ assert(page(flow).ids.includes('revisions'),flow+' AI corrections anchor')
+ assert(get(localeKey('wire',en)).includes('Wire Stunts'))
+ assert(get(localeKey('prd',en)).includes('ActorCore'))
+ assert(get(home).split('class="choices"')[1].split('</div>')[0].includes('href="'+pages[flow].path+'"'))
+ assert(get(localeKey('summer',en)).includes(en?'development priorities':'開發的優先順序'))
+ assert(get(localeKey('campaign',en)).includes(en?'two weeks':'兩週'))
 
  assert(get(home).includes('id="cover-preview-display"'))
  assert(page(flow).ids.includes('review'))
@@ -204,7 +235,7 @@ for(const en of [false,true]){
  assert(!/ai10-(audit|flow)|ai-(sample|audit)-pick-|流程圖調整前後|我怎麼建立和驗證一套 Skill/.test(get(flow)))
  assert.equal((get(home).match(/class="story"/g)||[]).length,5)
  for(const name of ['actor','store','xr','job','bus'])assert(page(home).ids.includes('card-'+name))
- for(const name of ['home','actor','store','xr','job','bus','workflow']){
+ for(const name of ['home','actor','store','xr','job','bus','workflow','summer','campaign','notes','prd','wire']){
   const raw=get(localeKey(name,en))
   assert.equal(raw.split('id="contact"').length,2)
   assert(raw.includes('mailto:a199b5c20@gmail.com')&&raw.includes('tel:+886903832322'))

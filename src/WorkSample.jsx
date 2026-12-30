@@ -81,7 +81,7 @@ export default function WorkSample({demo,onDemo}={}){
  return <section id="projects" className="frame sample7" tabIndex="-1">
    <style>{planStyles}</style>
    <div className="heading"><div className="over">Work samples</div>
-    <h2>{t('工作文件與原型','Documents & prototype')}<span>.</span></h2>
+    <h2>{t('文件範例','Document samples')}<span>.</span></h2>
    </div>
    <div className="sample-head">
     <div>
@@ -99,7 +99,7 @@ export default function WorkSample({demo,onDemo}={}){
      <a href={files} target="_blank" rel="noreferrer">{t('查看全部文件','All files in Chinese')} <ArrowUpRight size={18}/></a>
     </div>
    </div>
-   <div id="pass-demo" tabIndex="-1" className="sample-tabs" role="group" aria-label={t('切換工作文件','Choose a work sample')}>
+   <div id="pass-demo" tabIndex="-1" className="sample-tabs" role="group" aria-label={t('切換文件範例','Choose a work sample')}>
     {labels.map((label,i)=>{const Icon=icons[i];return <button key={i} id={'sample-doc-'+i} type="button" aria-pressed={idx===i} onClick={()=>select(i)} aria-controls="work-example"><Icon aria-hidden="true" size={21}/>{label}</button>})}
    </div>
    <div className="sample-view" id="work-example">

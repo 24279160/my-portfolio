@@ -70,7 +70,9 @@ export default function Job() {
   <div><dt>{t("回歸檢查", "Regression tests")}</dt><dd>{t("這次只改「我的履歷」的健檢入口。我把主動應徵與應徵匣的既有入口列入回歸檢查，確認原有流程可以照常使用。", "Only the review entry point in My Résumés changed. I included the application flow and application inbox in regression checks to protect their existing behavior.")}</dd></div>
 </dl>
 
+<a className="notes-cross" href={en?'/en/notes/prd/#acceptance':'/notes/prd/#acceptance'}><small>{t('延伸閱讀　／　產品規劃','More on product planning')}</small><strong>{t('從職缺改選到驗收條件，我如何撰寫 PRD','Writing acceptance criteria for a change of job')} <span aria-hidden="true">↗</span></strong></a>
+<a className="notes-cross" href={en?'/en/notes/summer/':'/notes/summer/'}><small>{t('延伸閱讀　／　工作筆記','More from my work notes')}</small><strong>{t('1111 的暑期策略與開發排序','How I planned summer priorities at 1111')} <span aria-hidden="true">↗</span></strong></a>
 </div></section></main>
-<footer className="wrap subnav"><a href={en?"/en/#card-job":"/#card-job"}>{t("← 精選作品", "← Selected work")}</a><a href={en?"/en/#projects":"/#projects"}>{t("工作文件", "Work samples")}</a><a href={en?"/en/bus-plus/":"/bus-plus/"}>{t("下一篇 Bus+ →", "Next · Bus+ →")}</a></footer></div>
+<footer className="wrap subnav"><a href={en?"/en/#card-job":"/#card-job"}>{t("← 精選作品", "← Selected work")}</a><a href={en?"/en/#projects":"/#projects"}>{t("文件範例", "Work samples")}</a><a href={en?"/en/bus-plus/":"/bus-plus/"}>{t("下一篇 Bus+ →", "Next · Bus+ →")}</a></footer></div>
   )
 }
