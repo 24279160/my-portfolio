@@ -1,6 +1,6 @@
 // Exercise a built site on localhost and optionally its single-file counterpart.
 // Requires Playwright and Chrome (or set BROWSER_CHANNEL=chromium).
-// node scripts/test-notes.cjs http://127.0.0.1:4173 ../Ren-V20.html
+// node scripts/test-notes.cjs http://127.0.0.1:4173 ../Ren-V24.html
 const { chromium } = require('playwright')
 const assert = require('node:assert/strict')
 const { pathToFileURL } = require('node:url')
@@ -42,7 +42,7 @@ async function run(browser, base, offline) {
  const widths=offline?[1440,320]:[1440,768,390,320]
  for(const locale of ['','/en']){
    await resize(1440)
-   const archive=locale+'/notes/',prd=archive+'prd/',wire=archive+'wire-stunts/',flow=locale+'/workflow/'
+   const archive=locale+'/notes/',prd=archive+'prd/',wire=archive+'wire-stunts/',ai=archive+'ai/',flow=locale+'/workflow/'
    await goto(locale+'/#methods')
    await visible('#methods a.wn-card')
    const recent=await cards()
@@ -53,7 +53,7 @@ async function run(browser, base, offline) {
    const all=await cards()
    assert.equal(all.length,5)
    assert.deepEqual(recent,all.slice(0,3))
-   assert(all.includes(wire)&&all.includes(prd)&&all.includes(flow))
+   assert(all.includes(wire)&&all.includes(prd)&&all.includes(ai))
    for(const w of widths){
      await resize(w)
      await layout(archive+' '+w)
@@ -62,17 +62,17 @@ async function run(browser, base, offline) {
    const search=find('#notes-search')
    const card=route=>'a.wn-card[href="'+route+'"]'
    await search.fill('wIre stunts')
-   await find(card(flow)).waitFor({state:'detached'})
+   await find(card(ai)).waitFor({state:'detached'})
    await visible(card(wire))
-   assert(!(await cards()).includes(flow))
+   assert(!(await cards()).includes(ai))
    await search.fill('')
-   await visible(card(flow))
+   await visible(card(ai))
    // Search using a short fragment of the actual card summary.
    const text=await find(card(wire)+' p').first().textContent()
    const summary=text.trim().slice(0,10)
    assert(summary)
    await search.fill(summary)
-   await find(card(flow)).waitFor({state:'detached'})
+   await find(card(ai)).waitFor({state:'detached'})
    await visible(card(wire))
    assert((await cards()).length<5)
    await search.fill('')
@@ -81,7 +81,7 @@ async function run(browser, base, offline) {
     await visible(card(prd))
     await search.fill('')
    }
-   await waitFor(card(flow))
+   await waitFor(card(ai))
    await find('button[data-topic="planning"]').click()
    await find(card(wire)).waitFor({state:'detached'})
    await visible(card(prd))
@@ -102,7 +102,7 @@ async function run(browser, base, offline) {
    for(const w of widths){await resize(w);await layout(prd+' '+w)}
    await resize(390)
    const actions=find('.wn-accept .wn-actions button')
-   for(const [button,name] of [[actions.last(),locale?'Project Management':'專案管理'],[actions.first(),locale?'Product Planning':'產品企劃']]){
+   for(const [button,name] of [[actions.last(),locale?'Project Manager':'專案經理'],[actions.first(),locale?'Product Manager':'產品經理']]){
      await button.click()
      assert.deepEqual(await find('.wn-result dd').allTextContents(),[name,name])
    }
@@ -120,6 +120,10 @@ async function run(browser, base, offline) {
    for(const w of widths){await resize(w);await layout(wire+' '+w)}
    await find('.wn-body a[href="'+locale+'/content-store/#motion"]').first().click()
    await waitFor('#motion')
+   await goto(ai)
+   await visible('.wn-body')
+   await find('.wn-foot a[href="'+flow+'"]').click()
+   await visible('#review')
    await goto(flow+'#revisions')
    for(const selector of ['#ai-task-pick-7','#ai-issue-pick-4']){
      await find(selector).click()

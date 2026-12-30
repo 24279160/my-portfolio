@@ -57,3 +57,90 @@
   #landing .wn-body .wn-paths {grid-template-columns:minmax(0,1fr);gap:2px}
   #landing .wn-body .wn-sample>div {display:grid;gap:2px}
 }
+/* V23 — figures for the notes and their print-friendly reading view */
+.wn-body .wn-inline{color:#096657;font-weight:640;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.wn-body .wn-inline:hover,.wn-body .wn-inline:focus-visible{color:#9a4111}
+.wn-body .wn-demo-tag,.wn-body .wn-demo-note,.wn-figure .wn-demo-tag,.wn-figure .wn-demo-note{font-size:14px;line-height:1.65;letter-spacing:0;color:#455965}
+.wn-figure .wn-demo-tag{margin:-5px 0 18px}
+.wn-figure .wn-demo-note{margin:14px 0 0}
+.wn-numbers,.wn-promise{background:#fffaf3;border-color:#eadcce}
+.wn-numbers table{background:white;font-variant-numeric:tabular-nums}
+.wn-figure.wn-numbers tr>th:first-child{width:27%;padding-left:10px}
+.wn-numbers tbody tr:last-child td:last-child,.wn-numbers tbody tr:nth-child(2) td:last-child{font-weight:780}
+.wn-offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.wn-offers>div{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+.wn-offers>div{border:1px solid #dce5e0;background:white;border-radius:12px;padding:18px}
+.wn-offers>div>span{font-size:13px;line-height:1.6;font-weight:650;color:#116155;letter-spacing:.01em}
+.wn-offers>div:last-child>span{color:#904216}
+.wn-offers strong{display:block;margin-top:8px;font-size:19px;line-height:1.52;text-wrap:balance}
+.wn-offers b{font-size:15px;padding-top:11px;border-top:1px solid #d6e4df;line-height:1.6;color:#22584c;margin-top:auto}
+.wn-figure .wn-offers p{font-size:16px;line-height:1.7;letter-spacing:0;margin:10px 0 0}
+.wn-figure .wn-offers p{margin-bottom:14px}
+.wn-meta time{white-space:nowrap}
+@media(max-width:700px){
+ .wn-offers{grid-template-columns:minmax(0,1fr);gap:20px}
+ .wn-figure .wn-offers p{font-size:15px}
+ .wn-figure.wn-numbers table{min-width:0;width:100%;table-layout:fixed;font-size:14px;line-height:1.5}
+ .wn-figure.wn-numbers th,.wn-figure.wn-numbers td,.wn-figure.wn-numbers tr>th:first-child{padding:10px 3px;font-size:13px;overflow-wrap:anywhere}
+ .wn-figure.wn-numbers tr>th:first-child{width:27%;padding-left:5px}
+ .wn-offers>div{padding:14px}
+ .wn-figure .wn-demo-tag,.wn-figure .wn-demo-note{font-size:13px}
+}
+
+
+/* The brief judgment stays above the cover and before any exercise. */
+#landing .wn-top .wn-summary,
+#landing.ai10 .workflow-head .wn-summary,
+#read-only .wn-summary {
+  color:#125d52;font-size:clamp(18px,1.42vw,21px);font-weight:610;
+  letter-spacing:.005em;line-height:1.72;text-wrap:pretty;line-break:strict;
+  border-left:3px solid #6bb7a6;padding:0 0 0 clamp(13px,1.3vw,20px);
+  margin:0 0 18px;max-width:39em
+}
+#landing .wn-top h1 {margin-bottom:21px}
+#landing .wn-xr-example,#read-only .wn-xr-example {
+  padding:clamp(17px,2.25vw,26px);background:#f0f7f5;border-radius:14px;margin:32px 0 24px
+}
+#landing .wn-xr-example h3,#read-only .wn-xr-example h3 {font-size:19px;line-height:1.52;margin:0 0 9px;color:#125d52}
+#landing .wn-xr-example p {font-size:17px;line-height:1.78}
+#landing .wn-body .wn-xr-example a.wn-case-jump {margin-top:7px}
+#landing.ai10 main .workflow-head h1 {font-size:clamp(32px,3.05vw,47px);letter-spacing:-.035em;line-height:1.34;line-break:strict}
+#landing.ai10 .workflow-head .over {flex-wrap:wrap;gap:7px 16px}
+#landing.ai10 .workflow-head time {font-size:14px;line-height:1.65;font-weight:550;color:#536177;letter-spacing:0;text-transform:none;white-space:nowrap}
+#landing.ai10 .workflow-head .wn-summary {margin-bottom:16px}
+@media (max-width:680px) {
+  #landing .wn-top .wn-summary,#landing.ai10 .workflow-head .wn-summary{font-size:17px;margin-bottom:14px}
+  #landing .wn-top h1 {margin-bottom:17px}
+  #landing.ai10 main .workflow-head h1 {font-size:clamp(26px,6.65vw,34px);margin:13px 0 17px}
+  #landing .wn-xr-example p {font-size:16px}
+  #landing.ai10 .workflow-head .over {font-size:11px;letter-spacing:.1em}
+}
+
+#landing.ai10 .workflow-head h1 .ai-title-part {color:inherit}
+#landing.ai10[lang="zh-Hant"] .workflow-head h1 .ai-title-part {display:inline-block;max-width:100%}
+#landing .wn-card :is(h2,h3) .wn-phrase,
+#landing .wn-top h1 .wn-phrase {display:inline-block;max-width:100%;color:inherit;vertical-align:baseline}
+@media(max-width:540px){
+ #landing.ai10[lang="zh-Hant"] .workflow-head h1 .ai-title-part {display:block}
+}
+
+#landing .wn-card :is(h2,h3) > span.wn-prefix {display:inline-block;max-width:100%;color:inherit}
+
+.wn-body .wn-paragraph strong{font-weight:730;color:#08594c}
+.wn-body .wn-paragraph,.wn-body h2{line-break:strict;text-wrap:pretty}
+.wn-body :is(section[id],#review){scroll-margin-top:100px}
+.wn-pack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wn-pack-grid :is(strong,span){display:block;line-height:1.5}
+.wn-pack-grid strong{font-size:16px;margin-top:10px}
+.wn-pack-grid span{font-size:14px;color:#465665}
+.wn-figure.wn-decisions tr>th:first-child{width:58%;padding-inline:14px}
+.wn-bibliography{border-top:1px solid var(--line);padding-top:25px;margin-top:44px}
+.wn-body .wn-bibliography h2{font-size:19px;margin-bottom:7px}
+.wn-bibliography a{display:flex;align-items:center;gap:6px;width:fit-content;line-height:1.6;padding:8px 0;color:#106453;font-size:16px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#82b5ac}
+.wn-bibliography a:hover{color:var(--rust)}
+.wn-bibliography svg{flex:none}
+@media(max-width:610px){
+ .wn-pack-grid{grid-template-columns:1fr;gap:20px}
+ .wn-pack-grid strong,.wn-pack-grid span{display:inline-block;margin-right:8px}
+ #landing .wn-top h1 .wn-prefix{display:block}
+}

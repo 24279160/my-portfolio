@@ -1,4 +1,5 @@
 import {useState} from 'react'
+import {workflowInfo} from './noteCatalog.js'
 import {useEnglish} from './language.js'
 import {Header, Footer} from './SiteFrame.jsx'
 import './styles/ai10.css'
@@ -28,7 +29,7 @@ function Review(){
    t('有限的開發時間，先改善哪一步？','Which part of the journey deserves the next development slot?'),
    t('我把「讓人找到合適職缺」和「讓人完成應徵」分開看，各自列出可追蹤的行為。','I treat finding a relevant vacancy and completing an application as separate goals, each with its own observable behavior.'),
    t('把候選功能依影響範圍、時效、開發成本及證據整理成表，標出還缺哪些資料。','I use AI to compare reach, urgency, effort and available evidence, and flag missing data for each option.'),
-   t('暑期規劃時，我建議七月優先呈現短期打工入口，八月再看如何讓求職者回來完成投遞。缺職缺供給資料的提案先保留。','For summer planning I proposed surfacing short-term work in July and helping people return to apply in August. I held back proposals that depended on unverified job availability.')],
+   t('暑期規劃時，我建議七月優先呈現短期打工，八月先查應徵在哪一步減少，再決定要不要改流程。「立即上工」等可應徵的職缺數核實後再評估。','I proposed highlighting short-term jobs in July. In August, I wanted to trace the drop in applications before deciding whether to change the flow. I held off on promoting jobs with immediate starts until we could verify how many were available.')],
   [t('營運分析','Data analysis'),
    t('暑期的求職流量和應徵量，變化一致嗎？','Do summer visits and applications move together?'),
    t('我先看 Firebase 匯出報表，確認曝光、點擊和成功應徵各自記的是事件次數還是人數。','I check the Firebase exports for views, clicks and successful applications to see which columns count people and which count events.'),
@@ -78,7 +79,7 @@ function Review(){
   <Revisions t={t}/>
   <section id="boundaries" className="frame lab8 ai10-work">
    <div className="over">04 / Responsibility</div>
-   <h2>{t('哪些決定，我會留給自己和團隊？','Which decisions stay with the team and me?')}</h2>
+   <h2>{t('留給我和團隊的三個決定','Three decisions my team and I own')}</h2>
    <ul className="ai10-list">
     <li><b>{t('先做什麼','Priorities')}</b>{t('AI 可以列出選項。我會說明影響誰、為什麼現在要做，再和團隊依證據、成本及可用人力決定順序。','AI can lay out options. I explain who is affected and why timing matters. The team and I weigh evidence, cost and capacity before deciding what to do first.')}</li>
     <li><b>{t('做到哪裡','Scope')}</b>{t('我和設計、工程確認這一版的範圍與驗收標準。交付後有變更，我保留原文，補上改動原因和受影響的條件，再核對大家手上的版本。','I agree on scope and acceptance criteria with design and engineering. After handoff, I preserve the original, record why a change was made and which criteria it affects, then reconcile our copies.')}</li>
@@ -137,14 +138,18 @@ function Revisions({t}){
 
 export default function Workflow(){
  const en=useEnglish()
+ const note=workflowInfo(en)
+ const phrases=en?[note.title]:note.title.split(/(?<=，)|(?=從約)/u)
+ const date=new Intl.DateTimeFormat(en?'en-US':'zh-TW',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}).format(new Date(note.date))
  const t=(zh,eng)=>en?eng:zh
  return <div id="landing" className="inside8 ai10" lang={en?'en':'zh-Hant'}>
   <Header page="workflow"/><main id="intro">
    <div className="welcome"><section className="frame workflow-head">
-    <div><div className="over">01 / AI workflow</div>
-    <h1>{t('我怎麼用 AI 做產品規劃','How I use AI in product planning')}<span>.</span></h1>
-    <p>{t('在 1111，主管提供了工單的共用架構。我發現，規格寫得很完整，大家對「按下去之後會怎樣」還是可能有不同想像。','At 1111, my manager provided a shared ticket structure. Even with a detailed spec, people could still picture different outcomes for the same tap.')}</p>
-    <p>{t('我主動提議做兩套 AI 工具，一套產出流程圖，另一套產出互動原型。我設計生成規則與輸出格式，用同一條路徑核對文字、流程和畫面，也把工具分享給其他 PM 參考。','I proposed two AI tools for user flows and interactive prototypes and designed their rules and output formats. I checked each path against the spec, diagram and screens, then shared the tools with other PMs.')}</p>
+    <div><div className="over">01 / AI workflow <time dateTime={note.date}>{en?date:date.replace(/([年月])/gu,' $1 ').replace('日',' 日')}</time></div>
+    <h1>{phrases.map((part,i)=><span className="ai-title-part" key={part}>{part}{i===phrases.length-1&&<span>.</span>}</span>)}</h1>
+    <p className="wn-summary">{note.summary}</p>
+      <p>{t("在 1111 人力銀行，主管提供了共用的工單架構。我主動提議做兩套工具，分別用 AI 產出流程圖和互動原型。我設計生成規則與輸出格式，也分享給其他產品經理參考。","At 1111 Job Bank, my manager provided a common format for product tickets. I proposed two AI tools to generate user flows and interactive prototypes. I designed the instructions and output formats and shared them with other product managers.")}</p>
+      <p>{t('以 AI 履歷健檢為例，求職者想換一份職缺來比對履歷，勾選後又按「返回」，原本的職缺應該保留。假如 AI 把規格寫成「保留剛勾選的職缺」，流程圖和原型可能跟著錯。我會在原型裡試選另一份職缺再返回，看看最後留下的是哪一份。','For example, when someone considers changing the target job for an AI résumé review, Back should keep the original job. If AI writes “keep the newly checked job” in the spec, the flowchart and prototype may inherit that mistake. I try a different job in the prototype, go back and check which job remains.')}</p>
     <div className="ai10-links"><a className="read-specific" href="#review">{t('看工作分工','Explore the tasks')} ↓</a><a className="read-specific" href="#revisions">{t('看我怎麼改規則','See how I revised the rules')} ↓</a></div></div>
     <aside><b>{t('約 3 天 → 約 1 天','~3 days → ~1 day')}</b><p>{t('這是我製作一份中型工單的個人估時。前後都包含需求分析、撰寫與人工檢查，導入後還會附上流程圖和互動原型。','My estimate for preparing a medium-sized ticket. Both times include analysis, writing and manual review. The later version also includes a flow and prototype.')}</p></aside>
    </section></div>

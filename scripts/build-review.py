@@ -16,7 +16,7 @@ def parse_document(text):
     return h.fromstring(text, parser=h.HTMLParser(huge_tree=True))
 roots = {path:parse_document(doc) for path,doc in data['pages'].items()}
 names = {path:'read-'+html.xpath('//*[@data-page]/@data-page')[0] for path,html in roots.items() if not path.startswith('/en/')}
-assert len(names)==12 and len(roots)==24 and names['/']=='read-home'
+assert len(names)==13 and len(roots)==26 and names['/']=='read-home'
 assert all('/en'+p in roots for p in names)
 paths = [p for p in roots['/'].xpath('//main//article//a[starts-with(@href,"/")]/@href') if p in names and p not in ('/','/workflow/') and not p.startswith('/notes/')]
 paths = list(dict.fromkeys(paths))
@@ -25,8 +25,9 @@ paths.append('/notes/')
 cards=roots['/notes/'].xpath('//main//a[contains(concat(" ",normalize-space(@class)," ")," wn-card ")]/@href')
 assert len(cards)==5 and len(set(cards))==5, cards
 paths.extend(cards)
+paths.append('/workflow/')
 assert set(paths)==set(names)-{'/'}, paths
-labels = {'/notes/':'全部工作筆記','/notes/wire-stunts/':'商品組合規劃','/notes/prd/':'需求撰寫與驗收','/actorcore/':'ActorCore','/content-store/':'Content Store','/xr/':'警政 XR','/1111/':'1111 求職 App','/bus-plus/':'Bus+ 團隊提案','/notes/summer/':'暑期產品策略','/notes/campaign/':'跨部門需求','/workflow/':'AI 協作'}
+labels = {'/notes/ai/':'AI 查證方法','/notes/':'全部工作筆記','/notes/wire-stunts/':'商品組合規劃','/notes/prd/':'需求撰寫與驗收','/actorcore/':'ActorCore','/content-store/':'Content Store','/xr/':'警政 XR','/1111/':'1111 求職 App','/bus-plus/':'Bus+ 團隊提案','/notes/summer/':'暑期產品策略','/notes/campaign/':'跨部門需求','/workflow/':'AI 協作'}
 normalized = lambda t: re.sub(r'\s+','',t)
 image_ids = {}
 excerpts = []
@@ -56,7 +57,7 @@ def embed(node):
 reader=h.Element('div',id='read-only')
 top=h.Element('div',{'class':'index'})
 stamp=h.Element('strong')
-stamp.text='鄭人豪　／　完整作品集 V20'
+stamp.text='鄭人豪　／　完整作品集 V24'
 top.append(stamp)
 for path in paths:
     top.append(link(labels[path], names[path]))
@@ -75,12 +76,12 @@ for ordinal,path in enumerate(['/']+paths):
         for example in select(main,'wn-accept'):
             caption=example.xpath('./figcaption')[0]
             caption.clear()
-            caption.text='兩種操作對健檢目標的影響'
+            caption.text='01　1111 求職 App · 兩種操作對健檢目標的影響'
             for actions in select(example,'wn-actions'):
                 before=actions.getprevious()
                 before.text=before.text.rstrip('⋯…')+'「返回」。'
                 strip(actions)
-            etree.SubElement(example,'p').text='若按「選擇職缺」確認改選，視窗顯示和送出的職缺都會改為「專案管理」。'
+            etree.SubElement(example,'p').text='若按「選擇職缺」確認改選，視窗顯示和送出的職缺都會改為「專案經理」。'
     if path=='/notes/':
         for search in main.xpath('.//*[self::form or @role="search"][.//input[@type="search"]]'):
             if not select(search,'wn-card'):strip(search)
@@ -124,11 +125,28 @@ for ordinal,path in enumerate(['/']+paths):
     for f in select(main,'bus-compare'):
         for cap in f.xpath('./figcaption'):
             cap.clear()
-    for group in select(main,'ai10-nav')+select(main,'ai10-options'):
-        option_names='、'.join(btn.text_content() for btn in group.xpath('.//button'))
-        group.clear()
-        group.set('class','sample-note')
-        group.text=option_names
+    if path=='/workflow/':
+        # The offline reader has no React controls. Include every exercise as a
+        # native disclosure, using the exact copy from the same React project.
+        workflow=(ROOT/'src/Workflow.jsx').read_text()
+        for panel,start,stop,fields,total in [
+            ('review','const topics=[','const groups=[',['我先確認','交給 AI','我的判斷'],8),
+            ('revisions','const problems=[','const selected=',['發現的問題','我怎麼改','怎麼驗證'],5)]:
+            chunk=workflow.split(start,1)[1].split(stop,1)[0]
+            rows=re.findall(r"t\('([^']*)',",chunk)
+            assert len(rows)==total*5,(panel,len(rows))
+            area=select(main.get_element_by_id(panel),'lab-box')[0]
+            assert [b.text_content() for b in area.xpath('.//button')]==rows[::5]
+            area.clear()
+            area.set('class','ai-reader')
+            for ix in range(0,len(rows),5):
+                card=etree.SubElement(area,'details')
+                if ix==0:card.set('open','open')
+                etree.SubElement(card,'summary').text=rows[ix]+'　'+rows[ix+1]
+                for label,txt in zip(fields,rows[ix+2:ix+5]):
+                    par=etree.SubElement(card,'p')
+                    etree.SubElement(par,'strong').text=label
+                    par[-1].tail=txt
     excerpts += [normalized(p.text_content()) for p in main.xpath('.//p[not(ancestor::*[@class="lab"])] | .//h1 | .//h2 | .//dd[not(ancestor::*[@class="lab"])]')]
     sections[id_]=len(main.xpath('.//section'))
     article=h.Element('article',id=id_)
@@ -345,6 +363,9 @@ main:has(#read-only){display:block;overflow:visible}
 #read-only .career-links a,#read-only .method-links a{display:inline-block;margin:8px 16px 8px 0}
 #read-only .more-person img,#read-only .bio-hero img{width:min(44%,270px);border-radius:20px}
 #read-only .bio-notes img{max-width:500px;max-height:360px;object-fit:contain}
+#read-only .ai-reader details{padding:15px 0;border-top:1px solid #cbdad6}
+#read-only .ai-reader summary{font-weight:710;color:#125d52;cursor:pointer}
+#read-only .ai-reader p strong{color:#924616}
 #read-only .ai10-list b{display:block;margin-top:1em}
 #read-only .contact-copy,#read-only .contact-plane,#read-only .contact-status{display:none} #read-only .contact-detail a{display:block}
 #read-only .lab-box{padding:16px;border-left:3px solid #67c9b8;background:#edf8f5}
@@ -389,6 +410,20 @@ main:has(#read-only){display:block;overflow:visible}
 @media(max-width:620px){#read-only{font-size:16px}#read-only .showcase{grid-template-columns:1fr;gap:15px}#read-only .bus-stills figure,#read-only .search-shots figure{flex-basis:100%;margin:6px 0}#read-only .gallery:not(.app-pics)>img{flex-basis:100%}}
 @media print{#read-only>article{break-before:page}#read-only figure{break-inside:avoid}}
 """
+css+='\n'+(ROOT/'src/styles/new-notes.css').read_text().split('/* V23',1)[1].split('*/',1)[1]
+css+="""
+#read-only .wn-figure{margin:30px 0;border:1px solid #d8e2df;border-radius:14px;padding:clamp(14px,3vw,26px)}
+#read-only .wn-figure figcaption{font-size:18px;line-height:1.55;font-weight:700;margin-bottom:17px}
+#read-only .wn-figure figcaption small{color:#97420b;margin-right:10px}
+#read-only .wn-figure .wn-demo-note,#read-only .wn-figure .wn-demo-tag{font-size:14px}
+#read-only .wn-phone .wn-listing+.wn-listing>span:after{content:'✓';color:#fff;font-size:11px}
+#read-only .wn-figure .wn-listing small{font-size:12px}
+#read-only .wn-accept .wn-result dl{display:flex;flex-wrap:wrap;gap:18px;background:#e4f6ee;padding:12px}
+#read-only .wn-accept .wn-result dd{margin:0;font-weight:700}
+#read-only .wn-gwt .wn-kicker{color:#096657;font-weight:650}
+#read-only .wn-info .wn-meta{display:flex;gap:12px;color:#0e5e50;font-size:15px}
+#read-only .wn-supplement{text-align:right}
+"""
 def swap(a,b):
     global source
     assert source.count(a)==1,a[:50]
@@ -403,7 +438,7 @@ for(const [path,id] of Object.entries(data.images)){
 }''')
 data['images']=image_ids
 swap(packed,json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))
-source=re.sub(r'(<title>).*?(</title>)',r'\1鄭人豪｜作品集・完整作品集 V20\2',source,count=1)
+source=re.sub(r'(<title>).*?(</title>)',r'\1鄭人豪｜作品集・完整作品集 V24\2',source,count=1)
 final=parse_document(source)
 ids=final.xpath('//*[@id]/@id')
 assert len(ids)==len(set(ids)), [k for k in set(ids) if ids.count(k)>1]

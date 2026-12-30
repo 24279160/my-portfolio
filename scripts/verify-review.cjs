@@ -7,7 +7,7 @@ const source=fs.readFileSync(process.argv[3]||__dirname+'/../preview.html','utf8
 const unpack=text=>JSON.parse(text.split('const data=')[1].split('\nconst one=q')[0])
 const origin=unpack(source)
 const bundle=unpack(raw)
-assert.equal(Object.keys(origin.pages).length,24)
+assert.equal(Object.keys(origin.pages).length,26)
 assert.deepEqual(Object.keys(origin.pages).sort(),Object.keys(bundle.pages).sort())
 for(const [path,body] of Object.entries(origin.pages))assert(body===bundle.pages[path],path+' changed during packaging')
 assert.deepEqual(Object.keys(origin.videos).sort(),Object.keys(bundle.videos).sort())
@@ -18,7 +18,7 @@ for(const [path,body] of Object.entries(origin.videos)){
 }
 assert(origin.js===bundle.js,'Browser JavaScript changed during packaging')
 assert.deepEqual(Object.keys(bundle.images).sort(),Object.keys(origin.images).sort())
-assert(header.includes('完整作品集 V20'))
+assert(header.includes('完整作品集 V24'))
 assert(header.includes('<header hidden>'))
 for(const [path,page] of Object.entries(origin.pages)){
  if(path.startsWith('/en/'))continue
@@ -126,7 +126,7 @@ for(const locale of ['', '/en']){
  go(notes)
  checkPage(notesId)
  assert.equal(typeof filterListener,'function')
- for(const slug of ['summer','campaign','wire-stunts','prd']){
+ for(const slug of ['summer','campaign','wire-stunts','prd','ai']){
   const href=notes+slug+'/'
   assert(markup().includes('href="'+href+'"'),'Missing note '+href)
   go(href)
@@ -201,4 +201,4 @@ assert.equal(state['#openbar'].hidden,false)
 state['#openbar'].onclick()
 assert.equal(state.header.hidden,false)
 assert.equal(state['#openbar'].hidden,true)
-console.log('PASS V20, 24 bilingual pages, language events, videos, JS and images, no page dropdown, toolbar, offline navigation, contact links, image mapping, scroll restoration, viewport selector and case anchors.')
+console.log('PASS V24, 26 bilingual pages, language events, videos, JS and images, no page dropdown, toolbar, offline navigation, contact links, image mapping, scroll restoration, viewport selector and case anchors.')

@@ -1,8 +1,7 @@
 /* The archive shares the cards and the reading view with the homepage. */
-#landing .wn-supplement{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:space-between;margin-top:24px}
+#landing .wn-supplement{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:flex-end;margin-top:24px}
 #landing .wn-supplement .wn-all{padding:12px 20px;border:1px solid #197262;border-radius:30px;gap:14px;color:#095a4b;font-size:16px;font-weight:700;margin-left:auto;transition:background .16s,color .16s;white-space:nowrap}
 #landing .wn-all:is(:hover,:focus-visible){background:#105f52;color:white;text-decoration:none}
-#landing .wn-supplement a:not(.wn-all){max-width:100%}
 #landing .wn-card>*{min-width:0}
 #landing .wn-card img{background:#f1f4ef}
 #landing .wn-card :is(h2,h3){font-family:inherit;font-size:clamp(20px,1.7vw,25px);line-height:1.46;letter-spacing:-.022em;font-weight:800;line-break:strict;text-wrap:balance;overflow-wrap:break-word}
@@ -75,7 +74,6 @@ body:has(.wn-expanded[open]){overflow:hidden}
  .wn-archive[lang=zh-Hant] .wn-filters{width:100%;justify-content:space-between;gap:3px}
  .wn-archive[lang=zh-Hant] .wn-filter{font-size:clamp(13px,3.7vw,15px)}
  #landing .wn-card :is(h2,h3){font-size:22px}
- #landing .wn-supplement a:not(.wn-all){line-height:1.75}
  #landing .wn-top h1{font-size:clamp(26px,6.65vw,36px);text-wrap:balance}
  .wn-toc{gap:2px 16px}
  .wn-toc a{font-size:15px;gap:6px}

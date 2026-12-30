@@ -3,6 +3,7 @@ import {strict as assert} from 'node:assert'
 import {readFile} from 'node:fs/promises'
 import {transformWithOxc} from 'vite'
 import React from 'react'
+import {jobs} from '../src/jobData.js'
 import * as catalog from '../src/noteCatalog.js'
 
 const source=async(file,begin,end)=>{
@@ -13,7 +14,7 @@ const source=async(file,begin,end)=>{
  return (await transformWithOxc(fragment,file,{jsx:{runtime:'classic'}})).code
 }
 const components=await source('WorkNotes.jsx','function Headline','function Story')+
- await source('NewNotes.jsx','function AcceptanceExample','const sampleDocs')
+ await source('NewNotes.jsx','function AcceptanceExample','function Trend')
 const empty=()=>null
 let steps=0
 for(const en of [false,true])for(const offline of [false,true]){
@@ -24,7 +25,7 @@ for(const en of [false,true])for(const offline of [false,true]){
  const window={addEventListener:(type,fn)=>listeners.set(type,fn),removeEventListener:type=>listeners.delete(type)}
  let hash='',focusCount=0,state,mounted=false,cleanup
  const context={
-  ...catalog,React,location,window,
+  ...catalog,jobs,React,location,window,
   document:{
    getElementById:id=>{assert.equal(id,'root');return root},
    dispatchEvent:event=>{assert(offline);assert.equal(event.type,'portfolio-filter');hash=event.detail.hash}
@@ -65,7 +66,7 @@ for(const en of [false,true])for(const offline of [false,true]){
  assert.equal(input().type,'search')
  assert.deepEqual(cards(),all.map(note=>note.path))
  for(const note of all){
-  for(const value of [note.title,note.blurb.slice(0,12)]){
+  for(const value of [note.title,note.blurb.slice(0,12),note.summary]){
     type(value)
     assert.deepEqual(cards(),[note.path],value)
   }
@@ -109,7 +110,7 @@ for(const en of [false,true])for(const offline of [false,true]){
  for(const index of [1,0]){
   nodes.filter(n=>n.tag==='button')[index].onClick()
   render(AcceptanceExample)
-  const text=(en?['Product Planning','Project Management']:['產品企劃','專案管理'])[index]
+  const text=(en?['Product Manager','Project Manager']:['產品經理','專案經理'])[index]
   assert.deepEqual(nodes.filter(n=>n.tag==='dd').map(n=>n.children),[text,text])
  }
 }

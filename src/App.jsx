@@ -6,7 +6,7 @@ import {useReadingMotion} from './reading-motion.js'
 import { useEffect, useRef, useState, useLayoutEffect } from 'react'
 import {LanguageContext} from './language.js'
 import {pages,basePage,localeKey} from './pages.js'
-import {SummerNote,CampaignNote,WireNote,PrdNote,NoteArchive} from './WorkNotes.jsx'
+import {AiNote,SummerNote,CampaignNote,WireNote,PrdNote,NoteArchive} from './WorkNotes.jsx'
 import archiveStyles from './styles/archive.css?inline'
 import newNotesStyles from './styles/new-notes.css?inline'
 import notesStyles from './styles/notes.css?inline'
@@ -28,8 +28,8 @@ import xr from './styles/xr.css?inline'
 import job from './styles/job.css?inline'
 import extra from './styles/extra.css?inline'
 
-const views={home:Home,notes:NoteArchive,wire:WireNote,prd:PrdNote,summer:SummerNote,campaign:CampaignNote,workflow:Workflow,actor:ActorCore,store:ContentStore,xr:PoliceXR,job:Job,bus:BusPlus}
-const styles={home,notes:home,wire:home,prd:home,summer:home,campaign:home,workflow:home,en:home,actor,store,xr,job,bus:store}
+const views={home:Home,notes:NoteArchive,ai:AiNote,wire:WireNote,prd:PrdNote,summer:SummerNote,campaign:CampaignNote,workflow:Workflow,actor:ActorCore,store:ContentStore,xr:PoliceXR,job:Job,bus:BusPlus}
+const styles={home,notes:home,ai:home,wire:home,prd:home,summer:home,campaign:home,workflow:home,en:home,actor,store,xr,job,bus:store}
 export default function App({page:initial}) {
  const page=basePage(initial)
  useReadingMotion(page)
@@ -38,7 +38,7 @@ export default function App({page:initial}) {
  const pending=useRef(null)
  const alternate=pages[localeKey(page,!en)].path
  const Component=views[page]
- const isCase=!['home','workflow','summer','campaign','notes','wire','prd'].includes(page)
+ const isCase=!['home','ai','workflow','summer','campaign','notes','wire','prd'].includes(page)
  function toggle(event){
    if (event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return
    event.preventDefault()
