@@ -191,7 +191,9 @@ export default function PoliceXR() {
 <ScenarioSteps/>
 <TrainingDemo ref={training} key={settings.session} settings={settings} onEnd={()=>setRunning(false)}/>
 <div className="v9-scope"><ScopeComparison />
-<p>{en?"I specified the character motions needed for each change and passed them to the 3D team. When instructors flagged an unnatural movement, the project manager and I identified the exact sequence, found reference footage and reviewed speed, direction and balance with the artists.":"我把教官切換情境後需要的人物動作列成清單，交給 3D 團隊製作。遇到教官反映動作不自然時，我和專案經理先確認是哪一段，再找參考影片，和 3D 團隊逐一核對速度、方向及重心。"}</p></div></section>
+<p>{en?"I specified the character motions needed for each change and passed them to the 3D team. When instructors flagged an unnatural movement, the project manager and I identified the exact sequence, found reference footage and reviewed speed, direction and balance with the artists.":"我把教官切換情境後需要的人物動作列成清單，交給 3D 團隊製作。遇到教官反映動作不自然時，我和專案經理先確認是哪一段，再找參考影片，和 3D 團隊逐一核對速度、方向及重心。"}</p>
+<a className="notes-cross" href={en?'/en/notes/interviews/#neutral':'/notes/interviews/#neutral'}><small>{en?"Work notes · Field interviews":"延伸閱讀　／　現場訪談"}</small><strong>{en?"How do you ask about an ID check without suggesting the answer?":"同一段證件查驗，怎麼問才不會暗示答案？"} <span aria-hidden="true">↗</span></strong></a>
+</div></section>
 
 <section id="report" tabIndex="-1">
 <div className="eyebrow"><span className="idx">05</span>Debrief</div>

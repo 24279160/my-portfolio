@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>鄭人豪｜完整作品集 V26</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>鄭人豪｜完整作品集 V27</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#eef1f4;color:#141e2d;font:14px "PingFang TC","Microsoft JhengHei",Arial,sans-serif}
@@ -10,12 +10,18 @@ iframe{display:block;border:none;height:100%;width:100%;max-width:100%;backgroun
 #shortcuts,header{flex:none;background:white;border-bottom:1px solid #d8dee5;padding:5px 10px}
 #shortcuts[hidden],header[hidden],button[hidden]{display:none}
 #shortcuts{border-top:1px solid #d8dee5;border-bottom:0;padding-bottom:max(5px,env(safe-area-inset-bottom))}
-#shortcuts button,header button{font:inherit;font-size:13px;font-weight:650;background:white;color:#141e2d;border:1px solid #d8dee5;border-radius:8px;min-height:36px;cursor:pointer;white-space:nowrap;padding:4px 12px}
+#shortcuts button,#changes,header button{font:inherit;font-size:13px;font-weight:650;background:white;color:#141e2d;border:1px solid #d8dee5;border-radius:8px;min-height:36px;cursor:pointer;white-space:nowrap;padding:4px 12px}
 #shortcuts button:hover,header button:hover{color:#98430b;background:#fff2e8}
 #shortcuts button[aria-current=page]{background:#e9f5ef;border-color:#97c4b6;color:#11594e}
 header button[aria-pressed=true]{background:#fff2e8;color:#98430b;border-color:#f68d45}
 button:disabled{opacity:.5;cursor:default}
-button:focus-visible{outline:3px solid #a44305;outline-offset:1px}
+button:focus-visible,#changes:focus-visible{outline:3px solid #a44305;outline-offset:1px}
+#changes{
+ appearance:none;width:112px;color:white;border-color:#11594e;padding-inline:12px 24px;
+ background:linear-gradient(45deg,transparent 50%,white 50%) right 15px center / 5px 5px no-repeat,
+            linear-gradient(135deg,white 50%,transparent 50%) right 10px center / 5px 5px no-repeat #11594e
+}
+#changes option{color:#141e2d;background:white}
 #version,#width,#shortcuts #openbar{font-size:12px;color:#526075}
 #width{font-family:ui-monospace,monospace;min-width:56px}
 @media(max-width:930px){#version,#width{display:none}}
@@ -24,27 +30,41 @@ button:focus-visible{outline:3px solid #a44305;outline-offset:1px}
  header nav{order:3;width:100%;justify-content:center}
  #shortcuts,header,header nav{gap:5px}
  #shortcuts,header{padding-inline:5px}
- #shortcuts button,header button{font-size:12px;padding-inline:7px}
+ #shortcuts button,header button{font-size:12px;padding-inline:6px}
+ #changes{width:94px;font-size:12px;padding-inline-start:9px}
+}
+@media(max-width:540px){
+ #shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ #changes{grid-column:span 2;width:100%;text-align:center;padding-inline:24px}
+ #shortcuts:has(#openbar[hidden]) #changes{grid-column:span 3}
+ #shortcuts button{padding-inline:2px}
 }
 @media(max-width:380px){
  #shortcuts,header nav{gap:3px}
- #shortcuts button,#shortcuts #openbar,header button{font-size:11px;padding-inline:4px}
-}
-@media(max-width:340px){
- #shortcuts button,#shortcuts #openbar{padding-inline:3px}
+ #shortcuts button,#shortcuts #openbar,header button{font-size:11px;padding-inline:2px}
 }
 </style></head>
 <body>
-<header hidden><b id="version">完整作品集 V26</b><button id="back" disabled>← 返回</button>
+<header hidden><b id="version">完整作品集 V27</b>
 <nav aria-label="切換預覽寬度"><button data-width="100%" aria-pressed="true">全寬</button><button data-width="768px" aria-pressed="false">平板 768</button><button data-width="390px" aria-pressed="false">手機 390</button><button data-width="320px" aria-pressed="false">小螢幕 320</button></nav>
 <span id="width"></span><button id="closebar">隱藏工具列</button></header>
 <main><noscript>請以支援 JavaScript 的瀏覽器開啟這份本機預覽。</noscript></main>
 <div id="shortcuts" role="navigation" aria-label="預覽捷徑" hidden>
+ <button id="back" disabled>← 返回</button>
+ <select id="changes" aria-label="前往本次修改">
+  <option value="" disabled selected data-en="Changes">本次修改</option>
+  <option value="/1111/#job-tradeoff" data-en="1111 · Trade-offs">1111 求職 App｜功能取捨</option>
+  <option value="/1111/#job-measure" data-en="1111 · Evaluation plan">1111 求職 App｜驗證規劃</option>
+  <option value="/actorcore/#actor-tradeoff" data-en="ActorCore · Trade-offs">ActorCore｜功能取捨</option>
+  <option value="/actorcore/#actor-measure" data-en="ActorCore · Evaluation plan">ActorCore｜驗證規劃</option>
+  <option value="/notes/interviews/#neutral" data-en="07 · Neutral questions">07 訪談｜避免誘導式提問</option>
+  <option value="/notes/schedule/#plan" data-en="08 · Project plan">08 排程｜製作 PMP</option>
+ </select>
+ <button id="openbar" hidden>預覽工具</button>
+ <button id="gohome">首頁</button>
  <button id="go-projects">文件範例</button>
  <button id="go-workflow">AI 協作</button>
  <button id="go-notes">全部筆記</button>
- <button id="gohome">首頁</button>
- <button id="openbar" hidden>預覽工具</button>
 </div>
 <script>
 const data=__PACKAGE__
@@ -75,11 +95,17 @@ function rememberFilter(pathname,hash){
  return pathname+filter
 }
 const base='https://portfolio.invalid'
+const changes=one('#changes')
 function localize(en){
  document.documentElement.lang=en?'en':'zh-Hant-TW'
- document.title=en?'Ren Hao Zheng | Portfolio V26':'鄭人豪｜完整作品集 V26'
+ document.title=en?'Ren Hao Zheng | Portfolio V27':'鄭人豪｜完整作品集 V27'
  one('#shortcuts').setAttribute('aria-label',en?'Preview shortcuts':'預覽捷徑')
- const labels={'#go-projects':['文件範例','Samples'],'#go-workflow':['AI 協作','AI workflow'],'#go-notes':['全部筆記','All notes'],'#gohome':['首頁','Home'],'#version':['完整作品集 V26','Portfolio V26'],'#back':['← 返回','← Back'],'#closebar':['隱藏工具列','Hide bar'],'#openbar':['預覽工具','Tools']}
+ changes.setAttribute('aria-label',en?'Jump to a change':'前往本次修改')
+ for(const option of changes.options){
+  option.dataset.zh??=option.textContent
+  option.textContent=en?option.dataset.en:option.dataset.zh
+ }
+ const labels={'#go-projects':['文件範例','Samples'],'#go-workflow':['AI 協作','AI workflow'],'#go-notes':['全部筆記','All notes'],'#gohome':['首頁','Home'],'#version':['完整作品集 V27','Portfolio V27'],'#back':['← 返回','← Back'],'#closebar':['隱藏工具列','Hide bar'],'#openbar':['預覽工具','Tools']}
  for(const [key,pair] of Object.entries(labels))if(one(key))one(key).textContent=pair[+en]
  one('nav').setAttribute('aria-label',en?'Preview width':'切換預覽寬度')
  document.querySelectorAll('button[data-width]').forEach((b,i)=>b.textContent=(en?['Full','Tablet 768','Phone 390','Small 320']:['全寬','平板 768','手機 390','小螢幕 320'])[i])
@@ -196,8 +222,12 @@ function navigate(path,isBack=false,y){
  titleWidth()
 }
 one('#back').onclick=()=>{const old=stack.pop();if(old)navigate(old.path,true,old.y)}
-for(const [key,target] of Object.entries(shortcuts)){
- one(key).onclick=()=>navigate((activePath.startsWith('/en/')?'/en':'')+target)
+const shortcut=target=>navigate((activePath.startsWith('/en/')?'/en':'')+target)
+for(const [key,target] of Object.entries(shortcuts))one(key).onclick=()=>shortcut(target)
+changes.onchange=()=>{
+ const target=changes.value
+ changes.value=''
+ if(target)shortcut(target)
 }
 for(const b of document.querySelectorAll('button[data-width]'))b.onclick=()=>{
  size=b.dataset.width
@@ -209,7 +239,9 @@ one('#closebar').onclick=()=>{one('header').hidden=true;one('#openbar').hidden=f
 one('#openbar').onclick=()=>{one('header').hidden=false;one('#openbar').hidden=true;one('#closebar').focus()}
 window.addEventListener('resize',titleWidth)
 function initialRoute(entry){
- if(!entry||entry==='projects')return '/#projects'
+ if(!entry)return '/'
+ if(entry==='projects')return '/#projects'
+ for(const option of changes.options)if(option.value.endsWith('#'+entry))return option.value
  const routes={'01':'/notes/prd/','02':'/notes/wire-stunts/','03':'/notes/summer/','04':'/notes/campaign/','05':'/notes/ai/','07':'/notes/interviews/','08':'/notes/schedule/',methods:'/#methods',notes:'/notes/',workflow:'/workflow/',home:'/'}
  if(Object.hasOwn(routes,entry))return routes[entry]
  if(sampleHash({pathname:'/',hash:'#'+entry}))return '/#'+entry

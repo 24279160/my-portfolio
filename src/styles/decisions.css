@@ -1,0 +1,71 @@
+/* Keep project evidence distinct from proposed measurement. */
+#reader :is(.decision-review,.review-plan){
+  margin:28px 0;
+  font-size:16px;line-height:1.7;text-align:left;
+  color:var(--ink);min-width:0;scroll-margin-top:18px;
+  overflow-wrap:anywhere;
+}
+#reader :is(.decision-review,.review-plan) h3{
+  font-size:clamp(20px,2.05vw,26px);font-weight:740;
+  letter-spacing:-.02em;line-height:1.45;text-wrap:pretty;margin:0 0 14px;
+}
+#reader :is(.decision-review,.review-plan) dl{
+  display:block;padding:0;margin:0;border:0;line-height:inherit;
+}
+#reader :is(.decision-review,.review-plan) dl>div{
+  display:grid;grid-template-columns:minmax(0,32fr) minmax(0,68fr);
+  align-items:center;gap:22px;margin:0;padding:15px 0;border:0;border-top:1px solid var(--line);
+}
+#reader :is(.decision-review,.review-plan) :is(dt,dd){
+  display:block;margin:0;padding:0;font-size:inherit;line-height:inherit;
+  background:none;letter-spacing:normal;color:inherit;border:none;
+}
+#reader :is(.decision-review,.review-plan) dt{font-weight:700;line-height:1.5;text-wrap:pretty}
+#reader :is(.decision-review,.review-plan) dd{font-weight:400;color:var(--ink2)}
+#reader .decision-review dl{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#reader .decision-review dl>div{padding:16px clamp(16px,2vw,23px)}
+#reader .decision-review dl>div:first-child,
+#reader .decision-review dl>.is-adopted+div{border:0}
+#reader .decision-review dl>.is-adopted{background:var(--ink);color:white;border-color:transparent}
+#reader .decision-review .is-adopted dd{color:#f2f6fc}
+#reader .decision-review dt span{
+  display:flex;align-items:center;gap:5px;
+  margin-bottom:3px;font-size:13px;letter-spacing:.03em;color:var(--copper);
+}
+#reader .decision-review .is-adopted dt span{color:var(--mint)}
+#reader .decision-review a,#reader .review-plan summary{
+  padding:11px 0;min-height:45px;display:flex;align-items:center;gap:8px;
+  font:inherit;font-size:15px;line-height:1.6;font-weight:680;cursor:pointer;color:var(--copper);
+  text-decoration:none;list-style:none;background:transparent;border:none;
+}
+#reader .decision-review a{width:fit-content}
+#reader .decision-review svg,#reader .review-plan svg{flex:none}
+#reader :is(.decision-review a,.review-plan summary):hover{text-decoration:underline;text-underline-offset:4px}
+#reader :is(.decision-review a,.review-plan summary):focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+#reader .review-plan{margin:38px 0 12px;border-top:1px solid var(--line);padding-top:28px}
+#reader .review-plan .plan-label{
+  display:flex;align-items:center;gap:9px;color:var(--copper);
+  font-size:14px;letter-spacing:.035em;font-weight:700;margin-bottom:9px;
+}
+#reader .review-plan .plan-label:before{content:"";width:21px;height:3px;background:var(--accent);flex:none}
+#reader .review-plan p{font-size:inherit;margin:0 0 13px;color:var(--ink2);line-height:1.8}
+#reader .review-plan p+dl{margin-top:20px}
+#reader .review-plan dl>div{grid-template-columns:minmax(0,26fr) minmax(0,74fr);padding:13px 0}
+#reader .review-plan details{border:0;border-top:1px solid var(--line);padding:0;margin:0;background:none;border-radius:0}
+#reader .review-plan summary{justify-content:space-between}
+#reader .review-plan summary::-webkit-details-marker{display:none}
+#reader .review-plan summary:after{display:none}
+#reader .review-plan details[open] svg{transform:rotate(180deg)}
+#reader .review-plan .plan-action{margin-top:15px;padding:17px 21px;border-radius:0 12px 12px 0;background:#f0f8f6;border-left:3px solid #59b8a8}
+#reader .review-plan .plan-action strong{display:block;margin-bottom:4px;color:#186456;font-size:17px}
+#reader .proof-source{margin:18px 0 0;font-size:15px;font-weight:650;line-height:1.6;color:var(--copper);display:inline-block;text-underline-offset:4px}
+@media(max-width:740px){
+  #reader :is(.decision-review,.review-plan) dl>div{grid-template-columns:1fr;gap:5px}
+  #reader .decision-review dt span{margin-bottom:1px}
+  #reader .review-plan .plan-action{padding:14px 16px}
+  #reader :is(.decision-review,.review-plan){font-size:15px}
+}
+@media print{
+  #reader .decision-review dl>div,#reader .review-plan dl>div,#reader .review-plan .plan-action{break-inside:avoid}
+  #reader .decision-review dl>.is-adopted{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}

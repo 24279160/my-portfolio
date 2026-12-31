@@ -208,8 +208,8 @@ export const articles = {
       "How I use data to set product priorities"
     ],
     "summary": [
-      "投遞次數變少，要先改搜尋還是應徵流程？我從兩個可能的原因，找出下一步該查的資料。",
-      "When job applications fall, should we improve search or change the application form? I use two possible explanations to decide what to check next."
+      "投遞次數變少，要先改搜尋還是應徵流程？我會分開看開始應徵的次數和成功送出的比例。",
+      "Applications fell. Should we improve job search or the form? I’d check how many applications people started and what share they completed."
     ],
     "toc": [
       [
@@ -316,8 +316,8 @@ export const articles = {
       "How I negotiate scope and deadlines on a rush request"
     ],
     "summary": [
-      "急件要趕上哪個時間點？我先確認當天要交付的成果，再和兩邊的團隊談哪些工作能調整。",
-      "I start by finding out what needs to be ready on the day. Then I talk to both teams about what can move and what each option would cost them."
+      "活動頁要在兩週內上線，工程還有更急的專案。我逐一核對商品、圖片和文案，提議沿用舊版型。",
+      "We had two weeks to launch a campaign page. I checked that the products, images and copy fit an existing layout so engineering could stay on schedule."
     ],
     "toc": [
       [
@@ -426,8 +426,8 @@ export const articles = {
       "Before I use AI, I decide how to check its work"
     ],
     "summary": [
-      "交給 AI 之前，我先想好要拿什麼核對答案，還有一旦寫錯，下一個人會做出什麼決定。",
-      "Before using AI, I decide how to check its answer and who might act on it if it turns out to be wrong."
+      "AI 在初稿裡加了一項沒討論過的功能。我依照團隊決議列出每一步的預期結果，再逐項測試原型。",
+      "An AI draft added a feature we’d never discussed. I used our team’s decisions to list what should happen at each step, then tested the prototype."
     ],
     "toc": [
       [

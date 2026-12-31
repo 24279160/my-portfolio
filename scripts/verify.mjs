@@ -72,9 +72,9 @@ for(const id of ['home','en']){
  assert.equal((hero.match(/<li>/g)||[]).length,3)
  assert.deepEqual([...hero.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]),[
   id==='en'?'/en/xr/':'/xr/',id==='en'?'/en/1111/':'/1111/',
-  'https://actorcore.reallusion.com/3d-motion','https://www.reallusion.com/contentstore/'
+  id==='en'?'/en/actorcore/':'/actorcore/',id==='en'?'/en/content-store/':'/content-store/'
  ])
- assert.equal((hero.match(/target="_blank" rel="noopener noreferrer"/g)||[]).length,2)
+ assert(!hero.includes('target="_blank"'),id+' intro links stay in the portfolio')
  const selected=get(id).split('id="selected"')[1].split('</section>')[0]
  const cards=Array.from(selected.matchAll(/<article id="card-([^"]+)"[^>]*>([\s\S]*?)<\/article>/g))
  assert.deepEqual(cards.map(m=>m[1]),['actor','store','xr','job','bus'])
@@ -200,6 +200,32 @@ assert.deepEqual([...noteTopics].sort(),['ai','planning','project','research','s
 for(const en of [false,true]){
  const home=localeKey('home',en)
  const flow=localeKey('workflow',en)
+ // Pin important destinations to the link context. A valid but wrong anchor can pass an HTTP check.
+ const local=name=>get(localeKey(name,en))
+ const chapter=(name,key)=>local(name).split('id="'+key+'"')[1].split('</section>')[0]
+ const foot=local('actor').split('<footer class="wrap subnav">')[1].split('</footer>')[0]
+ assert(foot.includes('href="'+pages[flow].path+'">'+(en?'AI collaboration':'AI 協作')+'</a>'))
+ for(const [source,part,dest,fragment] of [
+   ['xr','scenario','interviews','neutral'],['actor','delivery','schedule','plan'],
+   ['job','delivery','prd','acceptance']
+ ]){
+   const href=pages[localeKey(dest,en)].path+'#'+fragment
+   assert(chapter(source,part).includes('class="notes-cross" href="'+href+'"'),source+' expected '+href)
+ }
+ for(const [key,part,last,url] of [
+   ['actor','search','outcome','https://actorcore.reallusion.com/3d-motion'],
+   ['job','entry','delivery','']
+ ]){
+   const compare=chapter(key,part)
+   const plan=chapter(key,last)
+   assert(compare.includes('id="'+key+'-tradeoff"')&&compare.includes('href="#'+key+'-measure"'))
+   assert(compare.includes(en?'In retrospect':'回顧時的構想')&&compare.includes('class="is-adopted"'))
+   assert(plan.includes('id="'+key+'-measure"')&&plan.includes(en?'Proposed evaluation':'後續驗證規劃'))
+   const metrics=plan.split('id="'+key+'-measure"')[1].split('class="plan-action"')[0]
+   assert.equal((metrics.match(/<dt>/g)||[]).length,key==='job'?5:3)
+   if(url)assert(compare.includes('href="'+url+'" target="_blank" rel="noopener noreferrer"'))
+ }
+ assert(chapter('store','operations').includes('href="https://www.reallusion.com/contentstore/" target="_blank" rel="noopener noreferrer"'))
  const feed=get(home).split('id="methods"')[1].split('</section>')[0]
  const archive=localeKey('notes',en)
  const paths=html=>[...html.matchAll(/<a\s[^>]*>/g)].map(v=>v[0])

@@ -1,3 +1,4 @@
+import { Tradeoffs, Evaluation } from '../DecisionReview.jsx'
 import CaseIntro from '../CaseIntro.jsx'
 import {useEnglish} from '../language.js'
 import {ActorAnnotation} from '../ActorLabs.jsx'
@@ -35,11 +36,8 @@ export default function ActorCore() {
 <div className="eyebrow"><span className="idx">03</span> Deep Search</div>
 <div>
 <h2>{en?"Adding descriptive search to the existing search bar":"在原搜尋欄加入描述式搜尋"}</h2>
-<p>{en?"During a competitive review, I proposed combining both types of search so creators could enter either a product name or a scene without choosing a mode. We considered two approaches.":"做競品分析時，我提議把兩種搜尋整合在一起。這樣創作者輸入商品名稱或一段情境時，都不用先想該選哪種模式。和工程討論後，我們比較了兩種做法。"}</p>
-<ul className="ac8-list">
-  <li><b>{en?"Merge results":"合併搜尋結果"}</b>{en?"Creators could skip the mode switch. Engineering found that each search relied on different data and that merging results would require extra testing.":"創作者可以省去切換的步驟。工程評估後發現，兩種搜尋用的資料不同，合併結果需要額外測試。"}</li>
-  <li><b>{en?"Keep a mode switch · Shipped":"保留模式切換｜已上線"}</b>{en?"We added Deep Search to the existing bar. Creators can still look up exact names with Keyword, but must switch modes to describe a scene.":"我們在原搜尋欄加入 Deep Search，保留用 Keyword 找商品的方式。代價是改用情境描述時，創作者得自己切換模式。"}</li>
-</ul>
+<p>{en?"During my competitive review, I proposed letting creators enter a title or a scene without choosing a mode first. Engineering and I compared merging the results with keeping the two modes separate.":"做競品分析時，我提議讓創作者直接輸入商品名稱或一段情境，省去選模式的步驟。和工程師討論後，我們把這個提案和保留模式切換的做法放在一起比較。"}</p>
+<Tradeoffs project="actor" />
 <p>{en?"To make that choice clearer, I agreed on the mode names, input hints and tutorial link with the designer, then documented how the bar changes when someone switches modes.":"為了讓創作者知道何時要切換，我和設計確認模式名稱、輸入提示與教學入口，並把切換前後的畫面寫進規格。"}</p>
 <figure className="ac-interactive">
 <ActorSearch />
@@ -52,7 +50,7 @@ export default function ActorCore() {
 <figure className="photoarea"><div className="gallery"><ZoomImage src="/images/motionresults.jpg" alt={en?"Deep Search returns several motions to preview from a description.":"Deep Search 依動作描述列出多款可供預覽的動作"} width={1321} height={729} /></div><figcaption>{en?"Creators can preview each running motion that matches their description.":"輸入描述後，可逐一預覽符合情境的跑步動作。"} <span>{en?"Enlarge image":"點圖放大"}</span></figcaption></figure>
 </div>
 </details>
-
+<a className="proof-source" href="https://actorcore.reallusion.com/3d-motion" target="_blank" rel="noopener noreferrer">{en?"Try search on ActorCore ↗":"在 ActorCore 官網試用搜尋 ↗"}</a>
 <p>{en?"Alongside standard results, I specified three more states for design, engineering and QA to review.":"除了正常顯示搜尋結果，我也在規格中列出以下三種情況，供設計、工程和 QA 核對。"}</p>
 <div className="three states">
 <div><b>{en?"Loading":"等待中"}</b><span>{en?"Show that the search is still running.":"讓創作者知道搜尋仍在進行。"}</span></div>
@@ -131,6 +129,7 @@ export default function ActorCore() {
 </div>
 <figcaption><b>{en?"Fig. 04":"圖 04"}</b> {en?"Design and front-end work ran in parallel, and engineers integrated each category as it was ready.":"主題改版的協作方式。設計與前端可並行，完成的分類逐批整合。"}</figcaption>
 </figure>
+<a className="notes-cross" href={en?'/en/notes/schedule/#plan':'/notes/schedule/#plan'}><small>{en?"Work notes · Scheduling":"延伸閱讀　／　專案排程"}</small><strong>{en?"Try the Gantt chart. What can the front-end team do if the second batch is late?":"第二批圖片延後，前端可以先做什麼？用甘特圖試排看看"} <span aria-hidden="true">↗</span></strong></a>
 
 </div></section>
 
@@ -143,7 +142,8 @@ export default function ActorCore() {
   <li><b>{en?"Themes":"主題瀏覽"}</b>{en?"The homepage categories and product tags now lead to the same filtered results, with packs and individual motions shown separately.":"首頁主題分類與商品詳情頁的標籤都能進入同一個主題頁，分別比較套組和單件動作。"}</li>
   <li><b>{en?"Admin tools":"營運後台"}</b>{en?"Operations can maintain theme tags and update campaign artwork, copy and links on the Offer page.":"營運人員能維護主題標籤，也能更新 Offer 活動頁的圖文與連結。"}</li>
 </ul>
+<Evaluation project="actor" />
 </div></section></main>
-<footer className="wrap subnav"><a href={en?"/en/#card-actor":"/#card-actor"}>{en?"← Selected work":"← 精選作品"}</a><a href={en?"/en/#methods":"/#methods"}>{en?"AI collaboration":"AI 協作"}</a><a href={en?"/en/content-store/":"/content-store/"}>{en?"Next · Content Store →":"下一篇 Content Store →"}</a></footer></div>
+<footer className="wrap subnav"><a href={en?"/en/#card-actor":"/#card-actor"}>{en?"← Selected work":"← 精選作品"}</a><a href={en?"/en/workflow/":"/workflow/"}>{en?"AI collaboration":"AI 協作"}</a><a href={en?"/en/content-store/":"/content-store/"}>{en?"Next · Content Store →":"下一篇 Content Store →"}</a></footer></div>
   )
 }

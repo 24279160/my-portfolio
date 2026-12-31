@@ -18,9 +18,9 @@ for(const [path,body] of Object.entries(origin.videos)){
 }
 assert(origin.js===bundle.js,'Browser JavaScript changed during packaging')
 assert.deepEqual(Object.keys(bundle.images).sort(),Object.keys(origin.images).sort())
-assert(header.includes('完整作品集 V26'))
+assert(header.includes('完整作品集 V27'))
 assert(header.includes('<header hidden>'))
-for(const id of ['shortcuts','go-projects','go-workflow','go-notes','gohome','openbar','closebar']){
+for(const id of ['shortcuts','changes','back','go-projects','go-workflow','go-notes','gohome','openbar','closebar']){
  assert(header.includes('id="'+id+'"'),'Missing preview control '+id)
 }
 for(const [path,page] of Object.entries(origin.pages)){
@@ -44,7 +44,9 @@ for (const [path,id] of Object.entries(bundle.images)){
 const phone=origin.pages['/'].match(/href="(tel:[^"]+)"/)[1]
 let current,listener,focus,languageListener,filterListener
 assert(!header.includes('id="menu"'))
-const state={nav:{setAttribute(){}}}
+const options=[...header.matchAll(/<option value="([^"]*)"[^>]*data-en="([^"]+)"[^>]*>([^<]+)<\/option>/g)]
+ .map(([,value,en,textContent])=>({value,textContent,dataset:{en}}))
+const state={nav:{setAttribute(){}},'#changes':{options,setAttribute(name,value){this[name]=value}}}
 const sizes=['100%','768px','390px','320px'].map(width=>({dataset:{width},setAttribute(){}}))
 const fake={
  documentElement:{},
@@ -112,13 +114,41 @@ const checkPage=page=>{
  }
 }
 checkPage('home')
-assert.equal(focus,'projects')
+assert.equal(focus,undefined)
+assert.equal(current.contentWindow.scrollY,0)
 assert.equal(state['#shortcuts'].hidden,false)
-assert.equal(state['#go-projects']['aria-current'],'page')
+assert.equal(state['#gohome']['aria-current'],'page')
 assert.equal(state['#back'].disabled,true)
-for(const [hash,route] of [['','/#projects'],['projects','/#projects'],['workflow','/workflow/'],['01','/notes/prd/'],['02','/notes/wire-stunts/'],['03','/notes/summer/'],['04','/notes/campaign/'],['05','/notes/ai/'],['07','/notes/interviews/'],['08','/notes/schedule/'],['notes','/notes/'],['methods','/#methods'],['/','/'],['/en/notes/schedule/','/en/notes/schedule/'],['/xr/#scenario','/xr/#scenario'],['/bad/','/']]){
+for(const [hash,route] of [['','/'],['projects','/#projects'],['workflow','/workflow/'],['01','/notes/prd/'],['02','/notes/wire-stunts/'],['03','/notes/summer/'],['04','/notes/campaign/'],['05','/notes/ai/'],['07','/notes/interviews/'],['08','/notes/schedule/'],['notes','/notes/'],['methods','/#methods'],['/','/'],['/en/notes/schedule/','/en/notes/schedule/'],['/xr/#scenario','/xr/#scenario'],['/bad/','/']]){
  assert.equal(vm.runInContext('initialRoute('+JSON.stringify(hash)+')',context),route)
 }
+const reviewLinks=['/1111/#job-tradeoff','/1111/#job-measure','/actorcore/#actor-tradeoff','/actorcore/#actor-measure','/notes/interviews/#neutral','/notes/schedule/#plan']
+assert.deepEqual(options.map(o=>o.value),['',...reviewLinks])
+assert(header.includes('<article id="read-home"')&&header.indexOf('<article id="read-home"')===header.indexOf('<article id="read-'))
+for(const route of reviewLinks){
+ const id=route.split('#')[1]
+ assert.equal(vm.runInContext('initialRoute('+JSON.stringify(id)+')',context),route)
+ assert(header.includes('href="#'+id+'"')&&header.includes('id="'+id+'"'),'Missing reader jump '+id)
+}
+for(const locale of ['','/en']){
+ go(locale+'/')
+ assert.equal(options[0].textContent,locale?'Changes':'本次修改')
+ for(const route of reviewLinks){
+  current.contentWindow.scrollY=920
+  const [path,id]=route.split('#')
+  const select=state['#changes']
+  select.value=route
+  select.onchange()
+  assert.equal(select.value,'')
+  assert.equal(focus,id)
+  assert.equal(vm.runInContext('activePath',context),locale+route)
+  checkPage(origin.pages[locale+path].match(/data-page="([^"]+)"/)[1])
+  state['#back'].onclick()
+  assert.equal(current.contentWindow.scrollY,920)
+  checkPage(locale?'en':'home')
+ }
+}
+go('/')
 for(const [key,id] of [['#go-workflow','workflow'],['#go-notes','notes'],['#go-projects','home'],['#gohome','home']]){
  state[key].onclick();checkPage(id)
  assert.equal(state[key]['aria-current'],'page')
@@ -228,4 +258,4 @@ assert.equal(state['#openbar'].hidden,false)
 state['#openbar'].onclick()
 assert.equal(state.header.hidden,false)
 assert.equal(state['#openbar'].hidden,true)
-console.log('PASS V26, 30 bilingual pages, document and AI workflow shortcuts, numbered articles, sample actions, language events, videos, JS and images, no page dropdown, toolbar, offline navigation, contact links, image mapping, scroll restoration, viewport selector and case anchors.')
+console.log('PASS V27, 30 bilingual pages, document and AI workflow shortcuts, numbered articles, sample actions, language events, videos, JS and images, review jumps, toolbar, offline navigation, contact links, image mapping, scroll restoration, viewport selector and case anchors.')

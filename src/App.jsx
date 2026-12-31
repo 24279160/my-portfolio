@@ -1,4 +1,5 @@
 import { Footer } from './SiteFrame.jsx'
+import decisions from './styles/decisions.css?inline'
 import shared from './styles/shared.css?inline'
 import {useSiteMotion} from './site-motion.js'
 import motionStyles from './styles/motion.css?inline'
@@ -43,7 +44,7 @@ export default function App({page:initial}) {
  function toggle(event){
    if (event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return
    event.preventDefault()
-   const blocks=[...document.querySelectorAll('main section[id],main article[id],main [data-figure],#contact,#interactive,#interactive2,.xr-interactive,.bus-lab,.offer-figure')]
+   const blocks=[...document.querySelectorAll('main section[id],main article[id],main .decision-review,main .review-plan,main [data-figure],#contact,#interactive,#interactive2,.xr-interactive,.bus-lab,.offer-figure')]
    const anchor=document.querySelector('main .lab-box')
    const inLab=anchor && anchor.getBoundingClientRect().top<=135 && anchor.getBoundingClientRect().bottom>165
    const block=inLab?anchor:(blocks.filter(x=>x.getBoundingClientRect().top<=155 && x.getBoundingClientRect().bottom>85).at(-1) || blocks.find(x=>x.getBoundingClientRect().top>0 && x.getBoundingClientRect().top<240))
@@ -94,7 +95,7 @@ export default function App({page:initial}) {
    return ()=>{current?.link.removeAttribute("aria-current");cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule)}
  },[isCase,en])
  return <LanguageContext.Provider value={{en,alternate,toggle}}>
-   <style>{styles[page]+(isCase?reader:'')+extra+(page==='bus'?busStyles:'')+intro+v8+motionStyles+shared+notesStyles+archiveStyles+newNotesStyles+fieldStyles}</style>
+   <style>{styles[page]+(isCase?reader:'')+extra+(page==='bus'?busStyles:'')+intro+v8+motionStyles+shared+notesStyles+archiveStyles+newNotesStyles+fieldStyles+(isCase?decisions:'')}</style>
    <a className="skip" href={isCase?'#overview':'#intro'}>{en?'Skip to content':'跳至主要內容'}</a>
    <i aria-hidden="true" className="read-progress"/>
    <Component/>

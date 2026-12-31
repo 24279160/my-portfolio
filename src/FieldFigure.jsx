@@ -119,6 +119,10 @@ function Gantt({t}){
   const href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}))
   const link=document.createElement('a')
   link.href=href
+  // Some embedded readers open CSV files instead of handling downloads.
+  // Keep the current plan in place in those readers.
+  link.target='_blank'
+  link.rel='noopener noreferrer'
   link.download=late?'PMP-adjusted-example.csv':'PMP-example.csv'
   document.body.appendChild(link)
   link.click()

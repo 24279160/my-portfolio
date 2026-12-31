@@ -1,6 +1,6 @@
 // Exercise a built site on localhost and optionally its single-file counterpart.
 // Requires Playwright and Chrome (or set BROWSER_CHANNEL=chromium).
-// node scripts/test-notes.cjs http://127.0.0.1:4173 ../Ren-V26.html
+// node scripts/test-notes.cjs http://127.0.0.1:4173 ../Ren-V27.html
 const { chromium } = require('playwright')
 const assert = require('node:assert/strict')
 const { pathToFileURL } = require('node:url')

@@ -2,7 +2,7 @@
 export const fieldArticles = {
  interviews: {
   title:['從現場訪談到系統規劃，我如何釐清真正的需求','How field interviews shape the systems I design'],
-  summary:['面對陌生的產業與工作環境，如何理解使用者的實際需求，往往決定了後續產品規劃的方向。','When I enter an unfamiliar field, the questions I ask about everyday work can change what the team decides to build.'],
+  summary:['怎麼問才不會暗示答案？我用證件查驗示範，並說明團隊為何在訪談和演練後，把駕車逃逸納入教案。','A roadside ID check illustrates how to avoid leading questions. Interviews and a walkthrough led us to add a fleeing driver to the training plan.'],
   toc:[
    ['prepare','訪談準備','Preparation'],['details','追問細節','Follow-ups'],['neutral','避免誘導','Neutral questions'],
    ['fieldwork','現場演練','Fieldwork'],['changes','系統調整','Design changes'],['reflection','訪談後','Reflection']
@@ -121,7 +121,7 @@ export const fieldArticles = {
  },
  schedule: {
   title:['面對多項任務與有限資源，我安排專案時程的方式','How I schedule overlapping projects with a shared team'],
-  summary:['一份能夠實際執行的專案排程，需要同時考量工作內容、人力資源、任務之間的相依關係，以及可能發生的變化。','A workable schedule accounts for who is available, what each team needs to start and what might change along the way.'],
+  summary:['圖片要分兩週製作，前端得等多久？我把版型和圖片分開排程，讓前端先做頁面，圖片則分批審稿、交付。','The artwork would take two weeks. I scheduled the layout separately so developers could start building the page while we reviewed images in batches.'],
   toc:[
    ['deliverables','拆解工作','Breakdown'],['dependencies','相依關係','Dependencies'],['plan','製作 PMP','Project plan'],
    ['review','分批審稿','Reviews'],['resources','人力調整','Shared staff'],['takeaways','排程回顧','Reflection']

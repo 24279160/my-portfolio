@@ -25,6 +25,7 @@ paths.append('/notes/')
 cards=roots['/notes/'].xpath('//main//a[contains(concat(" ",normalize-space(@class)," ")," wn-card ")]/@href')
 assert len(cards)==7 and len(set(cards))==7, cards
 paths.extend(cards)
+field_paths=('/notes/interviews/', '/notes/schedule/')
 paths.append('/workflow/')
 assert set(paths)==set(names)-{'/'}, paths
 labels = {'/notes/interviews/':'07　使用者訪談','/notes/schedule/':'08　專案排程','/notes/ai/':'AI 查證方法','/notes/':'全部工作筆記','/notes/wire-stunts/':'商品組合規劃','/notes/prd/':'需求撰寫與驗收','/actorcore/':'ActorCore','/content-store/':'Content Store','/xr/':'警政 XR','/1111/':'1111 求職 App','/bus-plus/':'Bus+ 團隊提案','/notes/summer/':'暑期產品策略','/notes/campaign/':'跨部門需求','/workflow/':'AI 協作'}
@@ -57,19 +58,36 @@ def embed(node):
 reader=h.Element('div',id='read-only')
 top=h.Element('div',{'class':'index'})
 stamp=h.Element('strong')
-stamp.text='鄭人豪　／　完整作品集 V26'
+stamp.text='鄭人豪　／　完整作品集 V27'
 top.append(stamp)
-quick = ['/workflow/', '/', '/notes/', '/notes/prd/', '/notes/wire-stunts/', '/notes/summer/', '/notes/campaign/', '/notes/ai/']
+quick = ['/', '/1111/', '/actorcore/', *field_paths, '/workflow/', '/notes/']
 reading_order=quick+[p for p in paths if p not in quick]
 assert len(reading_order)==len(names) and set(reading_order)==set(names)
 labels['/']='作品集首頁'
 for path in reading_order:
     top.append(link(labels[path], names[path]))
-top.insert(1,link('文件範例', 'read-home-projects'))
+top.insert(2,link('文件範例', 'read-home-projects'))
 reader.append(top)
 hint=h.Element('p',{'class':'sample-note'})
-hint.text='本版更新文件範例、AI 協作與工作筆記 01–05。這裡是靜態閱讀版，下載後用 Chrome、Edge 或 Safari 開啟並允許 JavaScript，即可切換中英文、對照文件與試用活動通行碼。'
+hint.text='這裡是中文靜態閱讀版。下載後用 Chrome、Edge 或 Safari 開啟並允許 JavaScript，即可切換中英文、操作原型及試用排程工具。'
 reader.append(hint)
+# Share the six review links with the interactive viewer. Avoid a second,
+# potentially stale list of destinations in the non-JavaScript version.
+wrapper=parse_document(source.split('<script>',1)[0])
+changes=etree.SubElement(reader,'nav',{'class':'index','aria-label':'本次修改'})
+etree.SubElement(changes,'strong').text='本次修改'
+anchors=set()
+for option in wrapper.xpath('//select[@id="changes"]/option[string-length(@value)>0]'):
+    route=urlsplit(option.get('value'))
+    for prefix in ('','/en'):
+        page=roots[prefix+route.path]
+        assert len(page.xpath('//main//*[@id=$id]',id=route.fragment))==1, (prefix,route)
+    anchors.add((route.path,route.fragment))
+    changes.append(link(option.text,route.fragment))
+assert len(anchors)==6
+def reader_id(path,fragment):
+    return fragment if (path,fragment) in anchors else names[path]+'-'+fragment
+
 for ordinal,path in enumerate(reading_order):
     doc=roots[path]
     id_=names[path]
@@ -176,7 +194,7 @@ for ordinal,path in enumerate(reading_order):
         main.append(doc.xpath('//footer')[0])
     # The reader uses text, local links and photographs only.
     for element in main.xpath('.//*[@id]'):
-        element.set('id',id_+'-'+element.get('id'))
+        element.set('id',reader_id(path,element.get('id')))
     for a in main.xpath('.//a'):
         ref=urlsplit(a.get('href',''))
         if ref.scheme:
@@ -192,7 +210,7 @@ for ordinal,path in enumerate(reading_order):
                 anchor=ref.fragment
                 if route=='/' and (anchor.startswith('sample-doc-') or anchor in ('pass-invite','pass-short')):
                     anchor='pass-demo'
-                target+='-'+anchor
+                target=reader_id(route,anchor)
             a.set('href','#'+target)
     for node in main.xpath('.//comment()'):
         node.drop_tree()
@@ -254,7 +272,7 @@ for ordinal,path in enumerate(reading_order):
     if path.startswith('/notes/'):
         for button in main.xpath('.//button[.//img]'):button.drop_tag()
     for node in main.xpath('.//button|.//svg|.//input|.//script|.//style'):
-        if node.tag=='svg' and path in cards[:2] and node.xpath('ancestor::*[@data-figure]'):
+        if node.tag=='svg' and path in field_paths and node.xpath('ancestor::*[@data-figure]'):
             # Preserve arrows and icons in place. Their order conveys the flow.
             continue
         if path.startswith('/notes/') and node.tag=='svg' and node.get('role')=='img':
@@ -272,7 +290,7 @@ for ordinal,path in enumerate(reading_order):
         if img is not None:node.getparent().replace(node,img)
         else:strip(node)
     for el in main.iterdescendants():
-        field=path in cards[:2] and el.xpath('ancestor-or-self::*[@data-figure]')
+        field=path in field_paths and el.xpath('ancestor-or-self::*[@data-figure]')
         if field and el.xpath('ancestor-or-self::svg'):
             continue
         for attr in list(el.attrib):
@@ -325,6 +343,12 @@ header[hidden],#openbar[hidden]{display:none}
 @media(max-width:480px){#read-only .wn-compact,#read-only .wn-mobile-caption{display:block}#read-only .wn-trend table,#read-only .wn-table-caption{display:none}}
 #read-only .v9-lead-static img{max-height:350px;object-fit:contain}#read-only .v9-points li{margin:9px 0}#read-only .v9-points strong,#read-only .v9-byline strong{margin-right:10px}#read-only .case-outcome{margin:22px 0;border-block:1px solid #d8dee5;padding:14px 0}
 #read-only .case-label,#read-only .outcome-main strong{color:#98430b}
+#read-only .decision-review,#read-only .review-plan{margin-block:24px;padding:clamp(14px,3vw,26px);border:1px solid #ccdcd8;border-radius:14px}
+#read-only .decision-review dl>div,#read-only .review-plan dl>div{padding:12px 14px;border-top:1px solid #dbe0e8}
+#read-only .decision-review dt span,#read-only .review-plan .plan-label{color:#125d52;font-size:14px;font-weight:700;display:block}
+#read-only .decision-review .is-adopted,#read-only .review-plan .plan-action{background:#eaf6f2}
+#read-only .review-plan .plan-action{margin-top:20px;padding:14px}
+#read-only .review-plan .plan-action strong{display:block}
 #read-only .outcome-main{font-size:22px;font-weight:bold}
 #read-only .pk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
 #read-only .pk-tile{display:grid;gap:6px;font-weight:650}
@@ -474,7 +498,7 @@ for(const [path,id] of Object.entries(data.images)){
 }''')
 data['images']=image_ids
 swap(packed,json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))
-source=re.sub(r'(<title>).*?(</title>)',r'\1鄭人豪｜完整作品集 V26\2',source,count=1)
+source=re.sub(r'(<title>).*?(</title>)',r'\1鄭人豪｜完整作品集 V27\2',source,count=1)
 final=parse_document(source)
 ids=final.xpath('//*[@id]/@id')
 assert len(ids)==len(set(ids)), [k for k in set(ids) if ids.count(k)>1]
@@ -490,8 +514,8 @@ for key,count in sections.items():
     assert len(final.get_element_by_id(key).xpath('.//section'))==count
 assert not final.xpath('//*[@id="read-only"]//button|//*[@id="read-only"]//input')
 static=final.get_element_by_id('read-only')
-assert static.xpath('./article[1]/@id')==['read-workflow']
-for path in cards[:2]:
+assert static.xpath('./article[1]/@id')==['read-home']
+for path in field_paths:
     rendered=final.get_element_by_id(names[path])
     original=parse_document(data['pages'][path])
     assert rendered.xpath('.//*[@data-figure]/@data-figure')==original.xpath('//main//*[@data-figure and not(ancestor::dialog)]/@data-figure')

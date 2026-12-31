@@ -1,8 +1,14 @@
-# 鄭人豪 · 產品規劃與專案管理作品集 V26
+# 鄭人豪 · 產品規劃與專案管理作品集 V27
 
 [中文版](https://ren-hao-portfolio.vercel.app/) · [English](https://ren-hao-portfolio.vercel.app/en/)
 
 首頁、五篇專案、筆記總覽、七篇筆記和 AI 協作各有中英文版，共 30 頁。原始截圖與外部資料保留來源語言。
+
+## V27 審閱版
+
+本版沿用 V26 的首頁自介、案例順序與版面。首頁的 ActorCore、Content Store 改為站內案例，各官網移至對應專案。ActorCore 頁尾的 AI 協作直達 /workflow/。警政 XR 訓中演練連到 07 的中性提問，ActorCore 分批交付連到 08 的排程範例。保留 01、02 的雙語摘要，更新 03–05、07、08。
+
+src/DecisionReview.jsx 與 src/styles/decisions.css 說明 1111 和 ActorCore 的決策與驗證方式。已採用方案、事後構想、未量測的指標分開標示。未加入事件追蹤。npm run verify 檢查中英文按鈕實際對應的頁面與段落。此預覽與正式站的版本分開管理。
 
 ## V26 文件範例與 AI 協作
 
@@ -82,10 +88,10 @@ npm run offline
 node scripts/job-preview.mjs
 python3 scripts/build-review.py
 node scripts/verify-review.cjs
-python3 scripts/portable.py Ren-V26.zip
+python3 scripts/portable.py Ren-V27.zip
 ```
 
-靜態網站在 dist，含中文及英文各十五條路徑。完整離線版由 review.html 更名為 Ren-V26.html，預設開啟文件範例，底部可切換 AI 協作、全部筆記、首頁和預覽工具。可用 #01 至 #05、#07、#08 直接開啟文章。Ren-V26-1111.html 可單獨閱讀此專案，其他專案的連結通往現有正式網站。元件和離線導覽測試未涵蓋真機觸控及外部連結的即時可用性。
+靜態網站在 dist，含中文及英文各十五條路徑。將 review.html 更名為 Ren-V27.html 即為完整離線版。預設開啟首頁，底部「本次修改」可直達兩案的取捨與驗證規劃、07 的訪談問法及 08 的排程示範。「返回」回到先前瀏覽位置。也可用 #job-tradeoff、#job-measure、#actor-tradeoff、#actor-measure、#neutral、#plan、#01 至 #05、#07、#08 等捷徑。Ren-V27-1111.html 可單獨閱讀求職 App 專案，其他專案連往現有正式網站。離線版測試未涵蓋真機觸控及外部連結的即時可用性。
 
 ## 部署
 

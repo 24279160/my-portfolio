@@ -22,7 +22,8 @@ export function useReadingMotion(page){
    for(const {target,isIntersecting,boundingClientRect:rect} of entries){
     if(!isIntersecting)continue
     observer.unobserve(target)
-    if(pref.matches||rect.top<115||rect.height<2||target.matches(':focus-within'))continue
+    // A hidden preview can pause an entrance animation at opacity zero.
+    if(document.hidden||pref.matches||rect.top<115||rect.height<2||target.matches(':focus-within'))continue
     const a=target.animate([{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}],{
       duration:455,delay:Math.min(ordinal++,4)*66,fill:'backwards',easing:'cubic-bezier(.18,.73,.23,1)'})
     live.add(a)

@@ -87,6 +87,8 @@ for(const [en,delayed] of [[false,false],[false,true],[true,true],[true,false],[
  button.props.onClick()
  assert.equal(link.download,delayed?'PMP-adjusted-example.csv':'PMP-example.csv')
  assert.equal(link.href,'blob:plan')
+ assert.equal(link.target,'_blank')
+ assert.equal(link.rel,'noopener noreferrer')
  assert.equal(link.attached,false)
  assert.equal(blob.type,'text/csv;charset=utf-8')
  const bytes=Buffer.from(await blob.arrayBuffer())

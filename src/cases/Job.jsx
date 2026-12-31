@@ -1,3 +1,4 @@
+import { Tradeoffs, Evaluation } from '../DecisionReview.jsx'
 import jobSkin from '../styles/job17.css?inline'
 import pickerSkin from '../styles/jobpicker.css?inline'
 import applySkin from '../styles/jobapply.css?inline'
@@ -21,12 +22,10 @@ export default function Job() {
 <div>
 <h2>{t("省去重選履歷，保留選擇職缺的彈性", "Keep the résumé and let applicants choose the job")}</h2>
 <p>{t("求職者點了哪張履歷卡，App 就知道他要健檢哪份履歷。但同一份履歷可能拿來應徵產品經理，也可能用來應徵專案經理，兩份工作要強調的經驗不同。", "The résumé card already tells the app which résumé to review. The same résumé could go to a product manager or a project manager opening, though, and each job calls for different experience.")}</p>
-<div className="flowbox" aria-label={t("從履歷列表啟動健檢的流程比較", "Comparing the review flow from My Résumés")}>
-<div className="flowline"><strong>{t("原流程", "Before")}</strong><span>{t("點選履歷健檢", "Start AI review")}</span><i>→</i><del>{t("重選履歷", "Choose résumé again")}</del><i>→</i><span>{t("選擇職缺", "Pick a job")}</span></div>
-<div className="flowline active"><strong>{t("改版後", "After")}</strong><span>{t("點選履歷健檢", "Start AI review")}</span><i>→</i><span>{t("帶入履歷，選擇職缺", "Use selected résumé and pick a job")}</span></div></div>
+<Tradeoffs project="job" />
 <ul className="sj-list">
   <li><b>{t("自動帶入履歷。", "Carry the résumé forward. ")}</b>{t("我提出用 App 原生視窗取代原本的內嵌網頁，直接顯示履歷名稱。選錯時，關閉視窗就能回到列表。", "I proposed replacing the embedded page with a native dialog showing the selected résumé name. Applicants can close it to choose a different résumé.")}</li>
-  <li><b>{t("自行決定健檢目標。", "Choose a specific job. ")}</b>{t("我保留選擇職缺這一步。求職者能從收藏、關鍵字或職類找到工作，再選定一筆實際職缺，讓健檢建議對應這次想應徵的工作。", "I kept the job selection step. Saved jobs, keywords and categories all lead to a single listing so the feedback matches the intended role.")}</li>
+  <li><b>{t("選擇職缺的方式。", "Choose a specific job. ")}</b>{t("求職者可以直接從收藏挑一筆工作，也可以用關鍵字或職類找新職缺。", "Applicants can pick a saved job or look for a new one by keyword or category.")}</li>
 </ul>
 <a className="sj-review" href="#interactive">{t("從履歷卡試用 AI 健檢", "Try AI review from a résumé card")} <span aria-hidden="true">↓</span></a></div></section>
 
@@ -69,6 +68,7 @@ export default function Job() {
   </ul></dd></div>
   <div><dt>{t("回歸檢查", "Regression tests")}</dt><dd>{t("這次只改「我的履歷」的健檢入口。我把主動應徵與應徵匣的既有入口列入回歸檢查，確認原有流程可以照常使用。", "Only the review entry point in My Résumés changed. I included the application flow and application inbox in regression checks to protect their existing behavior.")}</dd></div>
 </dl>
+<Evaluation project="job" />
 
 <a className="notes-cross" href={en?'/en/notes/prd/#acceptance':'/notes/prd/#acceptance'}><small>{t('延伸閱讀　／　產品規劃','More on product planning')}</small><strong>{t('從職缺改選到驗收條件，我如何撰寫 PRD','Writing acceptance criteria for a change of job')} <span aria-hidden="true">↗</span></strong></a>
 <a className="notes-cross" href={en?'/en/notes/summer/':'/notes/summer/'}><small>{t('延伸閱讀　／　工作筆記','More from my work notes')}</small><strong>{t('1111 的暑期策略與開發排序','How I planned summer priorities at 1111')} <span aria-hidden="true">↗</span></strong></a>

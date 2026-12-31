@@ -53,7 +53,7 @@ export default function Home(){
   </li>
   <li>
    <strong>{t('電商平台','E-commerce')}</strong>
-   <span>{t('參與規劃 ','I helped plan the AI search flow for ')}<a href="https://actorcore.reallusion.com/3d-motion" target="_blank" rel="noopener noreferrer" aria-label={t('ActorCore 官網，另開分頁','ActorCore website, opens in a new tab')}>ActorCore</a>{t(' 的 AI 搜尋流程，並負責 ', ' and planned product pages for the ')}<a href="https://www.reallusion.com/contentstore/" target="_blank" rel="noopener noreferrer" aria-label={t('Content Store 官網，另開分頁','Content Store website, opens in a new tab')}>Content Store</a>{en?<>. All <b>10+</b> products launched on schedule.</>:<> 的商品頁規劃，超過 <b>10 項商品</b>皆如期上架。</>}</span>
+   <span>{t('參與規劃 ','I helped plan the AI search flow for ')}<a href={en?'/en/actorcore/':'/actorcore/'}>ActorCore</a>{t(' 的 AI 搜尋流程，並負責 ', ' and planned product pages for the ')}<a href={en?'/en/content-store/':'/content-store/'}>Content Store</a>{en?<>. All <b>10+</b> products launched on schedule.</>:<> 的商品頁規劃，超過 <b>10 項商品</b>皆如期上架。</>}</span>
   </li>
  </ul>
  <div className="choices"><a className="primary" href="#selected">{t('看精選作品','View work')} <span>↓</span></a><a href={workflow}>{t('用 AI 做原型','AI prototyping')} <span>↗</span></a></div>

@@ -123,6 +123,7 @@ export default function ContentStore() {
 <StoreSignals en={en} />
 <div className="proof">{t("我負責商品組合與展示規劃，並參與商城篩選與活動方案的討論。商品定價、折扣及促銷檔期由營運經理負責。", "I planned pack contents and previews, and worked with the team on store filters and campaigns. The operations manager set prices, discounts and promotion dates.")}</div>
 <PackDirectory />
+<a className="proof-source" href="https://www.reallusion.com/contentstore/" target="_blank" rel="noopener noreferrer">{en?"Visit the Content Store ↗":"前往 Content Store 官網 ↗"}</a>
 <a className="notes-cross" href={en?'/en/notes/wire-stunts/':'/notes/wire-stunts/'}><small>{t('延伸閱讀　／　產品策略','More on product strategy')}</small><strong>{t('從一大包到三款商品，我如何規劃 Wire Stunts 的商品組合','How I turned one Wire Stunts bundle into three products')} <span aria-hidden="true">↗</span></strong></a>
 <a className="notes-cross" href={en?'/en/notes/campaign/':'/notes/campaign/'}><small>{t('延伸閱讀　／　工作筆記','More from my work notes')}</small><strong>{t('甲尚商城兩週內的臨時曝光需求','A two-week campaign for the Reallusion store')} <span aria-hidden="true">↗</span></strong></a>
 </div></section></main>
