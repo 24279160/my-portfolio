@@ -18,7 +18,7 @@ for(const [path,body] of Object.entries(origin.videos)){
 }
 assert(origin.js===bundle.js,'Browser JavaScript changed during packaging')
 assert.deepEqual(Object.keys(bundle.images).sort(),Object.keys(origin.images).sort())
-assert(header.includes('完整作品集 V29'))
+assert(header.includes('完整作品集 V30'))
 assert(header.includes('<header hidden>'))
 for(const id of ['shortcuts','changes','back','go-projects','go-workflow','go-notes','gohome','openbar','closebar']){
  assert(header.includes('id="'+id+'"'),'Missing preview control '+id)
@@ -113,8 +113,8 @@ const checkPage=page=>{
   assert.equal((body.match(/<section /g)||[]).length,(origin.pages['/bus-plus/'].match(/<section /g)||[]).length)
  }
 }
-checkPage('xr')
-assert.equal(focus,'dual-view')
+checkPage('job')
+assert.equal(current.contentWindow.scrollY,0)
 assert.equal(state['#shortcuts'].hidden,false)
 assert.equal(state['#gohome']['aria-current'],'false')
 assert.equal(state['#back'].disabled,true)
@@ -122,10 +122,10 @@ go('/')
 checkPage('home')
 assert.equal(current.contentWindow.scrollY,0)
 assert.equal(state['#gohome']['aria-current'],'page')
-for(const [hash,route] of [['','/xr/#dual-view'],['projects','/#projects'],['workflow','/workflow/'],['01','/notes/prd/'],['02','/notes/wire-stunts/'],['03','/notes/summer/'],['04','/notes/campaign/'],['05','/notes/ai/'],['07','/notes/interviews/'],['08','/notes/schedule/'],['notes','/notes/'],['methods','/#methods'],['/','/'],['/en/notes/schedule/','/en/notes/schedule/'],['/xr/#scenario','/xr/#scenario'],['/bad/','/']]){
+for(const [hash,route] of [['','/1111/'],['projects','/#projects'],['workflow','/workflow/'],['01','/notes/prd/'],['02','/notes/wire-stunts/'],['03','/notes/summer/'],['04','/notes/campaign/'],['05','/notes/ai/'],['07','/notes/interviews/'],['08','/notes/schedule/'],['notes','/notes/'],['methods','/#methods'],['/','/'],['/en/notes/schedule/','/en/notes/schedule/'],['/xr/#scenario','/xr/#scenario'],['/bad/','/']]){
  assert.equal(vm.runInContext('initialRoute('+JSON.stringify(hash)+')',context),route)
 }
-const reviewLinks=['/xr/#dual-view','/xr/#ready','/xr/#scenario','/xr/#report','/xr/#overview','/1111/#job-tradeoff','/1111/#job-measure','/actorcore/#actor-tradeoff','/actorcore/#actor-measure','/notes/interviews/#neutral','/notes/schedule/#plan']
+const reviewLinks=["/1111/#job-priorities", "/1111/#entry", "/1111/#interactive", "/1111/#reminder", "/1111/#interactive2", "/1111/#delivery", "/1111/#evaluation", "/notes/summer/#signals", "/notes/summer/#summer-plan", "/notes/summer/#decision"]
 assert.deepEqual(options.map(o=>o.value),['',...reviewLinks])
 assert(header.includes('<article id="read-home"')&&header.indexOf('<article id="read-home"')===header.indexOf('<article id="read-'))
 for(const route of reviewLinks){
@@ -261,4 +261,4 @@ assert.equal(state['#openbar'].hidden,false)
 state['#openbar'].onclick()
 assert.equal(state.header.hidden,false)
 assert.equal(state['#openbar'].hidden,true)
-console.log('PASS V29, 30 bilingual pages, document and AI workflow shortcuts, numbered articles, sample actions, language events, videos, JS and images, review jumps, toolbar, offline navigation, contact links, image mapping, scroll restoration, viewport selector and case anchors.')
+console.log('PASS V30, 30 bilingual pages, document and AI workflow shortcuts, numbered articles, sample actions, language events, videos, JS and images, review jumps, toolbar, offline navigation, contact links, image mapping, scroll restoration, viewport selector and case anchors.')

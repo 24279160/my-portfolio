@@ -90,16 +90,20 @@ function Trend({en}){
 }
 function MonthPlan({en}){
  const plan=en?[
-  ['July','Finding summer jobs','Highlight short-term and restaurant jobs. Show shift times in the listing.'],
-  ['Early August','Trace the drop in applications','Compare starts with successful submissions and check for missing records before deciding whether to change the application flow.'],
-  ['Late August to September','Working around classes','Highlight part-time shifts after class, in the evenings and on weekends.']
+  ['July','Help students find summer jobs','Highlight short-term and restaurant openings with clear shift times.'],
+  ['Early August','Find where applications fall off','Check the records, then compare application starts and completion rates before changing the form.'],
+  ['Mid-August','Help graduates tailor their résumés','Assess how AI reviews could help graduates match their experience to an opening. Track whether they apply after the review.'],
+  ['Late August to September','Work around class schedules','Highlight shifts after class, in the evenings and on weekends.'],
+  ['On return','Keep résumés current','Remind returning applicants to add recent experience without interrupting their applications.']
  ]:[
-  ['7 月','先讓人找到合適的打工','優先呈現短期、餐飲職缺，讓求職者看得到班別和工作時段。'],
-  ['8 月上旬','查明應徵量在哪一步減少','比對開始填寫與成功送出的次數，確認紀錄完整後，再決定是否調整應徵流程。'],
-  ['8 月下旬至 9 月','配合開學後的時間找工作','把推薦重點轉向課後、晚班及假日兼職。']
+  ['7 月','讓學生找到合適的打工','優先呈現短期、餐飲職缺，列出班別和工作時段。'],
+  ['8 月上旬','查明應徵在哪一步減少','核對紀錄，再比較開始應徵的次數與完成率，決定是否調整應徵流程。'],
+  ['8 月中旬','協助畢業生準備履歷','評估如何用 AI 健檢協助畢業生針對職缺調整履歷，並追蹤健檢後的投遞情形。'],
+  ['8 月下旬至 9 月','配合開學後的時間找工作','把推薦重點轉向課後、晚班及假日兼職。'],
+  ['回流時','讓履歷反映近況','提醒久未更新履歷的求職者補上近期經歷，同時讓他們可以繼續應徵。']
  ]
  return <NoteFigure className="wn-figure wn-plan">
-   <figcaption><small>02</small>{en?'The summer priorities I proposed':'我提出的暑期產品規劃'}</figcaption>
+   <figcaption><small>02</small>{en?'My proposed summer priorities':'暑期規劃建議與提醒時機'}</figcaption>
    <ol>{plan.map(([month,goal,plan])=><li key={month}><strong>{month}</strong><div><b>{goal}</b><p>{plan}</p></div></li>)}</ol>
  </NoteFigure>
 }

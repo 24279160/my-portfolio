@@ -1,0 +1,47 @@
+/* 1111 case. Use the site's type, copper accents and résumé demo colors. */
+#reader .jp-needs {margin:24px 0;border-block:1px solid var(--line);font-size:16px;line-height:1.6}
+#reader .jp-needs>[role=listitem]{display:grid;grid-template-columns:minmax(145px,24%) 1fr;align-items:center;gap:18px;padding:17px 0}
+#reader .jp-needs>[role=listitem]+div{border-top:1px solid var(--line)}
+#reader .jp-needs>[role=listitem]>span{font-weight:650;display:flex;align-items:center;gap:10px;line-height:1.35}
+#reader .jp-needs svg{flex:none;color:#17736c}
+#reader .jp-needs strong{display:block;font-weight:640}
+#reader .jp-needs div div span{display:block;color:var(--dull);font-size:15px;margin-top:3px}
+#reader .jp-deep{display:flex;gap:18px;align-items:center;background:var(--ink);color:white;padding:20px 24px;margin-top:22px;text-decoration:none;font-weight:650;line-height:1.5;border-radius:12px;text-wrap:pretty}
+#reader .jp-deep small{display:block;color:#b7dcd7;font-size:13px;font-weight:550;letter-spacing:.04em;margin-bottom:4px}
+#reader .jp-deep svg{color:#ffc088;flex:none}
+#reader .jp-deep svg:last-child{margin-left:auto}
+#reader .jp-deep:hover{background:#234151}
+#reader .jp-deep:focus-visible{outline:3px solid var(--copper);outline-offset:4px}
+#reader .jp-value {background:#f4f7f9;padding:clamp(17px,3.5vw,30px);margin:24px 0;text-align:left;border:1px solid #e2e9ee;border-radius:16px;font-size:15px;line-height:1.65;overflow-wrap:anywhere}
+#reader .jp-value figcaption{color:var(--ink);font-size:clamp(18px,2vw,21px);font-weight:700;letter-spacing:-.015em;padding:0;margin:0 0 18px;text-align:left;line-height:1.5}
+#reader .jp-path{display:grid;grid-template-columns:minmax(0,35fr) minmax(0,65fr);gap:44px;align-items:center}
+#reader .jp-path>div{background:#19333c;color:#fff;border-radius:10px;padding:18px 20px;position:relative}
+#reader .jp-path>div span{font-size:14px;color:#bce9df}
+#reader .jp-path strong{display:block;font-size:16px;line-height:1.5;margin:0 0 3px}
+#reader .jp-path ol{display:grid;gap:12px;margin:0;list-style:none;padding:0;position:relative;grid-auto-rows:1fr}
+#reader .jp-path li{position:relative;display:flex;flex-direction:column;justify-content:center;background:white;padding:14px 18px;border:1px solid #d5e3e5;border-radius:10px;color:#3b5060;margin:0}
+#reader .jp-path li strong{color:#17675c}
+#reader .jp-path ol:before,#reader .jp-path li:before,#reader .jp-path>div:after{content:"";position:absolute;border-color:#659f99;border-style:solid;border-width:0}
+#reader .jp-path ol:before{top:calc(25% - 3px);bottom:calc(25% - 3px);left:-22px;border-left-width:1.5px}
+#reader .jp-path li:before,#reader .jp-path>div:after{width:23px;top:50%;left:-23px;border-top-width:1.5px}
+#reader .jp-path>div:after{left:100%}
+#reader .jp-hyp{margin-top:18px;padding:14px 0 0;border-top:1px dashed #9fb5c3;color:var(--dull)}
+#reader .jp-hyp b{display:block;color:var(--copper);margin-bottom:4px}
+#reader #job-follow-up summary>span{font-size:19px}
+#reader #job-follow-up [open] summary>span{transform:rotate(45deg)}
+#reader #job-follow-up details{margin-top:18px}
+@media(max-width:640px){
+ #reader .jp-needs>[role=listitem]{grid-template-columns:1fr;gap:8px}
+ #reader .jp-needs>[role=listitem]>span{font-size:14px;color:#15635b}
+ #reader .jp-deep{padding:16px;gap:10px;font-size:16px}
+ #reader .jp-deep svg:first-child{display:none}
+ #reader .jp-path{grid-template-columns:1fr;gap:20px}
+ #reader .jp-path ol{padding-left:20px;grid-auto-rows:auto}
+ #reader .jp-path>div:after{border-width:0 0 0 1px;left:10px;height:20px;top:100%}
+ #reader .jp-path ol:before{top:0;left:10px;bottom:50%}
+ #reader .jp-path li:before{width:10px;left:-11px}
+ #reader .jp-path li{padding:12px}
+ #reader .jp-path li:last-child:before{border-width:0 0 1px 1px;top:-13px;height:calc(50% + 13px)}
+ #reader .jp-path ol:before{display:none}
+ #reader .jp-path li:first-child:before{height:calc(100% + 2px);top:-1px;border-width:0 0 0 1px;background:linear-gradient(#659f99,#659f99) left center / 100% 1px no-repeat}
+}

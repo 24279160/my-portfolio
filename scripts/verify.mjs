@@ -5,7 +5,7 @@ import {notes,noteTopics,matchNote,topicLabel} from '../src/noteCatalog.js'
 import {pages,identify,basePage,localeKey} from '../src/pages.js'
 
 const documents=new Map(), images=new Set()
-const count={actor:8,store:5,xr:6,job:5,bus:8}
+const count={actor:8,store:5,xr:6,job:7,bus:8}
 const phone='tel:+886903832322'
 let links=0
 assert.equal(pages.bus?.path,'/bus-plus/')
@@ -215,6 +215,15 @@ for(const en of [false,true]){
  // Pin important destinations to the link context. A valid but wrong anchor can pass an HTTP check.
  const local=name=>get(localeKey(name,en))
  const chapter=(name,key)=>local(name).split('id="'+key+'"')[1].split('</section>')[0]
+ const j=local('job'),summer=local('summer')
+ assert(chapter('job','job-priorities').includes('href="'+pages[localeKey('summer',en)].path+'"'))
+ assert(summer.includes('href="'+pages[localeKey('job',en)].path+'#entry"'))
+ for(const doc of [j,summer])assert(doc.includes('P1')&&!/最高優先級|highest priority|\bP0\b/.test(doc))
+ for(const word of (en?['survey feedback','graduate school','changed jobs']:['問卷回饋','研究所','準備轉職']))assert(chapter('job','reminder').includes(word))
+ assert(chapter('job','reminder').includes(en?'Long-term business hypothesis':'長期商業假設'))
+ assert(chapter('job','evaluation').includes(en?'Updates after a reminder':'提醒後履歷更新率'))
+ assert(chapter('job','evaluation').includes(en?'Application completion':'應徵完成率'))
+ for(const id of ['overview','job-priorities','entry','target','reminder','delivery','evaluation'])assert(j.includes('href="#'+id+'"'))
  const foot=local('actor').split('<footer class="wrap subnav">')[1].split('</footer>')[0]
  assert(foot.includes('href="'+pages[flow].path+'">'+(en?'AI collaboration':'AI 協作')+'</a>'))
  for(const [source,part,dest,fragment] of [
@@ -226,7 +235,7 @@ for(const en of [false,true]){
  }
  for(const [key,part,last,url] of [
    ['actor','search','outcome','https://actorcore.reallusion.com/3d-motion'],
-   ['job','entry','delivery','']
+   ['job','entry','evaluation','']
  ]){
    const compare=chapter(key,part)
    const plan=chapter(key,last)

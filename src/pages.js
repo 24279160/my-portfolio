@@ -5,7 +5,7 @@ export const pages={
  actor:{path:'/actorcore/',title:'ActorCore｜AI 搜尋與 3D 素材探索體驗優化 · 鄭人豪',description:'依創作情境規劃主題分類、篩選與後台設定。從 AI 描述式搜尋到跨系列選材，示範工程與設計如何分批交付。'},
  store:{path:'/content-store/',title:'Content Store｜3D 商品企劃、上市營運與系列延伸 · 鄭人豪',description:'從 HD Alien Mixer 角色套組到 Wire Stunts 三款動作商品，整理商品規劃、創作者協作及上市後的營運調整。'},
  xr:{path:'/xr/',title:'警政 XR｜跨裝置訓練流程與軟硬體整合 · 鄭人豪',description:'規劃教官臺、平板與 VR 的跨裝置操作，與軟硬體工程師確認模擬警具的追蹤與互動，依標案規格執行內部驗收。'},
- job:{path:'/1111/',title:'1111 求職 App｜AI 履歷健檢與履歷更新流程優化 · 鄭人豪',description:'試用履歷健檢與更新提醒，檢查畫面、送出資料及跨頁提醒是否一致。'},
+ job:{path:'/1111/',title:'1111 求職 App｜AI 履歷健檢與履歷更新流程優化 · 鄭人豪',description:'從暑期需求排序到改版驗收，試用 AI 履歷健檢和履歷更新提醒，了解求職者與企業端的需求。'},
  bus:{path:'/bus-plus/',title:'Bus+｜讓通勤族在出門前判斷能否趕上公車 · 鄭人豪',description:'從通勤訪談、資訊編排到可用性測試，對照兩版原型，了解團隊如何釐清未發車的班次狀態。'},
  en:{path:'/en/',title:'Ren Hao Zheng | Product Planning & Project Management',description:'Selected work in 3D content marketplaces, XR training and job-search software. Full case studies in English and Traditional Chinese.'}
 }
@@ -25,7 +25,7 @@ const englishCases={
  actor:['ActorCore | AI search and 3D asset discovery','Explore the search modes, theme filters, campaign editor and delivery plan for a 3D marketplace.'],
  store:['Content Store | Planning and launching 3D products','Compare three stunt motion packs, their product pages, demos and production footage.'],
  xr:['Police XR | Cross-device training','Explore a fictional training exercise from instructor and trainee perspectives, then review an individual event.'],
- job:['1111 Job App | Résumé reviews and updates','Try changing the target job for a résumé review and see how update reminders respond across screens.'],
+ job:['1111 Job App | Résumé reviews and updates','Explore summer priorities at 1111, change the job in an AI résumé review and try reminders across three screens.'],
  bus:['Bus+ | Commuter tools','Explore saved stops, live bus positions and crowding in a team design proposal tested with eight people.']
 }
 for(const [key,[title,description]] of Object.entries(englishCases)){

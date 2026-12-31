@@ -62,11 +62,11 @@ function content(en){
   job:{
    name:'1111 App',title:t('AI 履歷健檢與履歷更新流程優化','AI résumé reviews and update reminders'),
    meta:t('1111 人力銀行・產品經理（產品專員）','1111 Job Bank · Product Manager (Product Specialist)'),period:'2026.05 – 2026.08',
-   lead:t('1111 求職 App 會依目標職缺提供履歷修改建議。原本，求職者從履歷卡進入健檢後還得再選一次履歷，連收藏過的工作也得重新搜尋。','The 1111 app suggests résumé edits for a specific job. Starting from a résumé card still meant choosing the same résumé twice and searching again for a job the applicant had already saved.'),
+   lead:t('畢業季，有人正準備投第一份正職，也有人帶著幾年前的履歷回來找工作。我在 1111 求職 App 負責兩項改版，讓求職者更容易針對職缺調整履歷，也能在投遞前留意過時的資料。','During graduation season, some people apply for their first full-time job while others return with an old résumé. At 1111 I worked on two changes to help applicants tailor a résumé to a job and spot outdated information before applying.'),
    scope:t('我提出自動帶入履歷、加入「我的收藏」兩項改動，並規劃履歷更新提醒，讓求職者可以先完成應徵。','I proposed carrying the selected résumé into the review and adding Saved Jobs. I also designed reminders that let applicants finish applying first.'),
    team:t('設計師完成介面，App 工程師串接既有服務，QA 依規格設計並執行測試。','Designers created the screens, app engineers connected the existing service and QA wrote and ran tests against the specifications.'),
    result:t('上線功能與使用量','Release and usage'),
-   links:[['interactive','試用履歷健檢','Try the AI review'],['interactive2','試用更新提醒','Try reminders'],['delivery','工程與驗收','Implementation and testing']],
+   links:[['job-priorities','暑期需求排序','Summer priorities'],['interactive','試用履歷健檢','Try the AI review'],['interactive2','試用更新提醒','Try reminders'],['delivery','工程與驗收','Implementation and testing']],
    outcomes:[
     [t('逾 1 萬次','10,000+'),t('AI 履歷健檢成功啟動','Successful AI review starts'),t('改版上線後，統計全 App 各入口的成功啟動次數。同一人多次啟動會分別計算。','Counted across all app entry points after release. Each successful start counts, including repeats by the same person.')],
     [null,t('健檢入口如期上線','Review update shipped on time'),t('從「我的履歷」進入健檢會帶入該份履歷。求職者可從收藏選擇目標職缺，也能另找工作。','My Résumés now carries the selected résumé into the review. Applicants can choose a saved job or search for another opening.')],

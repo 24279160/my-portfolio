@@ -204,12 +204,12 @@ export const articles = {
   },
   summer: {
     "title": [
-      "從數據到產品決策，我規劃產品策略的過程",
-      "How I use data to set product priorities"
+      "投遞量下滑時，我怎麼安排暑期開發順序",
+      "How a drop in applications shaped my summer priorities"
     ],
     "summary": [
-      "投遞次數變少，要先改搜尋還是應徵流程？我會分開看開始應徵的次數和成功送出的比例。",
-      "Applications fell. Should we improve job search or the form? I’d check how many applications people started and what share they completed."
+      "八月投遞量降得比瀏覽量快。我怎麼判斷該先改善健檢入口，還是讓「立即上工」更顯眼？",
+      "Applications fell faster than job views in August. Should we simplify résumé reviews or give “Start right away” more visibility?"
     ],
     "toc": [
       [
@@ -229,8 +229,8 @@ export const articles = {
       ],
       [
         "decision",
-        "重啟條件",
-        "Revisit"
+        "開發取捨",
+        "Trade-offs"
       ]
     ],
     "reading": [
@@ -249,7 +249,7 @@ export const articles = {
       [
         [
           "在 1111 人力銀行規劃求職 App 的暑期策略時，我注意到一個落差。前一年從七月到八月，職缺瀏覽和點擊都減少了，成功投遞履歷的次數卻降得更快。",
-          "學生看了職缺，找不到合適的工作，跟學生想應徵，填到一半卻送不出去，在報表上都可能少一次投遞。這兩種情況，需要動手改的地方差很多。"
+          "學生看到的班別跟自己有空的時段對不上，可能連「我要應徵」都沒點。另一個人選好職缺，卻在送出履歷時遇到錯誤。報表上都少了一次投遞，產品團隊該先改哪裡？"
         ],
         [
           "同一個數字，能不能想出兩種解釋？",
@@ -265,14 +265,16 @@ export const articles = {
           "排優先順序時，我會把預計能上線的日期，跟使用者還需要這項功能的時間放在一起看。趕不上檔期的改動，可以先評估用既有的推薦位置呈現短期職缺，替開發團隊留時間查清楚投遞減少的原因。"
         ],
         [
-          "把查明原因也排進暑期計畫",
+          "把暑期打工和畢業求職分開規劃",
           "當時手上的資料有個限制。瀏覽、點擊和成功投遞都能比較七、八月，兼差打工職缺數卻只有八、九月可比。八月和九月的職缺數差不多，無法說明七月到八月之間，學生能選的工作有沒有變少。",
-          "我建議七月先讓學生容易找到短期打工，八月上旬查明應徵在哪一步減少。接近開學時，推薦的班別再配合課表調整。",
-          "主管採用這份分析作為暑期規劃依據，也調整了後續功能開發的優先順序。下圖整理了當時能比較的資料，以及我據此提出的各月重點。"
+          "暑假也碰上畢業季。學生找打工，在意的是能排幾週班。剛畢業、準備找正職的人，可能已經收藏了幾份工作，卻不確定履歷該強調哪段專案經驗。工作一段時間後回來求職的人，則可能還沒補上這段期間的經歷。",
+          "我在暑期提案裡把這些需求分開處理。七月先讓學生找到合適的班別，八月把履歷準備也排進來。至於去年八月的投遞量為什麼下降，光看總數還無法判斷。"
         ],
         [
-          "什麼情況下，值得把「立即上工」放到更顯眼的位置？",
-          "當時還有一個提案，想把「立即上工」的入口放得更顯眼。能在幾天內報到的工作究竟有多少，當時還不清楚，所以我建議先核對職缺。",
+          "為什麼優先改善健檢入口，暫緩調整「立即上工」？",
+          "主管採用這份分析作為暑期規劃的依據。我在安排開發的優先順序時，除了看需求出現的時間，也考量團隊手上有多少證據，能確定改動會解決哪個問題。",
+          "以列為 P1 的 AI 履歷健檢入口為例，求職者剛從一份履歷點進健檢，系統又要他選一次履歷。我在 App 裡能直接重現這個問題，也能和工程師確認如何省去這一步。至於求職者看完建議後有沒有修改履歷、投遞職缺，還需要另外追蹤。",
+          "另一個提案是把「立即上工」放到更顯眼的位置。當時還不清楚有多少工作能在幾天內報到，所以我建議先核對職缺。",
           "下次討論這個提案，我會挑一個地區，限定學生有空的時段，先找出確實能在幾天內報到的工作，再用相同條件到 App 搜尋。",
           "**明明有合適的工作，搜尋結果卻很難找到，才值得優先調整入口或排序。** 連可選的工作都很少，就得先和業務討論，哪些企業還能提供符合條件的班別。"
         ]
@@ -280,7 +282,7 @@ export const articles = {
       [
         [
           "While planning summer priorities for the 1111 Job Bank app, I noticed a gap in the previous year’s figures. Job views and clicks fell from July to August, but completed applications fell more sharply.",
-          "A student who finds no suitable jobs and a student who struggles to submit a form can both leave without applying. Each calls for a different change to the product."
+          "A student who can’t work the available shifts might never tap “Apply.” Another applicant might fill out the form and get an error on submission. Both leave without applying. Where should the team start?"
         ],
         [
           "Can two different explanations fit the numbers?",
@@ -296,14 +298,16 @@ export const articles = {
           "I compare the earliest release date with the period when people still need the change. If a new feature would miss the summer hiring window, one option is to highlight short-term roles in an existing section while the team investigates the drop in applications."
         ],
         [
-          "Why I put an investigation on the summer calendar",
+          "Planning for summer jobs and graduate hiring",
           "We had July and August data for views, clicks and submissions. For part-time job listings, we could only compare August and September. A steady number of openings over those two months told us little about how many options students had lost or gained since July.",
-          "I recommended making short-term jobs easy to find in July, identifying where applications dropped off in early August, and adjusting shift recommendations as students returned to class.",
-          "My manager used the analysis to plan the summer and adjusted development priorities. The two figures below show which comparisons the data supported and what I proposed for each month."
+          "Students looking for summer jobs in July need to know how many weeks they can work. Recent graduates may already have saved a few full-time openings but be unsure how to describe a project on their résumé. People returning to the app after time in a job may need to add their latest experience.",
+          "I proposed making shifts easier to find in July and adding résumé support to the August plan. The total number of applications alone couldn’t tell us why submissions had fallen the previous August."
         ],
         [
-          "When would I give “Start right away” a more prominent spot?",
-          "One idea was to make “Start right away” easier to spot. I recommended checking the listings first because we didn’t know how many jobs let applicants start within days.",
+          "Why prioritize résumé reviews and wait on “Start right away”?",
+          "My manager used this analysis in summer planning. To recommend what to build first, I considered when people needed each change and how clearly we could identify the problem it would solve.",
+          "The AI review entry point was a P1 priority. I could reproduce the issue in the app. Applicants tapped a résumé and immediately had to select it again. I could work with engineering to remove that step. Whether applicants edited their résumé and applied after reading the report was a separate question to measure.",
+          "Another proposal was to make “Start right away” easier to spot. I recommended checking the listings first because we didn’t know how many jobs let applicants start within days.",
           "To revisit the idea, I’d pick a neighborhood and a time slot that students could work. I’d identify jobs they could actually start within days, then search for those jobs in the app using the same criteria.",
           "**When suitable openings exist but are hard to find, I’d prioritize where they appear and how we rank them.** When few jobs qualify, I’d talk to our sales team about employers who could offer shifts that fit."
         ]

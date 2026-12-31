@@ -58,9 +58,9 @@ def embed(node):
 reader=h.Element('div',id='read-only')
 top=h.Element('div',{'class':'index'})
 stamp=h.Element('strong')
-stamp.text='鄭人豪　／　完整作品集 V29'
+stamp.text='鄭人豪　／　完整作品集 V30'
 top.append(stamp)
-quick = ['/', '/xr/', '/1111/', '/actorcore/', *field_paths, '/workflow/', '/notes/']
+quick = ['/', '/1111/', '/notes/summer/', '/xr/', '/actorcore/', *field_paths, '/workflow/', '/notes/']
 reading_order=quick+[p for p in paths if p not in quick]
 assert len(reading_order)==len(names) and set(reading_order)==set(names)
 labels['/']='作品集首頁'
@@ -84,7 +84,7 @@ for option in wrapper.xpath('//select[@id="changes"]/option[string-length(@value
         assert len(page.xpath('//main//*[@id=$id]',id=route.fragment))==1, (prefix,route)
     anchors.add((route.path,route.fragment))
     changes.append(link(option.text,route.fragment))
-assert len(anchors)==11
+assert len(anchors)==10
 def reader_id(path,fragment):
     return fragment if (path,fragment) in anchors else names[path]+'-'+fragment
 
@@ -325,6 +325,11 @@ assert set(images)==set(image_ids), set(images)-set(image_ids)
 reader_html=h.tostring(reader,encoding='unicode',method='html')
 css="""
 header[hidden],#openbar[hidden]{display:none}
+#read-job .jp-needs>div{padding:.8em 0;border-top:1px solid #d8dee5}
+#read-job .jp-needs>div>span,#read-job .jp-deep small,#read-job .jp-value strong,#read-job .jp-hyp b{display:block;color:#145a56;font-weight:bold}
+#read-job .jp-needs strong{display:block}
+#read-job .jp-value{padding:1em;background:#f1f6f6}
+#read-job .jp-value figcaption{font-weight:bold;margin-bottom:.6em}
 #read-only .wn-compact,#read-only .wn-mobile-caption{display:none}
 #read-only .wn-foot a,#read-only .notes-cross{display:block;margin-top:1em}
 #read-only .wn-card{display:block;padding:15px 0;border-bottom:1px solid #d8dee5;text-decoration:none}
@@ -341,7 +346,12 @@ header[hidden],#openbar[hidden]{display:none}
 #read-only .wn-figure th,#read-only .wn-figure td{padding:7px 4px;border:1px solid #dde3e6}
 #read-only .wn-figure .down{background:#fff1dd}
 #read-only .wn-figure .keep,#read-only .wn-comparison td:last-child{background:#e4f6ee}
-@media(max-width:480px){#read-only .wn-compact,#read-only .wn-mobile-caption{display:block}#read-only .wn-trend table,#read-only .wn-table-caption{display:none}}
+@media(max-width:480px){#read-job .jp-needs>div{padding:.8em 0;border-top:1px solid #d8dee5}
+#read-job .jp-needs>div>span,#read-job .jp-deep small,#read-job .jp-value strong,#read-job .jp-hyp b{display:block;color:#145a56;font-weight:bold}
+#read-job .jp-needs strong{display:block}
+#read-job .jp-value{padding:1em;background:#f1f6f6}
+#read-job .jp-value figcaption{font-weight:bold;margin-bottom:.6em}
+#read-only .wn-compact,#read-only .wn-mobile-caption{display:block}#read-only .wn-trend table,#read-only .wn-table-caption{display:none}}
 #read-only .v9-lead-static img{max-height:350px;object-fit:contain}#read-only .v9-points li{margin:9px 0}#read-only .v9-points strong,#read-only .v9-byline strong{margin-right:10px}#read-only .case-outcome{margin:22px 0;border-block:1px solid #d8dee5;padding:14px 0}
 #read-only .case-label,#read-only .outcome-main strong{color:#98430b}
 #read-only .decision-review,#read-only .review-plan{margin-block:24px;padding:clamp(14px,3vw,26px);border:1px solid #ccdcd8;border-radius:14px}
@@ -499,7 +509,7 @@ for(const [path,id] of Object.entries(data.images)){
 }''')
 data['images']=image_ids
 swap(packed,json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))
-source=re.sub(r'(<title>).*?(</title>)',r'\1鄭人豪｜完整作品集 V29\2',source,count=1)
+source=re.sub(r'(<title>).*?(</title>)',r'\1鄭人豪｜完整作品集 V30\2',source,count=1)
 final=parse_document(source)
 ids=final.xpath('//*[@id]/@id')
 assert len(ids)==len(set(ids)), [k for k in set(ids) if ids.count(k)>1]
