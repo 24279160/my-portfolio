@@ -1,4 +1,5 @@
 import {strict as assert} from 'node:assert'
+import {choices,participants} from '../src/xr-stages.js'
 import {readFile,readdir,stat} from 'node:fs/promises'
 import {notes,noteTopics,matchNote,topicLabel} from '../src/noteCatalog.js'
 import {pages,identify,basePage,localeKey} from '../src/pages.js'
@@ -131,8 +132,19 @@ for(const id of ['store','en-store']){
  assert.equal(get(id).match(/class="pack-thumb"/g)?.length,3,id+' clickable thumbnails')
 }
 for(const id of ['xr','en-xr']){
- for(const name of ['dual-view','scene-end','xc-instructor','xc-trainee','xc-option-0','xc-option-7','scene-reset',...('talk id finish yell refuse calm leave threat stop reset'.split(' ').map(k=>'xc-action-'+k))]) assert(page(id).ids.includes(name),name)
- assert.equal(get(id).split('class="duo-window"').length,3)
+ const ids=page(id).ids
+ const controls=['dual-view','scene-end','scene-reset','xc-instructor','xc-trainee',
+  'xc-camera','xc-display','xc-aids','xc-target','xc-time','xc-weather','xc-expand',
+  ...participants.map(label=>'xc-student-'+label),...Array.from({length:8},(_,i)=>'xc-option-'+i)]
+ for(const row of [0,1]){
+  controls.push('xc-row-'+row,'xc-freeze-'+row)
+  for(const [stage,pair] of choices.entries()){
+   if(row===0)controls.push('xc-stage-'+stage)
+   for(const action of pair)controls.push(['xc-act',row,stage,action].join('-'))
+  }
+ }
+ for(const name of controls)assert(ids.includes(name),id+' missing '+name)
+ for(const name of ['xc-lamps','xc-door','xc-detail'])assert(!ids.includes(name),name+' retired')
 }
 for (const id of ['home','en']) assert(!/href="(?:\/en)?\/about\/|\/xr\/#report|關於我/.test(get(id)))
 for (const {raw} of documents.values()) assert(!/專案反思|下一步想驗證|交付與反思|查看定格|並排對照|你的第一個判斷|class="reflection"/.test(raw))

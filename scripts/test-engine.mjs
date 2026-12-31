@@ -84,7 +84,7 @@ for(const action of ['talk','id','finish','refuse','yell','calm','leave','threat
  for(const time of [250,950,2400,4800]){
   const mesh=advance(input,time).mesh.data()
   assert.equal(mesh.length%27,0)
-  assert(mesh.length<=840000,'Keep the mesh within the allocated buffer for '+action)
+  assert(mesh.length<=2700000,'Keep the mesh within the allocated buffer for '+action)
   assert(mesh.every(Number.isFinite),'Invalid geometry in '+action)
  }
 }

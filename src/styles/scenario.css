@@ -65,32 +65,7 @@
  #reader .xr-pin span {font-size:12px}
  #reader .xr-sequence li:not(:nth-child(2)) .xr-pin span {top:auto;bottom:calc(100% + 14px)}
 }
-/* The instructor and headset views share a state. Use amber only for pauses. */
-#reader #dual-view {--xc-green:var(--xr-focus);--xc-mint:var(--xr-pale);--xc-amber:#85530c;--xc-wait:#fff5dc}
-#reader #dual-view .demo-disclosure {border:0;max-width:none;margin:0;padding:0 16px 14px;font-size:14px;color:var(--dull);line-height:1.65}
-#dual-view .xc-title,#dual-view .xc-state,#dual-view .xc-response strong,#dual-view :is(.xc-team,.xc-tabs) button b {display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
-#dual-view .xc-state {font-size:13px;font-weight:600;color:var(--xc-green);background:var(--xc-mint);border-radius:6px;padding:3px 8px;gap:6px}
-#dual-view .xc-state::before {content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-#dual-view .xc-state[data-state=done] {background:var(--xc-bg);color:var(--dull)}
-#dual-view .xc-state[data-state=paused],#dual-view #xc-pause[data-paused=true],#dual-view .xc-tabs button[data-paused=true] {color:var(--xc-amber);background:var(--xc-wait)}
-#dual-view .xc-tabs button[data-paused=true] span,#dual-view .xc-response[data-paused=true] strong {color:var(--xc-amber)}
-#dual-view .xc-tabs button[data-paused=true][aria-pressed=true] {border-color:var(--xc-amber)}
-#dual-view .xc-response strong {gap:4px}
-#dual-view .xc-shell :is(.xc-team,.xc-tabs) button b {flex-wrap:nowrap;justify-content:center;gap:3px}
-#dual-view .xc-shell :is(.xc-team,.xc-tabs) button b svg {width:14px;height:14px;stroke-width:2.5}
-#dual-view .xc-shell :is(.xc-team,.xc-tabs) button[aria-pressed=true]:not([data-paused=true]) {background:var(--xc-mint);border-color:var(--xc-green);color:var(--xc-green)}
-#dual-view .xc-shell :is(.xc-team,.xc-tabs) button[aria-pressed=true]:not([data-paused=true]) span {color:var(--xc-green)}
-#dual-view .xc-charge svg {color:var(--xc-green)}
-#dual-view .xc-end #xc-restart {background:white;color:var(--xc-green)}
+
 #reader #dual-view .duo-reflinks p {margin-top:10px}
 #reader #dual-view .duo-reflinks .gallery {display:block;max-width:740px;border-radius:14px;overflow:hidden}
 #reader #dual-view .duo-reflinks .gallery button {width:100%}
-@container xc (max-width:830px){
- #reader #dual-view .demo-disclosure {padding:0 10px 10px;font-size:13px}
-}
-@container xc (max-width:430px){
- #dual-view .xc-shell .xc-team button b {flex-wrap:wrap;gap:1px}
- #dual-view .xc-shell .xc-team button b svg {width:12px;height:12px}
- #dual-view .xc-team button {align-self:stretch}
- #dual-view .xc-group button {padding:5px 2px}
-}

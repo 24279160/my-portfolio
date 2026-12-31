@@ -5,7 +5,7 @@ from zipfile import ZipFile,ZIP_DEFLATED
 from lxml import html
 from urllib.parse import urlsplit
 root=Path(__file__).resolve().parent.parent
-out=Path(sys.argv[1] if len(sys.argv)>1 else 'Ren-V27.zip').resolve()
+out=Path(sys.argv[1] if len(sys.argv)>1 else 'Ren-V29.zip').resolve()
 with tempfile.TemporaryDirectory() as temp:
     tmp=Path(temp)
     for name in ['index.html','package.json','package-lock.json','vite.config.js','postcss.config.js']:
@@ -61,5 +61,5 @@ for(const page of Object.values(pages)) page.path=(page.path.slice(1,-1).replace
             if target in pages:count+=1
     with ZipFile(out,'w',ZIP_DEFLATED,compresslevel=6) as archive:
         for p in sorted(dist.rglob('*')):
-            if p.is_file():archive.write(p,'Ren-V27/'+p.relative_to(dist).as_posix())
+            if p.is_file():archive.write(p,'Ren-V29/'+p.relative_to(dist).as_posix())
     print('Verified',len(pages),'pages with',count,'local links.',out.name)

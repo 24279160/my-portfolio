@@ -58,9 +58,9 @@ def embed(node):
 reader=h.Element('div',id='read-only')
 top=h.Element('div',{'class':'index'})
 stamp=h.Element('strong')
-stamp.text='鄭人豪　／　完整作品集 V27'
+stamp.text='鄭人豪　／　完整作品集 V29'
 top.append(stamp)
-quick = ['/', '/1111/', '/actorcore/', *field_paths, '/workflow/', '/notes/']
+quick = ['/', '/xr/', '/1111/', '/actorcore/', *field_paths, '/workflow/', '/notes/']
 reading_order=quick+[p for p in paths if p not in quick]
 assert len(reading_order)==len(names) and set(reading_order)==set(names)
 labels['/']='作品集首頁'
@@ -71,7 +71,7 @@ reader.append(top)
 hint=h.Element('p',{'class':'sample-note'})
 hint.text='這裡是中文靜態閱讀版。下載後用 Chrome、Edge 或 Safari 開啟並允許 JavaScript，即可切換中英文、操作原型及試用排程工具。'
 reader.append(hint)
-# Share the six review links with the interactive viewer. Avoid a second,
+# Share the review links with the interactive viewer. Avoid a second,
 # potentially stale list of destinations in the non-JavaScript version.
 wrapper=parse_document(source.split('<script>',1)[0])
 changes=etree.SubElement(reader,'nav',{'class':'index','aria-label':'本次修改'})
@@ -84,7 +84,7 @@ for option in wrapper.xpath('//select[@id="changes"]/option[string-length(@value
         assert len(page.xpath('//main//*[@id=$id]',id=route.fragment))==1, (prefix,route)
     anchors.add((route.path,route.fragment))
     changes.append(link(option.text,route.fragment))
-assert len(anchors)==6
+assert len(anchors)==11
 def reader_id(path,fragment):
     return fragment if (path,fragment) in anchors else names[path]+'-'+fragment
 
@@ -121,8 +121,9 @@ for ordinal,path in enumerate(reading_order):
         e.clear()
         e.set('id','dual-view')
         e.set('class','sample-note')
-        e.text='以下為重新設計的訓練示意。教官可以切換觀察角度和虛擬角色的行為。當角色叫囂時，教官和學員能從兩個視角同時看見員警抬手喝止。'
-        etree.SubElement(e,'img',src='/images/xrchange.jpg',alt='教官與學員示意圖')
+        e.text='以下兩張靜態圖以本版 3D 模型繪製。第一張是教官視角，第二張是學員查驗證件的視角。下載網頁後用支援 WebGL 的瀏覽器開啟，點「情境一」讓兩名角色一起反應，或點特定角色的動作單獨操作。'
+        etree.SubElement(e,'img',src='/images/xr-v29-overview.png',alt='教官視角，雨夜街道演練')
+        etree.SubElement(e,'img',src='/images/xr-v29-detail.png',alt='學員視角，民眾出示證件')
     # Keep the same native SVG for the review fallback as the interactive site.
     stills=[]
     for node in main.xpath('.//svg[@role="img"][.//lineargradient or .//defs]'):
@@ -498,7 +499,7 @@ for(const [path,id] of Object.entries(data.images)){
 }''')
 data['images']=image_ids
 swap(packed,json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))
-source=re.sub(r'(<title>).*?(</title>)',r'\1鄭人豪｜完整作品集 V27\2',source,count=1)
+source=re.sub(r'(<title>).*?(</title>)',r'\1鄭人豪｜完整作品集 V29\2',source,count=1)
 final=parse_document(source)
 ids=final.xpath('//*[@id]/@id')
 assert len(ids)==len(set(ids)), [k for k in set(ids) if ids.count(k)>1]

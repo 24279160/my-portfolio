@@ -12,7 +12,7 @@ export default function Checkpoint({sim,view,trainee}){
   const orbit={yaw:-.31,alt:.455,dist:8.2}
   let engine
   function init(){
-   try{engine=mount(canvas,overlay)}catch{engine=null}
+   try{engine=mount(canvas,overlay,activate)}catch{engine=null}
    setLost(!engine);activate()
   }
   function update(now){
@@ -64,7 +64,10 @@ export default function Checkpoint({sim,view,trainee}){
  const free=view==='free'
  return <div ref={ref} tabIndex={free?0:undefined} role="img" aria-label={free?(en?'Drag to orbit, scroll to zoom':'拖曳旋轉，滾輪縮放'):(en?'3D training view':'3D 演練畫面')} style={{...layer,overflow:'hidden',cursor:free?'grab':undefined,touchAction:free?'none':'auto'}}>
  <canvas ref={scene} style={layer}/><canvas ref={hud} style={{...layer,pointerEvents:'none'}}/>
- {lost&&<div style={{...layer,display:'grid',placeItems:'center',color:'#fff',background:'#193044',padding:'15%'}}>{en?'Enable WebGL in your browser to view the 3D scene.':'請以支援 WebGL 的瀏覽器開啟這段 3D 演練。'}</div>}
+ {lost&&<div style={{...layer,background:'#152439'}}>
+  <img src={trainee?'/images/xr-v29-detail.png':'/images/xr-v29-overview.png'} alt={trainee?(en?'Identity check':'學員視角查驗證件'):(en?'Street exercise':'教官視角街道演練')} style={{...layer,objectFit:'contain'}}/>
+  <span style={{position:'absolute',bottom:4,left:6,right:6,fontSize:12,lineHeight:1.4,textAlign:'center',color:'white',background:'#101a29e8',padding:4}}>{en?'Still image · Enable WebGL for the interactive scene':'靜態示意圖。請使用支援 WebGL 的瀏覽器開啟互動演練。'}</span>
+ </div>}
  </div>
 }
 

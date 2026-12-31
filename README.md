@@ -1,8 +1,19 @@
-# 鄭人豪 · 產品規劃與專案管理作品集 V27
+# 鄭人豪 · 產品規劃與專案管理作品集 V29
 
 [中文版](https://ren-hao-portfolio.vercel.app/) · [English](https://ren-hao-portfolio.vercel.app/en/)
 
 首頁、五篇專案、筆記總覽、七篇筆記和 AI 協作各有中英文版，共 30 頁。原始截圖與外部資料保留來源語言。
+
+## V29 警政 XR 教官臺與角色重製
+
+V27 是正式站，V29 從 V28 離線預覽延續製作，未發布。開啟 Ren-V29.html 會進入 /xr/#dual-view。完整內容保留中英文 30 頁。沒有新增分析追蹤或連線要求。
+
+- 學員列整合目標員警、頭盔電量與四種模擬警具。低於 15% 提醒，展示設定為學員 D 剩餘 12%。關閉裝備狀態會隱藏設備列內的數值和通知，仍能切換目標。
+- 承接訓前的臨檢盤查與交通攔查設定，可選 1 至 3 名角色。教官觀察角度與目標員警各自選取。學員視角在查驗時靠近證件，手動縮放留在自由視角。車燈隨黃昏、夜晚或雨天開啟，沒有個別車燈和車門操作。
+- 點選欄首，所有未靜止角色同時執行各自在該階段的動作。直接點某一格的動作，只改變這名角色，並記住該階段選擇，主流程維持原階段。勾選靜止後，角色維持姿態。解除靜止後依最後整組指令繼續。直接指定新動作也可解除靜止。
+- 主流程共有初始接觸、情境一至五、狀況解除。切成腳本會從初始接觸播放，保留已選行為。中途可暫停、前往下一階段或切回手動接管。人物血量為展示值 70，未建立傷害規則。輔助圖層、角色設定、硬體連線和數值都為模擬，無真實設備輸入。
+- 頭部採四組原創 glTF 幾何，沿關節旋轉，附下顎、眨眼與眉部變形。四張虛構成年男子的 AI 合成材質收在 public/images/xr-skin.png。手部、服裝和身體採自製的關節骨架與幾何，未使用 ActorCore 人物檔或 Unity 執行環境。可用 node scripts/sculpt-heads.mjs 重建 src/xr-heads.gltf.js。訓中即時繪圖需要 WebGL 及 JavaScript。無法啟用時提供兩張靜態示意，由相同模型與光影程式另行繪製，略去部分招牌細字。
+- 互動測試涵蓋中英文元件、狀態、圖層、幾何和離線導覽。原生繪圖檢查與瀏覽器實際呈現會有差異，尚未實測真機載入、顯示與幀率。
 
 ## V27 審閱版
 
@@ -77,6 +88,9 @@ node scripts/test-work-sample.mjs
 node scripts/test-xr.mjs
 node scripts/test-scenario.mjs
 node scripts/test-engine.mjs
+node scripts/test-xr-stages.mjs
+node scripts/test-heads.mjs
+node scripts/test-xr-visuals.mjs
 node scripts/test-bus.mjs
 node scripts/test-store.mjs
 node scripts/test-search.mjs
@@ -88,10 +102,10 @@ npm run offline
 node scripts/job-preview.mjs
 python3 scripts/build-review.py
 node scripts/verify-review.cjs
-python3 scripts/portable.py Ren-V27.zip
+python3 scripts/portable.py Ren-V29.zip
 ```
 
-靜態網站在 dist，含中文及英文各十五條路徑。將 review.html 更名為 Ren-V27.html 即為完整離線版。預設開啟首頁，底部「本次修改」可直達兩案的取捨與驗證規劃、07 的訪談問法及 08 的排程示範。「返回」回到先前瀏覽位置。也可用 #job-tradeoff、#job-measure、#actor-tradeoff、#actor-measure、#neutral、#plan、#01 至 #05、#07、#08 等捷徑。Ren-V27-1111.html 可單獨閱讀求職 App 專案，其他專案連往現有正式網站。離線版測試未涵蓋真機觸控及外部連結的即時可用性。
+靜態網站在 dist，含中文及英文各十五條路徑。將 review.html 更名為 Ren-V29.html 即為完整離線版。預設開啟 XR 訓中雙視角，點底部「首頁」可回到完整作品集。「本次修改」可跳往 XR 案例各階段、兩案的取捨與驗證規劃、07 的訪談問法及 08 的排程示範。「返回」回到先前瀏覽位置。也可用 #job-tradeoff、#job-measure、#actor-tradeoff、#actor-measure、#neutral、#plan、#01 至 #05、#07、#08 等捷徑。Ren-V27-1111.html 可單獨閱讀求職 App 專案，其他專案連往現有正式網站。離線版測試未涵蓋真機觸控及外部連結的即時可用性。
 
 ## 部署
 
