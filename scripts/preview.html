@@ -1,31 +1,51 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>鄭人豪｜作品集桌機與手機預覽</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>鄭人豪｜完整作品集 V26</title>
 <style>
-*{box-sizing:border-box}body{background:#eef1f4;margin:0;font:14px "PingFang TC","Microsoft JhengHei",sans-serif;color:#202a39;height:100vh;height:100dvh;display:flex;flex-direction:column}header{padding:7px 15px;display:flex;align-items:center;gap:12px;background:#162134;color:#fff}b{font-size:14px;letter-spacing:.04em}
-nav{display:flex;gap:6px;margin-left:auto}button,select{font:inherit;min-height:40px;border:1px solid #526073;background:#1c2b40;color:#fff;border-radius:7px;cursor:pointer;padding:6px 12px}button:disabled{opacity:.55;cursor:default}button:hover,select:hover{background:#304159}button[aria-pressed=true]{background:#ffae72;color:#101d2c;border-color:#ffae72;font-weight:700}button:focus-visible,select:focus-visible{outline:3px solid #ffbb88}main{flex:1;min-height:0;display:flex;justify-content:center;overflow:hidden}iframe{display:block;border:none;height:100%;width:100%;max-width:100%;background:#fff;box-shadow:0 0 35px #21355425}#width{font:12px ui-monospace,monospace;min-width:57px;color:#e0e9f2}#openbar{position:fixed;bottom:10px;right:14px;opacity:.85;z-index:1;min-height:35px;font-size:12px}header[hidden]{display:none}
-@media(max-width:880px){header{gap:6px;padding:6px 8px}b{display:none}button,select{padding:5px 8px;font-size:13px}select{max-width:24vw}}
-@media(max-width:590px){nav,#width{display:none}#closebar{margin-left:auto}b{display:block;font-size:12px}header{min-height:48px}select{max-width:32vw}}
-@media(max-width:369px){b{display:none}}
-@media(max-width:1030px){#version,#width{display:none}header{gap:5px;padding:6px}header button{padding:5px 7px;font-size:12px}}@media(max-width:715px){header nav{display:none}}@media(max-width:380px){#gohome{display:none}}
-
-header{background:#fff;color:#141e2d;border-bottom:1px solid #d8dee5;gap:7px}
-header b{font-size:12px;color:#526075}
-header button,#openbar{background:white;color:#141e2d;border:1px solid #d8dee5;border-radius:9px;font-size:13px;font-weight:650;white-space:nowrap}
-header button:hover,#openbar:hover{color:#98430b;background:#fff2e8}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#eef1f4;color:#141e2d;font:14px "PingFang TC","Microsoft JhengHei",Arial,sans-serif}
+main{flex:1;min-height:0;display:flex;justify-content:center;overflow:hidden}
+iframe{display:block;border:none;height:100%;width:100%;max-width:100%;background:#fff;box-shadow:0 0 35px #21355425}
+#shortcuts,header,header nav{display:flex;align-items:center;justify-content:center;gap:8px}
+#shortcuts,header{flex:none;background:white;border-bottom:1px solid #d8dee5;padding:5px 10px}
+#shortcuts[hidden],header[hidden],button[hidden]{display:none}
+#shortcuts{border-top:1px solid #d8dee5;border-bottom:0;padding-bottom:max(5px,env(safe-area-inset-bottom))}
+#shortcuts button,header button{font:inherit;font-size:13px;font-weight:650;background:white;color:#141e2d;border:1px solid #d8dee5;border-radius:8px;min-height:36px;cursor:pointer;white-space:nowrap;padding:4px 12px}
+#shortcuts button:hover,header button:hover{color:#98430b;background:#fff2e8}
+#shortcuts button[aria-current=page]{background:#e9f5ef;border-color:#97c4b6;color:#11594e}
 header button[aria-pressed=true]{background:#fff2e8;color:#98430b;border-color:#f68d45}
-#openbar{box-shadow:0 1px 6px #141e2d14;bottom:max(8px,env(safe-area-inset-bottom));opacity:.9;color:#526075;font-size:12px;min-height:34px}
-#width{color:#526075}
-@media(max-width:920px){#version,#width{display:none}}
-@media(max-width:710px){header{flex-wrap:wrap}header nav{display:flex;order:3;width:100%;justify-content:center}header button{font-size:12px;padding:4px 7px}#closebar{margin-left:auto}#gohome{display:inline-block}}
-@media(max-width:360px){header nav{gap:3px}header button{padding-inline:4px;font-size:11px}}
-@media(max-width:500px){#openbar{position:static;flex:none;border-radius:0;min-height:27px;padding:4px;background:#f7f9fb;border:0;border-top:1px solid #e3e7eb;box-shadow:none;color:#45536a}}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible{outline:3px solid #a44305;outline-offset:1px}
+#version,#width,#shortcuts #openbar{font-size:12px;color:#526075}
+#width{font-family:ui-monospace,monospace;min-width:56px}
+@media(max-width:930px){#version,#width{display:none}}
+@media(max-width:715px){
+ header{flex-wrap:wrap;justify-content:space-between}
+ header nav{order:3;width:100%;justify-content:center}
+ #shortcuts,header,header nav{gap:5px}
+ #shortcuts,header{padding-inline:5px}
+ #shortcuts button,header button{font-size:12px;padding-inline:7px}
+}
+@media(max-width:380px){
+ #shortcuts,header nav{gap:3px}
+ #shortcuts button,#shortcuts #openbar,header button{font-size:11px;padding-inline:4px}
+}
+@media(max-width:340px){
+ #shortcuts button,#shortcuts #openbar{padding-inline:3px}
+}
 </style></head>
 <body>
-<header hidden><b id="version">完整作品集 V24</b><button id="gohome">作品集首頁</button><button id="back" disabled>← 返回</button>
+<header hidden><b id="version">完整作品集 V26</b><button id="back" disabled>← 返回</button>
 <nav aria-label="切換預覽寬度"><button data-width="100%" aria-pressed="true">全寬</button><button data-width="768px" aria-pressed="false">平板 768</button><button data-width="390px" aria-pressed="false">手機 390</button><button data-width="320px" aria-pressed="false">小螢幕 320</button></nav>
 <span id="width"></span><button id="closebar">隱藏工具列</button></header>
-<main><noscript>請以支援 JavaScript 的瀏覽器開啟這份本機預覽。</noscript></main><button id="openbar" hidden>預覽工具</button>
+<main><noscript>請以支援 JavaScript 的瀏覽器開啟這份本機預覽。</noscript></main>
+<div id="shortcuts" role="navigation" aria-label="預覽捷徑" hidden>
+ <button id="go-projects">文件範例</button>
+ <button id="go-workflow">AI 協作</button>
+ <button id="go-notes">全部筆記</button>
+ <button id="gohome">首頁</button>
+ <button id="openbar" hidden>預覽工具</button>
+</div>
 <script>
 const data=__PACKAGE__
 const one=q=>document.querySelector(q)
@@ -45,6 +65,9 @@ let frame,activePath='',size='100%'
 const stack=[]
 const archive=path=>path==='/notes/'||path==='/en/notes/'
 const filterHash=hash=>/^#(?:q|topic)=/.test(hash)?hash:''
+// An iframe using srcdoc has no route hash. Pass only supported sample
+// actions to WorkSample as data so React can initialise the correct tab.
+const sampleHash=route=>['/','/en/'].includes(route.pathname)&&/^#(?:pass-(?:demo|short|invite)|sample-doc-[0-5])$/.test(route.hash)?route.hash:''
 const savedFilters=new Map()
 function rememberFilter(pathname,hash){
  const filter=filterHash(hash)
@@ -54,18 +77,42 @@ function rememberFilter(pathname,hash){
 const base='https://portfolio.invalid'
 function localize(en){
  document.documentElement.lang=en?'en':'zh-Hant-TW'
- document.title=en?'Ren Hao Zheng | Portfolio V24':'鄭人豪｜完整作品集 V24'
- const labels={'#gohome':['作品集首頁','Portfolio'],'#version':['完整作品集 V24','Portfolio V24'],'#back':['← 返回','← Back'],'#closebar':['隱藏工具列','Hide bar'],'#openbar':['預覽工具','Preview']}
+ document.title=en?'Ren Hao Zheng | Portfolio V26':'鄭人豪｜完整作品集 V26'
+ one('#shortcuts').setAttribute('aria-label',en?'Preview shortcuts':'預覽捷徑')
+ const labels={'#go-projects':['文件範例','Samples'],'#go-workflow':['AI 協作','AI workflow'],'#go-notes':['全部筆記','All notes'],'#gohome':['首頁','Home'],'#version':['完整作品集 V26','Portfolio V26'],'#back':['← 返回','← Back'],'#closebar':['隱藏工具列','Hide bar'],'#openbar':['預覽工具','Tools']}
  for(const [key,pair] of Object.entries(labels))if(one(key))one(key).textContent=pair[+en]
  one('nav').setAttribute('aria-label',en?'Preview width':'切換預覽寬度')
  document.querySelectorAll('button[data-width]').forEach((b,i)=>b.textContent=(en?['Full','Tablet 768','Phone 390','Small 320']:['全寬','平板 768','手機 390','小螢幕 320'])[i])
+}
+const shortcuts={'#go-projects':'/#projects','#go-workflow':'/workflow/','#go-notes':'/notes/','#gohome':'/'}
+function showRoute(route){
+ const page=new URL(route,base)
+ const {pathname}=page
+ const en=pathname.startsWith('/en/')
+ localize(en)
+ for(const [key,target] of Object.entries(shortcuts)){
+  const view=page.hash==='#projects'||sampleHash(page)?'/#projects':en?pathname.slice(3):pathname
+  one(key).setAttribute('aria-current',view===target?'page':'false')
+ }
 }
 function titleWidth(){if(frame)one('#width').textContent=frame.clientWidth+' px'}
 function jump(id,y){
  const doc=frame.contentDocument
  if(!doc)return
+ // Hidden WebKit previews can leave the sticky header at the old scroll
+ // offset. Recalculate its layout without disturbing the live React state.
+ if(doc.hidden){
+  const header=doc.querySelector('#landing .head')
+  if(header)setTimeout(()=>{
+   if(!header.isConnected||!doc.hidden||Math.abs(header.getBoundingClientRect().top)<2)return
+   const position=header.style.position
+   header.style.position='static'
+   void header.offsetTop
+   header.style.position=position
+  },75)
+ }
  if(typeof y==='number'){frame.contentWindow.scrollTo(0,y);return}
- const target=doc.getElementById(id)
+ const target=doc.getElementById(/^pass-(?:invite|short)$/.test(id)?'pass-demo':id)
  if(target){target.scrollIntoView({block:'start'});if(!target.hasAttribute('tabindex'))target.tabIndex=-1;target.focus({preventScroll:true})}
  else frame.contentWindow.scrollTo(0,0)
 }
@@ -81,12 +128,13 @@ function navigate(path,isBack=false,y){
  if(!isBack&&frame&&activePath!==path)stack.push({path:activePath,y:frame.contentWindow.scrollY})
  one('#back').disabled=!stack.length
 
- localize(next.pathname.startsWith('/en/'))
+ showRoute(path)
 
 
  activePath=path
  if(frame&&current.pathname===next.pathname&&current.search===next.search&&
-    !(archive(next.pathname)&&filterHash(current.hash)!==filterHash(next.hash))){
+    !(archive(next.pathname)&&filterHash(current.hash)!==filterHash(next.hash))&&
+    (!sampleHash(next)||sampleHash(current)===sampleHash(next)&&isBack)){
   jump(filterHash(next.hash)?'':next.hash.slice(1),y);return
  }
  const target=document.createElement('iframe')
@@ -95,12 +143,20 @@ function navigate(path,isBack=false,y){
  const ref=next.searchParams.get('from')
  const from=ref==='delivery'||ref==='en'?ref:''
  // srcdoc has no real route. Pass the filter as a data attribute for hydration.
- const attributes='data-from="'+from+'" '+(archive(next.pathname)?
+ const attributes='data-from="'+from+'" '+(sampleHash(next)?'data-sample-hash="'+sampleHash(next)+'" ':'')+(archive(next.pathname)?
    'data-note-hash="'+filterHash(next.hash).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')+'" ':'')
  const raw=imagePaths(data.pages[next.pathname]).replace('data-page=',()=>attributes+'data-page=')
  target.onload=()=>{
   if(frame!==target)return
   const doc=target.contentDocument
+  // Some previewers snapshot a hidden WebView. In that state WebKit
+  // freezes entrance animations before the first heading is visible.
+  if(doc.hidden){
+   const readable=doc.createElement('style')
+   readable.textContent='#landing .frame>.heading,#landing .ai10-work>:is(h2,p,.lab-box){opacity:1!important;translate:none!important}'
+   doc.head.append(readable)
+   doc.addEventListener('visibilitychange',()=>readable.remove(),{once:true})
+  }
   doc.addEventListener('portfolio-filter',e=>{
    if(target!==frame)return
    const {pathname}=new URL(activePath,base)
@@ -111,7 +167,7 @@ function navigate(path,isBack=false,y){
    const route=new URL(e.detail.route,base)
    activePath=archive(route.pathname)?
     rememberFilter(route.pathname,doc.getElementById('root')?.dataset.noteHash||filterHash(route.hash)):e.detail.route
-   localize(e.detail.en)
+   showRoute(activePath)
    target.title=e.detail.en?'Ren Hao Zheng | Interactive portfolio':'鄭人豪作品集互動預覽'
 
 
@@ -128,7 +184,10 @@ function navigate(path,isBack=false,y){
    }
   })
   titleWidth()
-  requestAnimationFrame(()=>{if(target===frame)jump(filterHash(next.hash)?'':next.hash.slice(1),y)})
+  // srcdoc is already parsed on load. Background browser tabs may defer RAF.
+  const settle=()=>{if(target===frame&&activePath===path)jump(filterHash(next.hash)?'':next.hash.slice(1),y)}
+  settle()
+  if(next.hash||typeof y==='number')requestAnimationFrame(settle)
  }
  const script='<script type="module">'+bundle.replace(/<\/script/gi,'<\\/script')+'<\/script>'
  target.srcdoc=raw.replace('</body>',()=>script+'</body>')
@@ -137,7 +196,9 @@ function navigate(path,isBack=false,y){
  titleWidth()
 }
 one('#back').onclick=()=>{const old=stack.pop();if(old)navigate(old.path,true,old.y)}
-one('#gohome').onclick=()=>navigate(activePath.startsWith('/en/')?'/en/':'/')
+for(const [key,target] of Object.entries(shortcuts)){
+ one(key).onclick=()=>navigate((activePath.startsWith('/en/')?'/en':'')+target)
+}
 for(const b of document.querySelectorAll('button[data-width]'))b.onclick=()=>{
  size=b.dataset.width
  frame.style.width=size
@@ -147,9 +208,17 @@ for(const b of document.querySelectorAll('button[data-width]'))b.onclick=()=>{
 one('#closebar').onclick=()=>{one('header').hidden=true;one('#openbar').hidden=false;one('#openbar').focus()}
 one('#openbar').onclick=()=>{one('header').hidden=false;one('#openbar').hidden=true;one('#closebar').focus()}
 window.addEventListener('resize',titleWidth)
-const entry=window.location?.hash?.slice(1)||''
-const requested=entry.startsWith('/')&&Object.hasOwn(data.pages,entry.split(/[?#]/)[0])?entry:entry==='methods'?'/#methods':'/'
-navigate(requested)
+function initialRoute(entry){
+ if(!entry||entry==='projects')return '/#projects'
+ const routes={'01':'/notes/prd/','02':'/notes/wire-stunts/','03':'/notes/summer/','04':'/notes/campaign/','05':'/notes/ai/','07':'/notes/interviews/','08':'/notes/schedule/',methods:'/#methods',notes:'/notes/',workflow:'/workflow/',home:'/'}
+ if(Object.hasOwn(routes,entry))return routes[entry]
+ if(sampleHash({pathname:'/',hash:'#'+entry}))return '/#'+entry
+ return entry.startsWith('/')&&Object.hasOwn(data.pages,entry.split(/[?#]/)[0])?entry:'/'
+}
+const navigateHash=()=>navigate(initialRoute(window.location?.hash?.slice(1)||''))
+window.addEventListener('hashchange',navigateHash)
+navigateHash()
+one('#shortcuts').hidden=false
 one('header').hidden=true
 one('#openbar').hidden=false
 </script></body></html>

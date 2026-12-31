@@ -6,9 +6,10 @@ import {useReadingMotion} from './reading-motion.js'
 import { useEffect, useRef, useState, useLayoutEffect } from 'react'
 import {LanguageContext} from './language.js'
 import {pages,basePage,localeKey} from './pages.js'
-import {AiNote,SummerNote,CampaignNote,WireNote,PrdNote,NoteArchive} from './WorkNotes.jsx'
+import {AiNote,SummerNote,CampaignNote,WireNote,PrdNote,InterviewNote,ScheduleNote,NoteArchive} from './WorkNotes.jsx'
 import archiveStyles from './styles/archive.css?inline'
 import newNotesStyles from './styles/new-notes.css?inline'
+import fieldStyles from './styles/field.css?inline'
 import notesStyles from './styles/notes.css?inline'
 import Workflow from './Workflow.jsx'
 import v8 from './styles/v8.css?inline'
@@ -28,8 +29,8 @@ import xr from './styles/xr.css?inline'
 import job from './styles/job.css?inline'
 import extra from './styles/extra.css?inline'
 
-const views={home:Home,notes:NoteArchive,ai:AiNote,wire:WireNote,prd:PrdNote,summer:SummerNote,campaign:CampaignNote,workflow:Workflow,actor:ActorCore,store:ContentStore,xr:PoliceXR,job:Job,bus:BusPlus}
-const styles={home,notes:home,ai:home,wire:home,prd:home,summer:home,campaign:home,workflow:home,en:home,actor,store,xr,job,bus:store}
+const views={home:Home,interviews:InterviewNote,schedule:ScheduleNote,notes:NoteArchive,ai:AiNote,wire:WireNote,prd:PrdNote,summer:SummerNote,campaign:CampaignNote,workflow:Workflow,actor:ActorCore,store:ContentStore,xr:PoliceXR,job:Job,bus:BusPlus}
+const styles={home,interviews:home,schedule:home,notes:home,ai:home,wire:home,prd:home,summer:home,campaign:home,workflow:home,en:home,actor,store,xr,job,bus:store}
 export default function App({page:initial}) {
  const page=basePage(initial)
  useReadingMotion(page)
@@ -38,11 +39,11 @@ export default function App({page:initial}) {
  const pending=useRef(null)
  const alternate=pages[localeKey(page,!en)].path
  const Component=views[page]
- const isCase=!['home','ai','workflow','summer','campaign','notes','wire','prd'].includes(page)
+ const isCase=!['home','ai','workflow','summer','campaign','notes','wire','prd','interviews','schedule'].includes(page)
  function toggle(event){
    if (event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return
    event.preventDefault()
-   const blocks=[...document.querySelectorAll('main section[id],main article[id],#contact,#interactive,#interactive2,.xr-interactive,.bus-lab,.offer-figure')]
+   const blocks=[...document.querySelectorAll('main section[id],main article[id],main [data-figure],#contact,#interactive,#interactive2,.xr-interactive,.bus-lab,.offer-figure')]
    const anchor=document.querySelector('main .lab-box')
    const inLab=anchor && anchor.getBoundingClientRect().top<=135 && anchor.getBoundingClientRect().bottom>165
    const block=inLab?anchor:(blocks.filter(x=>x.getBoundingClientRect().top<=155 && x.getBoundingClientRect().bottom>85).at(-1) || blocks.find(x=>x.getBoundingClientRect().top>0 && x.getBoundingClientRect().top<240))
@@ -93,7 +94,7 @@ export default function App({page:initial}) {
    return ()=>{current?.link.removeAttribute("aria-current");cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule)}
  },[isCase,en])
  return <LanguageContext.Provider value={{en,alternate,toggle}}>
-   <style>{styles[page]+(isCase?reader:'')+extra+(page==='bus'?busStyles:'')+intro+v8+motionStyles+shared+notesStyles+archiveStyles+newNotesStyles}</style>
+   <style>{styles[page]+(isCase?reader:'')+extra+(page==='bus'?busStyles:'')+intro+v8+motionStyles+shared+notesStyles+archiveStyles+newNotesStyles+fieldStyles}</style>
    <a className="skip" href={isCase?'#overview':'#intro'}>{en?'Skip to content':'跳至主要內容'}</a>
    <i aria-hidden="true" className="read-progress"/>
    <Component/>

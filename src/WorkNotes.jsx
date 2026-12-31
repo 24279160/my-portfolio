@@ -3,6 +3,7 @@ import {useEnglish} from './language.js'
 import {Header,Footer} from './SiteFrame.jsx'
 import {ArrowUpRight, ArrowLeft, ArrowRight, Search, X} from 'lucide-react'
 import {notes,noteTopics,topicLabel,matchNote} from './noteCatalog.js'
+import {FieldFigure} from './FieldFigure.jsx'
 import {ArticleFigure} from './NewNotes.jsx'
 
 function Headline({title}){
@@ -154,7 +155,8 @@ function ArticleText({note,en}){
    const last=paragraphs.length-1
    return <section key={anchor} id={anchor}>
     <h2>{heading}</h2>
-    {paragraphs.map((p,n)=><Paragraph key={n} text={p}
+    {paragraphs.map((p,n)=>p.startsWith('@')?
+     <FieldFigure key={p} id={p.slice(1)} en={en}/>:<Paragraph key={n} text={p}
      id={note.id==='prd'&&anchor==='acceptance'&&n===last?'review':undefined}/>)}
     <ArticleFigure article={note.id} anchor={anchor}/>
    </section>
@@ -167,6 +169,8 @@ function ArticleText({note,en}){
   </aside>
  </>
 }
+export function InterviewNote(){return <Story id="interviews"/>}
+export function ScheduleNote(){return <Story id="schedule"/>}
 export function WireNote(){return <Story id="wire"/>}
 export function PrdNote(){return <Story id="prd"/>}
 export function SummerNote(){return <Story id="summer"/>}

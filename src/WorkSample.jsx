@@ -29,17 +29,29 @@ export default function WorkSample({demo,onDemo}={}){
  const [idx,select]=useState(0)
  const [task,setTask]=useState(2)
  useImperativeHandle(demo,()=>()=>select(2),[])
- useEffect(()=>{
-  function follow(){if(window.location?.hash==='#pass-demo')select(2)}
-  if(typeof window==='undefined'||!window.addEventListener)return
-  follow()
-  window.addEventListener('hashchange',follow)
-  return ()=>window.removeEventListener('hashchange',follow)
- },[])
  const [value,setValue]=useState('')
  const [out,setOut]=useState(null)
  const [joined,setJoined]=useState(false)
  const [timeout,delay]=useState(false)
+ useEffect(()=>{
+  if(typeof window==='undefined'||!window.addEventListener)return
+  function follow(){
+   const root=window.document?.getElementById('root')
+   const hash=root?.dataset.sampleHash||window.location?.hash||''
+   const tab=hash.match(/^#sample-doc-([0-5])$/)
+   const preset={'#pass-short':'A-9','#pass-invite':'DEMO-INVITE'}[hash]
+   if(!tab&&!preset&&hash!=='#pass-demo')return
+   select(tab?Number(tab[1]):2)
+   if(preset){setValue(preset);setOut(null);setJoined(false);delay(false)}
+   if(tab||preset){
+    const tabs=window.document?.getElementById('pass-demo')
+    tabs?.scrollIntoView({block:'start',behavior:'instant'})
+   }
+  }
+  follow()
+  window.addEventListener('hashchange',follow)
+  return ()=>window.removeEventListener('hashchange',follow)
+ },[])
  const labels=en?['PRD','User flow','Prototype','Project plan','API spec','QA tests']:['需求規格','操作流程','互動原型','專案管理','API 規格','QA 驗收']
  const titles=en?['Who can join an event?','Two entry points, one confirmation','Try the registration flow','Parallel builds and a review window','How the app handles each response','Can a rejected applicant join an open event?']:['先釐清誰能報名、何時能送出','掃碼和手動輸入，在哪一步會合？','用不同通行碼試跑報名流程','兩個平台同步開發，預留送審時間','對照通行碼、回傳狀態與畫面提示','未受邀後，能否改用一般場次的通行碼？']
  const notes=en?[
@@ -84,10 +96,10 @@ export default function WorkSample({demo,onDemo}={}){
     <h2>{t('文件範例','Document samples')}<span>.</span></h2>
    </div>
    <div className="sample-head">
-    <div>
+    <div className="sample-context">
     <p className="sample-meta"><b>{t('個人模擬案例','Independent exercise')}</b>2026.12</p>
     <h3>{t('從 PRD 到驗收，我怎麼規劃一項功能','How I document a feature from planning to sign-off')}</h3>
-    <p>{t('以求職 App 的「活動通行碼」為例，我把現場報名的需求整理成設計、工程和 QA 都能對照的文件與原型。','I use event registration in a job search app to show how I document a feature for designers, engineers and QA.')}</p>
+    <p>{t('以求職 App 的「活動通行碼」為例，從掃碼、確認到報名成功，我把每一步的操作與例外情況整理成設計、工程和 QA 都能對照的文件。','I use event registration in a job search app to show how I document a feature for designers, engineers and QA.')}</p>
     <ul>
       <li><strong>{t('需求規格','Requirements')}</strong>{t('在 PRD 定義報名資格、開發範圍與驗收條件。','Define eligibility, scope and acceptance criteria in the PRD.')}</li>
       <li><strong>{t('流程與原型','Flow and prototype')}</strong>{t('畫出掃碼與手動輸入的路徑，用原型驗證失敗後能否重試。','Map scanning and manual entry, then check retries in the prototype.')}</li>
@@ -95,10 +107,13 @@ export default function WorkSample({demo,onDemo}={}){
       <li><strong>{t('開發與驗收','Implementation and QA')}</strong>{t('把 API 回傳結果對應到畫面提示，寫成可重複執行的測試步驟。','Match API responses to on-screen messages and write repeatable tests.')}</li>
     </ul></div>
     <div className="sample-shortcuts">
+     <div className="sample-caption">{t('「活動通行碼」製作過程','Making the event pass demo')}</div>
+     <a className="sample-ai" href={en?'/en/workflow/':'/workflow/'} aria-label={t('看我如何用 AI 寫 PRD、做原型，以活動通行碼為例','How I use AI for PRDs and prototypes in the event pass demo')}>{t('看我如何用 AI 寫 PRD、做原型','How I use AI for PRDs and prototypes')} <span aria-hidden="true">→</span></a>
      <a href="#pass-demo" onClick={onDemo}>{t('試用活動通行碼','Try an event code')} <span aria-hidden="true">↓</span></a>
      <a href={files} target="_blank" rel="noreferrer">{t('查看全部文件','All files in Chinese')} <ArrowUpRight size={18}/></a>
     </div>
    </div>
+   <div className="sample-targets" aria-hidden="true"><span id="pass-invite"/><span id="pass-short"/></div>
    <div id="pass-demo" tabIndex="-1" className="sample-tabs" role="group" aria-label={t('切換文件範例','Choose a work sample')}>
     {labels.map((label,i)=>{const Icon=icons[i];return <button key={i} id={'sample-doc-'+i} type="button" aria-pressed={idx===i} onClick={()=>select(i)} aria-controls="work-example"><Icon aria-hidden="true" size={21}/>{label}</button>})}
    </div>

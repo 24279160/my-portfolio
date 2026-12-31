@@ -55,3 +55,56 @@
  #landing.ai10 #revisions .ai10-options button:nth-child(n+4){grid-column:span 3;border-top:1px solid #e1e6eb}
  #landing.ai10 #revisions .ai10-options button:nth-child(4){border-left:0}
 }
+
+/* V26. Shared example, disclosure panels and estimate. */
+#landing.ai10 .workflow-head,#landing.ai10 .pass-study{width:min(850px,89%)}
+#landing.ai10 .workflow-head{padding-block:clamp(20px,2.6vw,40px) clamp(18px,2.3vw,34px);display:block}
+#landing.ai10 main .workflow-head h1{margin:10px 0 20px;font-size:clamp(32px,3.7vw,50px);line-height:1.28}
+#landing.ai10[lang=zh-Hant] .workflow-head h1 .ai-title-part{display:block}
+#landing.ai10 .workflow-head .over{margin-top:10px}
+#landing.ai10 .workflow-head p{color:#435168;font-size:clamp(16px,1.3vw,18px);line-height:1.8}
+#landing.ai10 .workflow-head .wn-summary{color:#105f52;font-size:clamp(17px,1.5vw,20px);line-height:1.7}
+#landing.ai10 .back-samples,#landing.ai10 .pass-study a{color:#0d6052;align-items:center;gap:9px;min-height:44px;font-size:16px;font-weight:700;display:inline-flex}
+#landing.ai10 .back-samples:hover,#landing.ai10 .pass-study a:hover{text-underline-offset:4px;text-decoration:underline}
+#landing.ai10 .pass-study{line-break:strict;padding-top:clamp(26px,3vw,44px)}
+#landing.ai10 .pass-study h2{margin:8px 0 12px;font-size:clamp(22px,2.25vw,32px)}
+#landing.ai10 .pass-stages{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:22px;display:grid}
+#landing.ai10 .pass-stages button{cursor:pointer;color:var(--ink2);border:0;border-bottom:2px solid var(--line);min-height:54px;font:inherit;background:#fff;justify-content:center;align-items:center;gap:9px;font-size:17px;font-weight:700;display:flex}
+#landing.ai10 .pass-stages button:hover{color:var(--rust)}
+#landing.ai10 .pass-stages button[aria-selected=true]{color:var(--rust);border-bottom-color:var(--orange);background:#fff2e6;border-radius:10px 10px 0 0}
+#landing.ai10 .pass-stage{background:#f5f7f9;border-radius:0 0 16px 16px;padding:22px 25px 13px}
+#landing.ai10 .pass-stage dl{margin:0;font-size:16px;line-height:1.75}
+#landing.ai10 .pass-stage dl>div{grid-template-columns:170px minmax(0,1fr);gap:20px;margin-bottom:13px;display:grid}
+#landing.ai10 .pass-stage dl>div+div{border-top:1px solid var(--line);padding-top:13px}
+#landing.ai10 .pass-stage dt{color:#0d6052;font-weight:700}
+#landing.ai10 .pass-stage dd{color:var(--ink);font-size:16px;line-height:1.75}
+#landing.ai10 .pass-stage a{color:var(--rust)}
+#landing.ai10 .ai-fold{border:1px solid #c6dad5;border-radius:16px;margin:22px 0 0;scroll-margin-top:90px}
+#landing.ai10 .ai-fold summary{color:#0c594e;cursor:pointer;border-radius:15px;justify-content:space-between;align-items:center;gap:12px;padding:19px 22px;font-size:18px;font-weight:700;line-height:1.6;list-style:none;display:flex}
+#landing.ai10 .ai-fold summary:hover{background:#f7faf9}
+#landing.ai10 .ai-fold summary::-webkit-details-marker{display:none}
+#landing.ai10 .ai-fold summary small{color:#556775;margin-top:3px;font-size:14px;font-weight:500;line-height:1.65;display:block}
+#landing.ai10 .ai-fold summary svg{flex:none}
+#landing.ai10 .ai-fold[open] summary svg{transform:rotate(180deg)}
+#landing.ai10 .ai-fold>p,#landing.ai10 .ai-fold>a{margin:0 22px 17px;font-size:16px}
+#landing.ai10 .ai-fold ol{margin:0 22px;padding:0;list-style:none}
+#landing.ai10 .ai-fold li{border-top:1px solid var(--line);grid-template-columns:auto 1fr;align-items:baseline;gap:16px;padding-block:18px;display:grid}
+#landing.ai10 .ai-fold li>span{font:700 14px var(--en);color:#0c5f52}
+#landing.ai10 .ai-fold li b{color:var(--ink);font-size:17px}
+#landing.ai10 .ai-fold li p{margin-top:5px;font-size:16px;line-height:1.7}
+#landing.ai10 .ai-fold p.change-note{color:#15584d;background:#edf7f3;border-radius:9px;margin-top:11px;padding:10px 14px;font-size:15px;display:block}
+#landing.ai10 .ai-fold .lab-box{border:0;border-radius:0 0 16px 16px;margin:0}
+#landing.ai10 .time-estimate{border-block:1px solid var(--line);grid-template-columns:auto 1fr;align-items:center;gap:26px;margin-top:30px;padding:25px 0;display:grid}
+#landing.ai10 .time-estimate b{color:#0c5f52;letter-spacing:-.03em;font-size:clamp(24px,2.4vw,35px)}
+#landing.ai10 .time-estimate p{font-size:16px}
+@media(max-width:730px){
+ #landing.ai10 .workflow-head{padding-block:12px 21px}
+ #landing.ai10 main .workflow-head h1{margin:10px 0 16px;font-size:clamp(23px,6.8vw,34px)}
+ #landing.ai10 .pass-stages button{flex-direction:column;gap:4px;padding:9px 0;font-size:14px;line-height:1.4}
+ #landing.ai10 .pass-stage{padding:18px 15px 10px}
+ #landing.ai10 .pass-stage dl>div,#landing.ai10 .time-estimate{grid-template-columns:1fr;gap:5px}
+ #landing.ai10 .ai-fold summary{padding:16px;font-size:16px}
+ #landing.ai10 .ai-fold ol,#landing.ai10 .ai-fold>p,#landing.ai10 .ai-fold>a{margin-inline:16px}
+ #landing.ai10 .ai-fold li{gap:9px}
+ #landing.ai10 .ai-fold li>span{font-size:13px}}
+#landing.ai10 #review{scroll-margin-top:90px}

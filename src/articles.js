@@ -1,343 +1,521 @@
-// Lead paragraphs come first. Subsequent groups pair a heading with its paragraphs.
+import {fieldArticles} from './fieldArticles.js'
+
+// Each language opens with an introduction, followed by sections in TOC order.
 export const articles = {
+  ...fieldArticles,
   prd: {
-    title: ["從需求到驗收，我怎麼決定 PRD 要寫多細","How I decide how much detail a PRD needs"],
-    summary: ["方向還在談，我先寫清楚要改善什麼。準備開發時，我會補到沒參加會議的人也能判斷怎樣才算做對。","Early on, I spell out what we want to improve. By the time we start building, someone who missed the meeting should be able to tell whether we got it right."],
-    toc: [["scope","範圍與目標","Scope"],["handoff","釐清規則","Rules"],["acceptance","驗收條件","Acceptance"]],
-    reading: [["https://subscribe.soking.cc/posts/soking-prd","Soking｜產品需求文件該寫到什麼程度","Soking on how much detail a PRD needs"],["https://subscribe.soking.cc/posts/soking-prd-2","Soking｜PRD 的閱讀體驗","Soking on making PRDs easier to read"]],
-    content: [
+    "title": [
+      "從需求到驗收，我怎麼決定 PRD 要寫多細",
+      "How I decide how much detail a PRD needs"
+    ],
+    "summary": [
+      "需求還在討論時，我先寫清楚要改善什麼。到了驗收，連按下「返回」後該保留哪筆資料，都要有答案。",
+      "Early in a project, I write down what needs to improve. By the time we test, the spec should tell us exactly which data to keep when someone taps Back."
+    ],
+    "toc": [
+      [
+        "scope",
+        "範圍與目標",
+        "Scope"
+      ],
+      [
+        "handoff",
+        "釐清規則",
+        "Rules"
+      ],
+      [
+        "acceptance",
+        "驗收條件",
+        "Acceptance"
+      ]
+    ],
+    "reading": [
+      [
+        "https://subscribe.soking.cc/posts/soking-prd",
+        "Soking｜產品需求文件該寫到什麼程度",
+        "Soking on how much detail a PRD needs"
+      ],
+      [
+        "https://subscribe.soking.cc/posts/soking-prd-2",
+        "Soking｜PRD 的閱讀體驗",
+        "Soking on making PRDs easier to read"
+      ]
+    ],
+    "content": [
       [
         [
-          "寫產品需求文件（PRD）最讓我傷腦筋的地方，是有些事情寫得太早，會讓人以為已經決定了。有些事情留到開發才問，卻可能讓整個團隊重做一次。",
-          "碰到還沒談定的需求，我會先想，**假如明天改了主意，誰手上的工作得跟著重做？**",
-          "如果改一條規則，連負責接手的部門都會換，我會優先找兩邊談清楚。至於同一個目的可以用哪幾種介面達成，我希望設計和工程看過問題後，還有空間提出比我想得更好的做法。",
+          "寫產品需求文件（PRD）時，我常用一個問題決定哪些細節要早點談。**這件事晚一週才決定，誰得重做手上的工作？**",
+          "以選擇清單來說，選項旁邊的勾號放左邊還是右邊，可以等設計稿出來再看。但勾選的當下就要儲存，還是等使用者按下確認才儲存，會影響工程怎麼處理資料，也會改變測試的做法。這件事就值得先談。"
         ],
         [
-          "第一頁先交代問題、目標和這次要做的範圍",
-          "Soking 在談 PRD 的文章裡提到，這份文件也要寫給自己看。這點我很有感。同一個需求跟三個部門談過，大家都加了一點東西，我得有個地方可以回頭確認，現在打算做的事還能不能解決當初的問題。",
-          "**誰正為現有做法付出代價？** 我先寫對方原本怎麼完成工作，在哪裡得多等、重做，或仰賴別人幫忙。接著註明哪些是我觀察到的，哪些原因還在猜。這會影響我該提開發需求，還是先約人了解現場。",
-          "**做完以後，怎麼知道有改善？** 假如目標是讓人能自己辦完，我會先看每一百個開始辦理的人，有幾個能獨立完成。改完再用同樣的方式看一次。即使功能都通過驗收，能自己辦完的比例也可能沒變。",
-          "**這一版先做到哪裡？** 我會沿著使用者完成任務的順序看一次。少了某一段，事情就辦不完，這段得留。如果原本就辦得到，只是多花一點時間，我會估算有多少人受影響、每次多花多久，再決定這一版要不要一起改。",
+          "先寫清楚，使用者在哪一步做了重複的事",
+          "Soking 在談 PRD 的文章裡提醒，寫文件的人自己也是讀者。這點對我很實用。幾輪討論下來，每個部門都有想加的功能。回頭讀第一段，我希望還能說清楚，原來是哪一步讓使用者感到麻煩。",
+          "我在 1111 人力銀行負責求職 App 的 AI 履歷健檢流程和規格。這個功能會根據求職者想應徵的工作，提供修改履歷的建議。當時從履歷列表點進健檢，明明已經選好一份履歷，進入下一步卻得再選一次。",
+          "我提出直接帶入剛才點的履歷，在視窗內顯示名稱。至於要拿哪份工作來比對，同一份履歷可能有好幾個用途，還是得讓求職者自己決定。因此我也規劃了從「我的收藏」選擇職缺的方式，省去重新搜尋的步驟。",
+          "**兩個看起來很像的選擇，一個可以省，一個得留。** 我的判斷依據是，上一步的操作已經告訴我們什麼？還有哪些事只有使用者知道？"
         ],
         [
-          "哪裡容易搞混，決定我要補哪一張圖",
-          "我有設計背景，遇到新需求很容易先想到畫面。後來整理自己的工單寫法，我開始刻意把畫面往後放。先用幾行字寫出誰可以做這件事、需要具備什麼條件、做完改變了什麼，還有下一個接手的人會看到什麼。",
-          "有一次，產品上線後的實際運作跟原先的規格有落差。回頭看，碰到自己不熟的部分，我沒主動把風險找出來。現在我會請實際接手的人走一次流程，特別問他「什麼情況下，你會把這件事退回去？」",
-          "搞不清楚哪一步換誰接手，我就畫流程圖。大家對一筆資料何時生效有不同理解，我會列出它變更前後的狀態。規則已經談妥，只剩操作起來順不順，我才會做一個能實際試用的原型。",
+          "「選了職缺」是勾選，還是已經確認？",
+          "Soking 另一篇談文件閱讀體驗的文章，提到同一件事換了幾個動詞，讀者就得猜它們各自代表什麼。整理規格時，我也會反過來檢查，有沒有把兩個不同的動作用同一個詞帶過。",
+          "拿收藏清單來說，求職者原本選好「產品經理」，又進去勾了「專案經理」。寫到「使用者選擇新職缺後，更新健檢目標」，還有一個問題沒回答。他現在直接按返回，原來的職缺還在嗎？",
+          "這時我會把「選擇」拆成「暫選」和「確認」。勾選只改變清單裡的暫選項目，按下「選擇職缺」才更換健檢目標。確認前返回，原來的目標就留著。",
+          "要說明從哪個入口進來、取消後回到哪裡，我會畫流程圖。要釐清資料何時更新，我把操作前後的值並排列出來。至於求職者能不能看懂自己還差一步才完成改選，就要放進原型，觀察他勾選後接著做什麼。"
         ],
         [
-          "驗收時，我會找一個「看起來成功」的錯誤",
-          "有些錯誤，光看畫面根本看不出來。我會多查一步，看看下一個接手的人或系統，實際收到了什麼。",
-          "我在 1111 人力銀行負責求職 App 的 AI 履歷健檢流程優化與規格撰寫。這個功能會拿求職者選定的職缺和履歷做比對。假如他試選另一份工作，最後取消改選，健檢就得沿用原本的職缺。",
-          "這裡我會寫兩個驗收條件。畫面仍顯示原本的職缺，啟動健檢時，實際送給 AI 的也得是那一份。只驗第一項，畫面完全正確，求職者還是可能收到針對另一份工作的修改建議。",
-          "最後，我會請沒參加討論的同事照著文件說說看，哪些情況可以交付、哪些要退回、還有哪些得找人確認。如果我們的答案不同，我會先看看是文件漏寫，還是那件事其實沒有談妥。**漏寫的，我來補。還沒談妥的，我會找有權決定的人確認，再把結論和理由記下來。**",
-        ],
+          "驗收時，除了看畫面，還要核對送出的資料",
+          "下面的示範只改變最後一個動作。先按「返回」，再試一次「選擇職缺」。兩次都勾了專案經理，第一次啟動健檢應該沿用產品經理，第二次才改成專案經理。",
+          "我會分開核對兩件事。視窗裡顯示哪份職缺？啟動健檢時，系統實際送出哪份職缺？畫面可能已經恢復成產品經理，送出的資料卻還留著專案經理。求職者收到建議時，才會發現分析的方向不對。",
+          "**我判斷規格寫得夠不夠細，會看沒參加討論的人，能不能只靠文件說出這兩次操作各自該得到什麼結果。** 答案有分歧時，先查當初的決議。規則漏寫了就補上，還沒定案的地方則留給團隊確認。"
+        ]
       ],
       [
         [
-          "The hardest part of writing a product requirements document (PRD) is timing. Put something in writing too early and people assume it’s settled. Leave a question until development starts and the whole team might have to redo its work.",
-          "When a requirement is still up for discussion, I ask myself, **if we changed our minds tomorrow, who would have to start over?**",
-          "If changing a rule would shift responsibility from one department to another, I talk to both teams first. When several interface designs could work, I want designers and engineers to see the problem while there’s still room to come up with something better than my first idea.",
+          "When I write a product requirements document (PRD), one question helps me decide which details to settle early. **If we wait a week to decide this, who will have to redo their work?**",
+          "Take a list of options. We can look at the design before deciding which side the checkmark belongs on. But should the app save a choice the moment someone checks a box, or wait for confirmation? That affects how engineers handle the data and how QA tests the feature. I want an answer early."
         ],
         [
-          "The first page covers the problem, the goal, and the scope",
-          "In an article about PRDs, Soking makes a point that stuck with me. You’re also writing for yourself. After three teams have each added a little something to a request, I need a place to check whether the plan still solves the original problem.",
-          "**Who pays the price for the way things work today?** I describe how people get the job done and where they have to wait, repeat a step, or ask for help. I separate what I’ve seen from my guesses about the cause. That helps me decide whether to ask for development time or go watch someone do the work first.",
-          "**How will we know it helped?** If the goal is to let people finish on their own, I’d check how many out of every 100 who start can finish without help. I’d measure that again after launch. Every feature could pass its acceptance tests and that number could still stay flat.",
-          "**What belongs in this release?** I walk through the task in order. Anything people need to finish stays in scope. If they can already finish but it takes extra time, I estimate how many people it affects and how much time they lose each time before deciding whether to tackle it now.",
+          "Start with the step people have to repeat",
+          "In an essay on PRDs, Soking points out that the writer is also a reader. I find that useful after several rounds of discussion, when every team has a feature to add. I want to be able to reread the first paragraph and remember exactly where people ran into trouble.",
+          "At 1111 Job Bank, I worked on the flow and wrote the specs for AI résumé reviews in the job search app. The service suggests changes to a résumé based on the job someone wants. When applicants launched a review from their résumé list, they had to select the same résumé a second time.",
+          "I proposed carrying the selected résumé into the review window and showing its name. The job was a different matter. One résumé could suit several roles, so applicants still needed to choose which one to target. I also designed a way to pick a saved job without having to search again.",
+          "**Two similar choices, but only one was redundant.** What had the previous action already told us? What could only the applicant know?"
         ],
         [
-          "I choose a diagram based on what’s unclear",
-          "With my design background, I tend to picture the screen first. As I refined how I wrote tickets, I started saving the screens for later. I begin with a few lines about who can take an action, what has to happen first, what changes afterward, and what the next person sees.",
-          "Once, a product went live and worked differently from what we’d specified. Looking back, I hadn’t taken the initiative to look for risks in an area I didn’t know well. Now I ask the person who takes over to walk me through the process. One question I make a point of asking is “What would make you send this back?”",
-          "When it’s unclear who takes over at each step, I draw a flowchart. When people disagree about when a change takes effect, I show the state of the record before and after. Once we agree on the rules and want to know how the interaction feels, I build a prototype people can try.",
+          "Does “selected” mean checked or confirmed?",
+          "In another essay, Soking describes how using different verbs for the same action can confuse a reader. I also check for the reverse problem. Have I used one word for two different actions?",
+          "An applicant has confirmed Product Manager, reopens Saved jobs and checks Project Manager. A line like “Update the review target when the applicant selects a new job” leaves an important question open. What happens if they tap Back now?",
+          "I distinguish a tentative choice from a confirmed one. Checking a box changes only the selection inside the list. Tapping Select job updates the target. Going back without confirming keeps the original job.",
+          "A flowchart shows how applicants reach the list and where they return when they cancel. A side-by-side comparison of values shows when the data changes. To learn whether applicants realize they still need to confirm, I’d watch what they do after checking a box in a prototype."
         ],
         [
-          "I look for an error that looks like success",
-          "Some errors are invisible on the screen. I go one step further and check what the next person or system actually received.",
-          "At 1111 Job Bank, I improved the flow and wrote the specs for the job search app’s AI résumé review. It compares a résumé with a job the applicant selects. If they try a different job and cancel the change, the review should still use the original one.",
-          "I’d write two acceptance criteria here. The screen should still show the original job, and starting the review should send that same job to the AI. Check only the first and the screen could look perfect while the applicant gets advice for the wrong role.",
-          "Finally, I ask a colleague who missed the discussion to read the document and tell me what they’d accept, what they’d send back, and what still needs an answer. If we disagree, I check whether I left something out or we never settled the question. **I fill in the gaps I missed. For open decisions, I go to the person who can make the call and record the reasoning along with the answer.**",
-        ],
-      ],
+          "Check what the service receives as well as what the screen shows",
+          "In the example below, change only the last action. Try Back, then Select job. Both times the applicant checked Project Manager. The first review should use Product Manager. Only the second should use Project Manager.",
+          "I check two things separately. Which job does the window display? Which job does the app send when the review starts? The screen could switch back to Product Manager while the app still sends Project Manager. The applicant might only notice when the advice comes back for the wrong role.",
+          "**The spec has enough detail when someone who missed the discussion can read it and predict both outcomes.** When people disagree, I check what we decided. I fill in any missing rules and bring unresolved questions back to the team."
+        ]
+      ]
     ]
   },
   wire: {
-    title: ["規劃商品組合，我從買家最難做的選擇開始","How I decide what to bundle"],
-    summary: ["容易搭錯的商品，我會替買家配成套組。每群人需要的東西不同，我會按用途拆開賣。","I bundle items that are easy to mismatch. When different buyers need different parts of the range, I group products by what people plan to do."],
-    toc: [["bundle","初購與回購","Repeat buyers"],["scenes","使用習慣","Use cases"],["characters","組合取捨","Bundling"],["sales","選購測試","Testing"]],
-    reading: [["https://store.dji.com/product/dji-mic-mini-tx-rx","DJI｜Mic Mini 收音組合","DJI Mic Mini recording kits"],["https://www.shopify.com/ie/blog/price-bundling","Shopify｜商品組合與定價","Shopify on bundling and pricing"]],
-    content: [
+    "title": [
+      "規劃商品組合，我從買家最難做的選擇開始",
+      "How I decide what to bundle"
+    ],
+    "summary": [
+      "把商品配成一套，能省下挑選的功夫，也可能讓買家多花錢。我會先看他手上有什麼、接下來要做什麼。",
+      "A kit can save buyers time or make them pay for things they already own. I start with what they have and what they want to do next."
+    ],
+    "toc": [
+      [
+        "bundle",
+        "初購與回購",
+        "Repeat buyers"
+      ],
+      [
+        "scenes",
+        "使用習慣",
+        "Use cases"
+      ],
+      [
+        "characters",
+        "組合取捨",
+        "Bundling"
+      ],
+      [
+        "sales",
+        "選購測試",
+        "Testing"
+      ]
+    ],
+    "reading": [
+      [
+        "https://www.dji.com/support/product/mic-mini",
+        "DJI｜Mic Mini 收音組合",
+        "DJI Mic Mini recording kits"
+      ],
+      [
+        "https://www.shopify.com/ie/blog/price-bundling",
+        "Shopify｜商品組合與定價",
+        "Shopify on bundling and pricing"
+      ]
+    ],
+    "content": [
       [
         [
-          "假如一批商品可以分成三款，也可以全部放在一起賣，我通常會先想，拆成三款之後，買家會更容易選，還是得多做兩次功課？",
-          "我會從買家準備掏錢的那一刻往回想。他今天為了什麼來買？手邊已經有什麼？哪一樣東西選錯，回去就沒辦法開工？",
-          "自己搭配很容易買錯，我傾向替他配好。要是為了買到需要的那一件，得連帶買回好幾件用不到的東西，我就會考慮拆開。如果兩群買家都不少，套組和單品也可以並存。",
+          "一批商品可以整套賣，也可以拆成三款。我最在意的是，拆開之後，買家看一眼就知道哪款適合自己，還是得把三份清單從頭比到尾？",
+          "Shopify 在介紹組合定價時提到，搭配得當的套組能省下逐件挑選的時間。這讓我想到兩種很不一樣的麻煩。一種是擔心漏買，回去才發現少了零件。另一種是明明只缺一樣，卻得把整套買回去。"
         ],
         [
-          "第一次買和第二次買，適合的組合常常不同",
-          "以充電電鑽為例。第一次買的人如果還得自己查電池規格、挑充電器，買回家才發現少了一樣，今天要裝的層架就得再等一天。我會考慮提供一個含電池和充電器的套組，替他省下確認相容性的麻煩。",
-          "換成手邊已經有相容電池和充電器的人，同一套組就可能讓他重複花錢。這時保留單機的選項，對他可能比整套打折更有吸引力。",
-          "**電鑽每次用都得有電池，買下一台時卻未必得再買一顆。** 所以看到兩樣東西經常一起被買走，我會把第一次購買和回購的紀錄分開看。只看整體銷量，很難發現是哪一群人在買整套。",
+          "經常一起使用，有必要每次都一起買嗎？",
+          "拿充電電鑽來說，第一次買的人要裝層架，卻得先弄懂電池規格，還要確認充電器能不能用。把這三樣配好，對他最有用的地方可能是回家就能開工。",
+          "已經有相容電池和充電器的人，看到同一套組，算的卻是多花多少錢買了兩樣用不到的東西。這時候，即使套組打了折，保留單機選項仍然有價值。",
+          "所以看到兩樣商品經常一起賣出，我會再把第一次購買和回購的紀錄分開看。整套主要賣給誰？回來買的人通常補哪一樣？弄清楚這點，才知道新增一個單品選項能幫到多少人。"
         ],
         [
-          "讓買家憑自己的使用習慣就能選",
-          "把商品分成入門、進階和專業，對熟悉產品的人很方便。可是，假如我拍了十年影片，一直都只有自己對著鏡頭說話，我買麥克風就一定要挑專業版嗎？",
-          "我很喜歡 DJI 介紹 Mic Mini 無線麥克風的方式。它把一支發射器搭一支接收器的組合對應到單人收音，兩支發射器搭一支接收器的組合則可以錄兩個人。",
-          "「你通常會有幾個人一起錄音？」這題，第一次買麥克風的人也答得出來。選好大方向，再去核對相機能不能接、電池可以撐多久，規格表就有用了。",
-          "我也會算算多一款商品要增加多少備貨、說明和售後工作。若兩款服務的是同一群人，差別只在偶爾才會用到的配件，我更願意把配件留給需要的人加購。",
+          "用買家答得出來的問題，區分不同組合",
+          "知道買家手上有什麼，下一步還要看他準備怎麼用。第一次挑無線麥克風，很難光看「入門」和「進階」就知道該買哪一款。「平常有幾個人一起錄音？」就容易回答得多。",
+          "DJI 介紹 Mic Mini 時，把一支發射器搭一支接收器的組合列給單人錄音的創作者，兩支發射器的套組則適合雙人收音。買家先依人數縮小範圍，再去核對相機相容性與續航時間。",
+          "**我喜歡這個例子的地方，是買家還不熟悉產品，就已經知道自己該從哪一款看起。** 回頭看我在甲尚參與的 3D 動作商品企劃，也能用同樣的方式檢查。創作者看著手上的分鏡，能找到這一幕要用的動作嗎？"
         ],
         [
-          "銷售資料讓我重新考慮大套組，用途決定怎麼拆",
-          "我在甲尚參與規劃 Wire Stunts 時，賣的是可以套用到 3D 角色身上的特技動作。這批動作性質相近，最初我們考慮做成一個大套組。和營運經理討論時，得知商城近期大套組的銷售表現較弱，我們才進一步考慮拆成單價較低的商品，讓創作者按需要購買。",
-          "如果把動作平均分成三份，買家還是得看完三張清單，才知道自己該買哪一包。後來我們依照創作者要拍的場景，分成格鬥、特勤和爆炸三款。我負責規劃收錄內容、命名和展示方式，定價由營運經理決定。",
+          "銷售資料讓我們考慮拆包，拍攝場景決定怎麼拆",
+          "Wire Stunts 是一批能套用到 3D 角色身上的特技動作。最初我們考慮做成一個大套組。和營運經理討論時，得知近期商城的大套組銷售表現偏弱，我們才開始評估拆成單價較低的商品。",
+          "這項資訊能提醒我們重新考慮大套組，卻沒告訴我們哪些動作該放在一起。光把數量平均分成三份，一位要拍特勤攻堅的創作者，可能還得逐包查看有沒有翻牆和垂降。",
+          "團隊最後依格鬥、特勤和爆炸三種場景拆分。我負責規劃各款收錄的內容、命名與商品頁展示，營運經理負責定價。以特勤這款為例，頁面分開展示從地面攀上外牆和從高處垂降的動作，讓創作者依鏡頭需要挑選。三款商品都如期上架。"
         ],
         [
-          "我會拿商品頁做最後一次檢查",
-          "我會先遮住價格和「推薦款」的標籤，請目標買家挑一款，聽聽他怎麼選。再把價格放回來，看他會不會改變主意。",
-          "**一開始就分不出差別，我會重看商品怎麼分、怎麼介紹。看得懂差別，看到價格才換一款，我會追問多出來的內容，對他值多少錢。** 前者讓我回頭檢查商品差異，後者則值得跟負責定價的同事討論。",
-        ],
+          "買家選錯時，先看他在哪一步猶豫",
+          "現在回頭看這三張商品圖，我想用一段分鏡測試買家能不能選對商品。先把價格遮住，讓創作者看這個任務。角色要從屋頂沿繩索降到窗口，他會先打開哪一款？進去之後，哪段示範讓他確定可以用在這個鏡頭？",
+          "第一步就選不出來，值得重看名稱和封面。找得到特勤那一款，卻看不出角色從哪裡出發、在哪裡落腳，就該補上完整的垂降示範。看完示範覺得合用，看到價格才改變主意，再追問他還需要套組裡的哪些動作。",
+          "這樣每次就只改最讓人猶豫的地方，再讓另一位創作者試一次相同的任務，看看他能不能找到合用的動作，說出選它的理由。"
+        ]
       ],
       [
         [
-          "Say we could sell a collection as one big bundle or as three smaller ones. Would three options make the choice easier, or would buyers have to research three products instead of one?",
-          "I work back from the moment someone is ready to pay. What brought them here today? What do they already own? Which wrong choice would keep them from getting started when they got home?",
-          "If it’s easy to pick parts that don’t work together, I lean toward putting a kit together. If getting one item means paying for several others that will sit unused, I’d consider selling them separately. When both groups are sizable, there’s room for both kits and individual items.",
+          "We could sell a collection as one large bundle or split it into three packs. My first question is whether buyers could spot the right pack at a glance or would have to compare three lists from top to bottom.",
+          "Shopify’s guide to bundle pricing points out that a well-chosen kit saves shoppers the time of picking out individual items. That brings two very different frustrations to mind. One is getting home and finding a part missing. The other is paying for a whole kit when you only need one piece."
         ],
         [
-          "A first purchase and a repeat purchase call for different options",
-          "Take a cordless drill. A first-time buyer has to check battery specs and pick a charger. If they get home and realize something’s missing, the shelves they wanted to put up today will have to wait. I’d consider offering a kit with a battery and charger so they don’t have to sort out compatibility themselves.",
-          "Someone who already owns a compatible battery and charger might end up paying for the same equipment twice. The option to buy the drill on its own could be worth more to them than a discount on the kit.",
-          "**You need a battery every time you use the drill. You might not need another one when you buy your next drill.** When two items often sell together, I look at first purchases and repeat purchases separately. Overall sales hide who’s buying the full kit.",
+          "Do things we use together always belong in the same purchase?",
+          "Take a cordless drill. Someone buying their first one to put up shelves has to work out which battery fits and whether the charger works with it. The best part of a three-piece kit might be getting straight to work when they get home.",
+          "A buyer with a compatible battery and charger sees the same kit and starts adding up the cost of two items they already own. Even with a discount on the kit, there’s a case for selling the drill on its own.",
+          "When two items often sell together, I’d split the records into first and repeat purchases. Who buys the kit? What do returning customers typically need? The answers help me estimate how many buyers an individual option could serve."
         ],
         [
-          "Let people choose based on how they work",
-          "Labels like beginner, advanced, and professional make sense when you know a product line well. But if I’ve spent ten years filming myself talking to a camera, does that mean I need the professional microphone kit?",
-          "I like how DJI presents its Mic Mini wireless microphones. One transmitter and one receiver work for a solo speaker. Two transmitters and one receiver let you record two people.",
-          "“How many people do you usually record at once?” Even a first-time buyer can answer that. Once they’ve narrowed the options, the spec sheet helps them check camera compatibility and battery life.",
-          "I also consider the extra inventory, product information, and support each option would require. If two kits serve the same people and differ only by an accessory they’d rarely use, I’d offer that accessory as an add-on.",
+          "Distinguish the options with a question buyers can answer",
+          "Once I know what buyers own, I want to know how they plan to use it. A first-time microphone buyer might struggle to choose between “beginner” and “advanced.” They can probably answer “How many people do you usually record at once?”",
+          "DJI describes the Mic Mini kit with one transmitter and one receiver as a fit for solo recording. The two-transmitter kit suits two speakers. Buyers can narrow down the options by headcount before checking camera compatibility and battery life.",
+          "**I like that a newcomer to the product already knows where to start.** Looking back at my work on 3D motion packs at Reallusion, I can apply the same test. Can an artist look at a storyboard and find the movements for that scene?"
         ],
         [
-          "Sales made me rethink the bundle. Buyers’ plans guided the split.",
-          "At Reallusion, I helped plan Wire Stunts, a collection of stunt motions creators can apply to 3D characters. The motions were similar enough that we initially considered a single large pack. When the operations manager told me large bundles had been selling poorly in our store lately, we explored smaller, lower-priced packs that creators could pick as needed.",
-          "Dividing the motions into three equal groups would still leave buyers reading three lists to figure out which pack to get. We grouped them by the scenes creators wanted to shoot, with one pack each for fights, tactical operations, and explosions. I planned the contents, names, and presentation. The operations manager set the prices.",
+          "Sales prompted us to rethink the bundle. Scenes guided the split.",
+          "Wire Stunts is a collection of stunt movements that artists can apply to 3D characters. We initially considered one large pack. When the operations manager told me that large bundles had been selling poorly in the store lately, we started exploring smaller packs at lower individual prices.",
+          "Sales gave us a reason to reconsider the bundle but little guidance on which movements belonged together. Dividing the collection into thirds could still leave someone animating a tactical entry searching every pack for wall climbs and rappels.",
+          "Our team grouped the movements into fights, tactical operations and explosions. I planned the contents, names and product pages. The operations manager set prices. For the tactical pack, the page shows climbing a wall and rappelling from above separately, so artists can match the movement to a shot. All three packs launched on schedule."
         ],
         [
-          "One last check on the product page",
-          "I’d hide the prices and “recommended” badges, ask potential buyers to pick a product, and listen to how they chose. Then I’d reveal the prices and see who changed their mind.",
-          "**If buyers can’t tell the options apart, I’ll revisit how we group and describe them. If they see the difference but switch once they see the price, I’ll ask what the extras are worth to them.** The first response sends me back to the products themselves. The second gives me something specific to discuss with the person setting prices.",
-        ],
-      ],
+          "Watch where buyers hesitate",
+          "Here’s how I’d test the three product images above. I’d hide the prices and give an artist a storyboard showing a character descending by rope from a rooftop to a window. Which pack would they open first? Which preview would convince them the motion fits the shot?",
+          "A difficult first choice would lead me to revisit the titles and cover images. If the artist found the tactical pack but couldn’t see where the character started or landed, I’d show the full descent. If the motion looked right and the artist hesitated only after seeing the price, I’d ask which other movements in the pack they needed.",
+          "That’s how I’d review the pages today. I’d change the part that caused the most hesitation, then give another artist the same task and see whether they could find a suitable motion and explain their choice."
+        ]
+      ]
     ]
   },
   summer: {
-    title: ["從數據到產品決策，我規劃產品策略的過程","How I use data to set product priorities"],
-    summary: ["排開發順序時，我會先看延後一個月，誰會錯過什麼機會，再和團隊估算哪些改動還趕得上。","Before prioritizing a project, I ask who would lose out if we waited a month and which changes the team can deliver in time."],
-    toc: [["signals","驗證原因","Evidence"],["priorities","延後的代價","Cost of delay"],["summer-plan","暑期策略","Summer plan"],["decision","重啟條件","Revisit"]],
-    reading: [["https://baymard.com/research-articles/ecommerce-checkout-usability-report-and-benchmark","Baymard｜結帳流程研究","Baymard on checkout usability"],["https://baymard.com/blog/cart-abandonment-rate","Baymard｜放棄購物車的原因","Baymard on cart abandonment"]],
-    content: [
+    "title": [
+      "從數據到產品決策，我規劃產品策略的過程",
+      "How I use data to set product priorities"
+    ],
+    "summary": [
+      "投遞次數變少，要先改搜尋還是應徵流程？我從兩個可能的原因，找出下一步該查的資料。",
+      "When job applications fall, should we improve search or change the application form? I use two possible explanations to decide what to check next."
+    ],
+    "toc": [
+      [
+        "signals",
+        "驗證原因",
+        "Evidence"
+      ],
+      [
+        "priorities",
+        "延後的代價",
+        "Cost of delay"
+      ],
+      [
+        "summer-plan",
+        "暑期策略",
+        "Summer plan"
+      ],
+      [
+        "decision",
+        "重啟條件",
+        "Revisit"
+      ]
+    ],
+    "reading": [
+      [
+        "https://baymard.com/research-articles/ecommerce-checkout-usability-report-and-benchmark",
+        "Baymard｜結帳流程研究",
+        "Baymard on checkout usability"
+      ],
+      [
+        "https://baymard.com/blog/cart-abandonment-rate",
+        "Baymard｜放棄購物車的原因",
+        "Baymard on cart abandonment"
+      ]
+    ],
+    "content": [
       [
         [
-          "每個提案都有數據支持，開會時卻還是很難選出下一季要做的事。我覺得有個原因很容易被忽略。大家拿出來的數字，可能各自在回答不同的問題。",
-          "碰到這種情況，我會在清單最上面補一句話。**這一季結束時，我希望哪一群人，能比現在更容易完成哪一件事？** 寫完這句話，我才知道哪些數字值得放在一起討論。",
-          "如果目標是讓第一次來的顧客順利買到合用的商品，我會特別看新客。熟客回來多買幾次，就能讓整體訂單看起來很好。要評估新客的購買體驗，我會先比較不同月份第一次來的訪客，有多少比例完成了第一筆訂單。",
+          "在 1111 人力銀行規劃求職 App 的暑期策略時，我注意到一個落差。前一年從七月到八月，職缺瀏覽和點擊都減少了，成功投遞履歷的次數卻降得更快。",
+          "學生看了職缺，找不到合適的工作，跟學生想應徵，填到一半卻送不出去，在報表上都可能少一次投遞。這兩種情況，需要動手改的地方差很多。"
         ],
         [
-          "先想兩個都說得通、做法卻不同的原因",
-          "我會刻意想一個理由，挑戰自己最想做的提案。假如我很想把結帳流程縮短，我會先想，有什麼原因會讓我花了兩週改完，訂單還是跟原來一樣少？",
-          "Baymard 的電商研究就提到，顧客把商品放進購物車卻沒結帳，有好幾種原因。有些人把商品放進去時還在逛，有些人嫌額外費用太高，也有人真的被繁瑣的結帳流程勸退。",
-          "報表上，這幾種人看起來一模一樣。商品放進購物車，最後都沒買。",
-          "如果顧客在看見運費時離開，我會先了解他原來預期付多少。若他在意的是太晚才知道總價，可以試著提早顯示。要是連運費一起算就超出預算，提前告知可能只是讓他早點離開。這時我會找營運討論有沒有運費較低的取貨方式。",
-          "如果已經確認總價的人，反覆填寫同一欄還是送不出去，我就會優先處理那一欄。兩個提案都能引用「訂單減少」當理由。知道顧客在哪一步遇到困難，我才有辦法選。",
+          "同一個數字，能不能想出兩種解釋？",
+          "這也是我讀 Baymard 購物車研究時特別注意的地方。受訪者把商品放進購物車後沒有結帳，有人還在比價，有人嫌運費太高，也有人覺得結帳太麻煩。",
+          "想知道縮短結帳流程有沒有用，得先分清楚這幾種人。對一位加上運費就超出預算的顧客來說，少填兩個欄位，總價還是一樣。",
+          "回到求職 App，我想先分清楚的是，**八月開始應徵的次數有沒有減少？已經開始的應徵，有多少比例順利送出？**",
+          "要回答這兩個問題，得先確認兩個月的紀錄都完整，重複點擊也用相同方式計算。接著把每次開始應徵和後續的送出結果配對，才能算出完成比例。",
+          "開始應徵的次數減少，完成比例卻差不多，值得先查的是學生看到了哪些職缺、班別合不合適。開始的次數相近，完成比例卻下降，就要去看大家停在哪一欄、送出時有沒有出錯。"
         ],
         [
-          "兩件事都值得做，我會比較晚一個月的代價",
-          "找出問題後，我會把幾個方案放回日曆上看。",
-          "如果一項改動能趕上旺季，錯過就得等明年，而另一項晚一個月影響很小，我會讓前者先做。反過來，若旺季只剩兩週，團隊估計最快也得一個月，我會先看能不能用現有資源幫上忙，把開發時間留給每天都有人遇到的問題。",
+          "這項改動晚一個月，誰會受影響？",
+          "暑期打工有個很實際的限制。七月能做滿兩個月的班，到了八月底，學生手上可能只剩一兩週空檔。等到短期職缺更容易找了，工作時段也未必還合適。",
+          "排優先順序時，我會把預計能上線的日期，跟使用者還需要這項功能的時間放在一起看。趕不上檔期的改動，可以先評估用既有的推薦位置呈現短期職缺，替開發團隊留時間查清楚投遞減少的原因。"
         ],
         [
-          "我曾把「查明原因」排進暑期計畫",
-          "在 1111 人力銀行規劃求職 App 的暑期方向時，我比較了前一年七、八月的紀錄。八月成功投遞履歷的次數，比職缺瀏覽和點擊次數降得更快。",
-          "當時的數字還看不出來，究竟是比較少人開始應徵，還是有人開始填了卻沒送出。我會先確認紀錄有沒有缺漏，再比對開始填寫和成功送出的次數。如果開始的次數變少，我想先查他們有沒有看到合適的工作。開始的次數沒變，完成的比例卻變低，我才會往填寫和送出的過程查。",
-          "所以我建議七月先讓學生容易找到短期打工，八月上旬查清楚應徵在哪一步減少，接近開學再配合課表調整推薦的班別。主管採用這份分析作為暑期規劃依據，也調整了後續功能開發的優先順序。",
+          "把查明原因也排進暑期計畫",
+          "當時手上的資料有個限制。瀏覽、點擊和成功投遞都能比較七、八月，兼差打工職缺數卻只有八、九月可比。八月和九月的職缺數差不多，無法說明七月到八月之間，學生能選的工作有沒有變少。",
+          "我建議七月先讓學生容易找到短期打工，八月上旬查明應徵在哪一步減少。接近開學時，推薦的班別再配合課表調整。",
+          "主管採用這份分析作為暑期規劃依據，也調整了後續功能開發的優先順序。下圖整理了當時能比較的資料，以及我據此提出的各月重點。"
         ],
         [
-          "暫緩的提案，寫下什麼時候值得再談",
-          "還有一個提案是把「立即上工」的入口放得更顯眼。當時我無法確認有多少職缺能讓求職者在幾天內報到，所以建議先核對職缺。",
-          "把這件事放進下一次討論，我會多寫一行。**附近有工作，學生卻找不到，我會優先改搜尋。符合條件的工作本來就少，我會先和業務討論能不能邀請更多企業提供短期職缺。**",
-          "下次有人帶著新資料來，我希望大家能直接討論，原先暫緩的理由還成不成立。",
-        ],
+          "什麼情況下，值得把「立即上工」放到更顯眼的位置？",
+          "當時還有一個提案，想把「立即上工」的入口放得更顯眼。能在幾天內報到的工作究竟有多少，當時還不清楚，所以我建議先核對職缺。",
+          "下次討論這個提案，我會挑一個地區，限定學生有空的時段，先找出確實能在幾天內報到的工作，再用相同條件到 App 搜尋。",
+          "**明明有合適的工作，搜尋結果卻很難找到，才值得優先調整入口或排序。** 連可選的工作都很少，就得先和業務討論，哪些企業還能提供符合條件的班別。"
+        ]
       ],
       [
         [
-          "Every proposal on the table can have numbers behind it and we can still struggle to pick next quarter’s priorities. One reason is easy to miss. The numbers may be answering different questions.",
-          "When that happens, I add a question at the top of the list. **By the end of this quarter, what should be easier to do, and for whom?** That gives me a way to decide which numbers belong in the same conversation.",
-          "If we want first-time visitors to find and buy something that fits their needs, I focus on those visitors. A few more purchases from regulars could make total orders look great. I’d compare the percentage of first-time visitors who placed their first order each month.",
+          "While planning summer priorities for the 1111 Job Bank app, I noticed a gap in the previous year’s figures. Job views and clicks fell from July to August, but completed applications fell more sharply.",
+          "A student who finds no suitable jobs and a student who struggles to submit a form can both leave without applying. Each calls for a different change to the product."
         ],
         [
-          "I look for two plausible explanations that lead to different decisions",
-          "I try to challenge my favorite proposal. If I’m eager to shorten checkout, I ask what might leave us with just as few orders after two weeks of work.",
-          "Baymard’s e-commerce research gives several reasons people leave things in their carts. Some are still browsing. Others find the extra fees too high. Some really do give up because checkout is too complicated.",
-          "In a cart abandonment report, all three can look the same. They put something in their cart and left without buying it.",
-          "If shoppers leave when they see the shipping fee, I’d ask what they expected to pay. If the surprise came too late, we could try showing the total earlier. If shipping puts the order over budget, showing it sooner might just make them leave sooner. I’d talk to operations about a cheaper pickup option.",
-          "If shoppers already know the total and keep trying to submit the same field without success, I’d fix that field first. A drop in orders could justify either proposal. Seeing where people run into trouble helps me choose.",
+          "Can two different explanations fit the numbers?",
+          "A detail in Baymard’s research on shopping carts caught my attention. Among people who left items in their carts, some were comparing prices, some thought shipping cost too much, and others found checkout too complicated.",
+          "It matters which group we’re trying to help. Removing two fields from checkout leaves the total unchanged for someone whose order went over budget once shipping was added.",
+          "For our app, that led to two questions. **How did the number of application starts change in August? What share of those applications went through?**",
+          "First I’d check for gaps in both months’ records and make sure repeat taps counted the same way. Then I’d match each application start to its outcome to see how many applications went unfinished.",
+          "Fewer starts with a steady completion rate would lead me to look at the jobs students saw and whether the shifts fit their schedules. With similar starts and a lower completion rate, I’d look for fields where people stopped and errors they saw when submitting."
         ],
         [
-          "When both ideas have merit, I compare the cost of waiting a month",
-          "Once I’ve identified the problem, I put the options on a calendar.",
-          "If one change can still make peak season and missing it means waiting a year, I’ll put it first if the other can wait a month with little impact. If the season ends in two weeks and the team needs at least a month, I’ll look for a way to help with what we have and save development time for a problem people face every day.",
+          "Who would lose out if we waited a month?",
+          "A student who can work for two full months in July may have just a week or two free by late August. By the time we make a job easier to find, the shift may no longer fit.",
+          "I compare the earliest release date with the period when people still need the change. If a new feature would miss the summer hiring window, one option is to highlight short-term roles in an existing section while the team investigates the drop in applications."
         ],
         [
-          "Why I put an investigation on the summer schedule",
-          "While planning summer priorities for the 1111 Job Bank app, I compared July and August of the previous year. Completed applications fell faster in August than job views and clicks did.",
-          "The numbers couldn’t tell us whether fewer people started an application or more people left one unfinished. I’d check for missing records first, then compare starts and submissions. Fewer starts would lead me to look at whether students were seeing suitable jobs. If starts held steady but the completion rate fell, I’d look at the form and the submission process.",
-          "I recommended making short-term jobs easier for students to find in July, investigating where applications dropped off in early August, then adjusting shift recommendations around class schedules as school approached. My manager used the analysis to plan the summer and adjusted development priorities.",
+          "Why I put an investigation on the summer calendar",
+          "We had July and August data for views, clicks and submissions. For part-time job listings, we could only compare August and September. A steady number of openings over those two months told us little about how many options students had lost or gained since July.",
+          "I recommended making short-term jobs easy to find in July, identifying where applications dropped off in early August, and adjusting shift recommendations as students returned to class.",
+          "My manager used the analysis to plan the summer and adjusted development priorities. The two figures below show which comparisons the data supported and what I proposed for each month."
         ],
         [
-          "I write down what would bring a deferred idea back",
-          "Another proposal was to give “Start right away” a more prominent spot. I couldn’t confirm how many jobs would actually let applicants start within a few days, so I recommended checking the listings first.",
-          "For the next discussion, I’d add one line. **If suitable jobs are nearby and students can’t find them, I’d improve search. If there are few suitable jobs to begin with, I’d ask our sales team about bringing in more employers with short-term openings.**",
-          "When someone brings new data to the next meeting, I want us to be able to ask whether the reason we held off still stands.",
-        ],
-      ],
+          "When would I give “Start right away” a more prominent spot?",
+          "One idea was to make “Start right away” easier to spot. I recommended checking the listings first because we didn’t know how many jobs let applicants start within days.",
+          "To revisit the idea, I’d pick a neighborhood and a time slot that students could work. I’d identify jobs they could actually start within days, then search for those jobs in the app using the same criteria.",
+          "**When suitable openings exist but are hard to find, I’d prioritize where they appear and how we rank them.** When few jobs qualify, I’d talk to our sales team about employers who could offer shifts that fit."
+        ]
+      ]
     ]
   },
   campaign: {
-    title: ["面對跨部門急件，我怎麼談交期和範圍","How I negotiate scope and deadlines on a rush request"],
-    summary: ["收到急件，我先問誰在等、晚一天會耽誤什麼，再談哪些工作可以分批交、原本的計畫要怎麼調。","I ask who’s waiting and what a day’s delay would cost them. Then we can talk about what to deliver in stages and what to move on the original schedule."],
-    toc: [["brief","倒推交期","Timing"],["stages","分批交付","Phasing"],["scope","方案取捨","Trade-offs"],["lesson","排程衝突","Conflicts"]],
-    reading: [["https://medium.com/how-gipi-learn/how-to-face-a-unreasonable-deadline-9a5f53cb1c22","游舒帆｜如何面對不合理的專案時程","Gipi on unrealistic project deadlines"],["https://subscribe.soking.cc/posts/soking-iffSItcV","Soking｜釐清需求","Soking on clarifying a request"]],
-    content: [
+    "title": [
+      "面對跨部門急件，我怎麼談交期和範圍",
+      "How I negotiate scope and deadlines on a rush request"
+    ],
+    "summary": [
+      "急件要趕上哪個時間點？我先確認當天要交付的成果，再和兩邊的團隊談哪些工作能調整。",
+      "I start by finding out what needs to be ready on the day. Then I talk to both teams about what can move and what each option would cost them."
+    ],
+    "toc": [
+      [
+        "brief",
+        "倒推交期",
+        "Timing"
+      ],
+      [
+        "stages",
+        "分批交付",
+        "Phasing"
+      ],
+      [
+        "scope",
+        "方案取捨",
+        "Trade-offs"
+      ],
+      [
+        "lesson",
+        "排程衝突",
+        "Conflicts"
+      ]
+    ],
+    "reading": [
+      [
+        "https://medium.com/how-gipi-learn/how-to-face-a-unreasonable-deadline-9a5f53cb1c22",
+        "游舒帆｜如何面對不合理的專案時程",
+        "Gipi on unrealistic project deadlines"
+      ],
+      [
+        "https://subscribe.soking.cc/posts/soking-iffSItcV",
+        "Soking｜釐清需求",
+        "Soking on clarifying a request"
+      ]
+    ],
+    "content": [
       [
         [
-          "有人問我「下週五之前能不能做好」，我會想請他從下週五那天開始講。東西交到誰手上？他拿到之後，接著要做什麼？",
-          "我喜歡這樣問，因為對方通常比我更清楚那天的安排。直接問「真的有這麼急嗎」，他得先花時間說服我。聊起當天的工作，我們倒是很快就能一起找出哪裡還有調整的空間。",
+          "「兩週內能不能多做一個活動頁？」我在甲尚負責商品化時，營運同事想趁下一個檔期，讓一批 3D 素材在商城多一些曝光。當時工程團隊手上已經有優先順序更高的專案。",
+          "從頭做一頁要花多少時間，工程可以估。另一個問題得先找營運談。**檔期開始那天，顧客在商城裡要能看到什麼、做到什麼？** 這會影響我接下來找工程討論的範圍。"
         ],
         [
-          "從對方要用的那一刻，往回算真正的交期",
-          "我會把工作從交件那天往前倒推。每一段要花多久、誰要先拿到東西，哪一步過了今天就約不到人，都值得提早問。",
-          "假設對方星期五要拿樣品去展覽，我會接著問誰負責運送、什麼時候進場、現場有沒有時間測試。算到最後，可能星期三下午就得把樣品交出去。",
-          "也有相反的情況。游舒帆分享過一次專案經驗。主管原本希望整個版本趕快上線，追問下去，近期要用的其實只有其中一項功能。",
-          "一個讓我把時間往前抓，另一個讓我有機會把部分工作往後排。光看最初收到的日期，很難分辨是哪一種。",
+          "從活動開始那天，往回找出誰先需要這一頁",
+          "游舒帆在談專案時程時舉過一個例子。主管要求整個版本提早上線，真正趕著要用的功能可能只有一項。只要先弄清楚是哪一項，團隊就能重新討論這次要交多少。",
+          "我覺得還可以多問一步。就算確認了只要一個頁面，同事說的「兩週後要用」，指的是活動當天要開放瀏覽，還是幾天前就得把連結交給負責宣傳的人？",
+          "兩個日期都值得記下來。前者決定顧客何時看得到商品，後者決定同事能不能照計畫把消息發出去。"
         ],
         [
-          "能分批交的前提，是晚一點還補得回來",
-          "我會把每項工作都往後挪一次，看看會發生什麼事。有人會停下來等嗎？有沒有東西一旦錯過，事後就再也拿不到了？",
-          "假設活動結束後才要交成效報告，圖表可以下週再做。可是如果報告要比較不同通路帶來的訂單，就得先確認每筆訂單能不能認出來源。等活動結束才發現從來沒留下紀錄，多找幾個人來做報表也補不回來。",
-          "**如果同事說「先給我一版就好」，我會把這一版能拿來做什麼、還不能拿來做什麼，一起寫進交接資料。** 這樣即使對方轉手交給另一個部門，接手的人也知道哪些事可以先開始，哪些得等下一次交付。",
+          "第一批交出去的東西，能讓誰開始工作？",
+          "拿活動頁的交接來說，準備宣傳文案的人，拿到確定的商品名稱和圖片，就能先寫介紹。負責寄送電子報的人，要測試信裡的按鈕，還需要一個打得開的網址。",
+          "所以「頁面先給一版」這句話，我習慣再補上用途和確認時間。交接時可以這樣寫。",
+          "**「商品名稱和主圖已確認，可以排版。活動連結還在測試，明天下午三點前回覆測試結果，確認後再發信。」**",
+          "判斷能不能分批交付，我看的是下一位同事拿到這批內容後，能獨立完成哪一件事。還得等的部分，也要讓他知道什麼時候能確認。"
         ],
         [
-          "提出替代方案時，我會把對方少了什麼也說清楚",
-          "在甲尚負責商品化時，營運同事希望兩週內在商城多做一個活動頁，替一批 3D 素材增加曝光。工程團隊手上已經有優先順序更高的專案。",
-          "和營運確認後，我知道他們最在意的是趕上這次曝光檔期。我再和工程確認做新頁會影響哪些工作，也把預計刊登的商品、圖片和文案逐一對照既有頁面的欄位。",
-          "新做一頁，可以照這次的商品安排版面，代價是得調整開發排程。沿用現有頁面，原專案可以照常進行，營運則得接受既有版面的限制。",
-          "我帶著這兩個方案和相關主管討論。營運同意沿用現有頁面，商品在兩週內如期曝光，原專案也沒有延誤。",
+          "沿用活動頁，營運得接受哪些限制？",
+          "回到甲尚這次的需求。和營運確認後，我知道最重要的是讓這批商品趕上檔期。我再和工程確認人力安排，以及新做一頁會影響原專案的哪些工作。",
+          "我把這次要放的商品、圖片和文案，逐一對照過去用過的活動頁。沿用這一頁就能調整內容，工程也能維持原本的排程。代價是商品怎麼排列、每個位置能放哪些資訊，都受現有版型限制。",
+          "我向相關主管提出沿用活動頁的做法，一起討論兩個專案的優先順序。營運接受這個方案，團隊在兩週內讓活動上線，原專案也如期推進。"
         ],
         [
-          "兩邊都不能等，我會說明建議誰先做、誰得等",
-          "我會先找原專案的負責人，確認少了這幾天，他能不能先做別的部分。可以的話，我會把調整後的交接時間寫清楚。如果對方整組人都得停下來等，這個代價就得讓決定優先順序的人知道。",
-          "如果原計畫延一天，客戶就得重新排一週的安裝人力，我傾向保留原交期。反過來，如果原計畫換個順序就能趕上，新需求卻只剩一次曝光機會，我會建議先支援急件。兩邊的負責人仍談不攏，我就把影響和最晚決定時間一起帶給主管。",
-          "我現在接急件，最怕自己太快回一句「可以，我來處理」。有時候這句話說出口，就等於替另一個還沒被問過的人答應了延期。",
-        ],
+          "什麼情況下，我會重新考慮插單？",
+          "這次能沿用舊頁面，有個前提。營運要曝光的商品，都能用現有版型清楚呈現。",
+          "再想一種情況。活動主打的商品需要讓顧客比較幾種方案，舊版面卻連差異都放不下。這時即使如期上線，顧客還是很難做選擇。我會先和營運確認，哪些差異一定要在頁面上看得到，再和工程估算只補這一段要花多久。",
+          "只要需要挪動其他人的工作，我就會找原專案負責人核對，哪一項交付會延後、誰得停下來等。兩邊仍有衝突時，把各自會錯過的機會、我的建議和最晚決定時間，一起交給主管判斷。",
+          "**有時候，回一句「可以，我來處理」，就等於替一個還沒參與討論的人答應了延期。**"
+        ]
       ],
       [
         [
-          "When someone asks, “Can you have this ready by next Friday?” I ask them to start with Friday. Who gets it, and what will they do with it next?",
-          "I like asking this because they usually know the day’s plans better than I do. If I ask, “Is it really that urgent?” they have to spend time convincing me. Talking through the day helps us find room to adjust the plan together.",
+          "“Can we add a campaign page within two weeks?” At Reallusion, I worked on bringing products to market. Our operations team wanted more visibility for a collection of 3D assets during an upcoming promotion. Engineering already had a higher-priority project underway.",
+          "Engineering could estimate how long a new page would take. I had a question for operations first. **What should customers be able to see and do in the store on launch day?** The answer would shape my conversation with engineering."
         ],
         [
-          "I work backward from when someone needs to use it",
-          "I trace the steps back from delivery. How long does each step take? Who needs the first handoff? Is there anyone we have to book today or risk missing altogether?",
-          "Suppose a colleague needs a sample for a trade show on Friday. I’d ask who’s shipping it, when setup starts, and whether there’s time to test it on site. We might find we need to hand it over by Wednesday afternoon.",
-          "Sometimes we find extra time. Gipi once wrote about a manager who wanted an entire release to go live as soon as possible. A few more questions revealed that only one feature was needed right away.",
-          "One conversation moves the handoff earlier. The other lets us move some work later. The original due date alone tells me very little about which way it’ll go.",
+          "Work backward from launch day to the first handoff",
+          "In an article on tight deadlines, Gipi describes a manager asking to bring an entire release forward. One feature might be all the manager needs right away. Identifying that feature gives the team room to rethink the scope.",
+          "I take that question one step further. Even when everyone agrees on a single page, what does “in two weeks” mean? Does the page need to go live on launch day, or does someone need a working link several days earlier to prepare the announcement?",
+          "I keep both dates in view. One determines when customers can see the products. The other determines whether the team can send the announcement on time."
         ],
         [
-          "I only defer work we can still do later",
-          "I imagine pushing each task back and see what would happen. Would someone have to stop and wait? Would we lose something we could never get back?",
-          "If a campaign report is due after the campaign ends, the charts can wait until next week. But if the report compares orders by channel, we need to check that we can trace each order to its source. If we discover afterward that we never recorded it, extra hands on the report won’t bring that information back.",
-          "**When a colleague says, “Just send me a first version,” I include a note about what they can use it for and what it can’t do yet.** Even if they pass it to another department, the next person knows what can start now and what has to wait.",
+          "What can the next person do with the first delivery?",
+          "Consider two people working on a campaign. A copywriter can start drafting product descriptions with approved names and images. The person testing the buttons in an email also needs a working URL.",
+          "That’s why I specify what the next person can do with an early handoff and when they’ll hear back. A handoff note might read like this.",
+          "**“Product names and lead images are approved. You can lay out the email now. We’re testing the link and will have the result by 3 p.m. tomorrow. Please wait for confirmation before sending.”**",
+          "My test for splitting a delivery is whether the next person can finish a specific task with what they have. They also need to know when to expect confirmation on anything still pending."
         ],
         [
-          "I spell out what the other team would give up",
-          "At Reallusion, I worked on bringing products to market. Our operations team wanted a new store page within two weeks to promote a collection of 3D assets. Engineering already had a higher-priority project underway.",
-          "I checked with operations and learned that hitting the campaign window mattered most. I asked engineering what a new page would displace and checked the proposed products, images, and copy against the fields on an existing page.",
-          "A new page would let us design the layout around these products, at the cost of changing the development schedule. Reusing the existing page would keep the original project on track, provided operations could work within the layout.",
-          "I took both options to the managers involved. Operations agreed to reuse the page. The products got their planned exposure within two weeks, and the original project stayed on schedule.",
+          "What would operations give up by reusing a page?",
+          "At Reallusion, I confirmed with operations that the priority was getting the collection in front of customers during the promotion. I checked staffing with engineering and asked which parts of the existing project a new build would affect.",
+          "I compared the products, images and copy against the fields on a previous campaign page. We could update the content and keep engineering on schedule. Operations would have to work within the existing layout, including where products sat and how much information each slot could hold.",
+          "I proposed reusing the page to the managers involved, and we discussed the priorities of both projects. Operations agreed. The campaign went live within two weeks, and the original project stayed on schedule."
         ],
         [
-          "When both teams are in a hurry, I recommend who goes first",
-          "I ask the lead on the original project whether the team could work on something else for those few days. If so, I document the revised handoff times. If the whole team would be waiting, whoever sets priorities needs to know that cost.",
-          "If a one-day delay would force a client to reschedule a week of installation work, I’d protect the original date. If we can still deliver by changing the order of tasks and the new campaign has just one shot at reaching its audience, I’d support the rush request first. If the two leads still disagree, I tell my manager what’s at stake and when we need a decision.",
-          "The answer I’m most careful about giving too quickly is “Sure, I’ll take care of it.” Sometimes I’ve just agreed to a delay on behalf of someone nobody’s asked yet.",
-        ],
-      ],
+          "When would I reconsider moving the new work ahead?",
+          "Reusing the page worked because the existing layout could present the featured products clearly.",
+          "Consider a different campaign where customers need to compare several options and the old layout has no room for the differences. Even an on-time launch would leave customers struggling to choose. I’d identify the essential comparisons with operations and get an estimate for adding just that section.",
+          "Before moving anyone else’s work, I’d check with the original project lead to find out which delivery would slip and who would be waiting. If the conflict remained, I’d take both consequences, my recommendation and the latest decision date to the managers involved.",
+          "**Sometimes “Sure, I’ll take care of it” amounts to accepting a delay on behalf of someone who hasn’t even joined the conversation.**"
+        ]
+      ]
     ]
   },
   ai: {
-    title: ["用 AI 協助工作，我先想好怎麼查錯","Before I use AI, I decide how to check its work"],
-    summary: ["能對照原始資料的工作，我會請 AI 先整理。牽涉到別人答應了什麼，我會回頭找當事人確認。","If I can check the result against a source, I’ll ask AI to organize the material. When someone’s commitment is at stake, I go back to that person."],
-    toc: [["commitments","確認承諾","Commitments"],["research","準備訪談","Interviews"],["checking","檢查成本","Review time"]],
-    reading: [["https://www.nngroup.com/articles/synthetic-users/","NN/g｜AI 模擬使用者的限制","NN/g on the limits of synthetic users"],["https://www.anthropic.com/research/demystifying-evals-for-ai-agents","Anthropic｜AI 的評估方法","Anthropic on evaluating AI agents"]],
-    content: [
+    "title": [
+      "用 AI 協助工作，我先想好怎麼查錯",
+      "Before I use AI, I decide how to check its work"
+    ],
+    "summary": [
+      "交給 AI 之前，我先想好要拿什麼核對答案，還有一旦寫錯，下一個人會做出什麼決定。",
+      "Before using AI, I decide how to check its answer and who might act on it if it turns out to be wrong."
+    ],
+    "toc": [
+      [
+        "commitments",
+        "確認承諾",
+        "Commitments"
+      ],
+      [
+        "research",
+        "準備訪談",
+        "Interviews"
+      ],
+      [
+        "checking",
+        "檢查成本",
+        "Review time"
+      ]
+    ],
+    "reading": [
+      [
+        "https://www.nngroup.com/articles/synthetic-users/",
+        "NN/g｜AI 模擬使用者的限制",
+        "NN/g on the limits of synthetic users"
+      ],
+      [
+        "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "Anthropic｜AI 的評估方法",
+        "Anthropic on evaluating AI agents"
+      ]
+    ],
+    "content": [
       [
         [
-          "決定要不要把一件事交給 AI 之前，我會先想像它已經寫完了，現在輪到我簽名。我會打開哪一份資料，確認它寫得對不對？",
-          "如果我很快就能答出來，這件事通常值得一試。反過來，如果光是查清楚一段話怎麼來的，就得重聽兩個小時的錄音，我會先請它把每個結論對應到錄音裡的時間。",
-          "我也會估一下，萬一它寫錯，有誰會照著這份資料做事。只是我自己明天要看的閱讀摘要，發現問題可以回去翻原文。要讓別人據此排人力、答應交期，我會把每一項承諾核對清楚才交出去。",
+          "「業務希望週五出貨，工廠週三才會回覆。」這句話出現在會議紀錄裡，你會把哪一天排進行事曆？",
+          "拿這句話試寫摘要，很容易看出我在意的地方。寫成「週五出貨」，日期看起來清楚，客服卻可能直接通知客戶安排收貨。工廠連能不能配合都還沒答覆。",
+          "我評估一件工作適不適合交給 AI，通常先看兩件事。**手上有什麼資料能核對答案？下一個人拿到答案後會做什麼？** 這兩個問題會影響我要查到多細，也會決定哪些事還得找人談。"
         ],
         [
-          "先分清楚，哪些只是期待，哪些已經答應了",
-          "整理會議紀錄，我特別在意「希望」、「預計」和「確認」這幾個字。把一段十分鐘的討論縮成一句話，很容易順手就把這些字省掉。",
-          "假設會議上談的是「業務希望週五出貨，工廠週三回覆能否配合」。如果最後只記下「週五出貨」，客戶可能就會照這個日期去約安裝師傅。",
-          "所以我會請 AI 把已經決定的事、仍在等回覆的事分開，每一項附上發言人和對應的原句或時間。**這場會議結束後，能排進行事曆的，是週三找工廠確認。** 等工廠答應，才輪到安排出貨。",
-          "如果要反覆用同一套方式整理會議紀錄，我還會多做一次測試。把「工廠週三回覆能否配合」換成「工廠已回覆，可以週五出貨」，看看它能不能把第二句正確歸到已確認。",
-          "我會把兩種錯誤都列進檢查項目。把還在談的事當成承諾會出問題，已經定案的事一直掛在待確認，也會拖住下一個要做事的人。",
+          "同一場會議，先分清楚誰答應了什麼",
+          "回到剛才的示例。週五是業務期待的日期，週三才是工廠預計回覆的時間。此刻能安排的是週三追蹤回覆，出貨日先留在待確認事項。",
+          "所以在整理會議紀錄時，我把已決定的事和待確認的事分開，每一項都留著發言人和原句或錄音時間。遇到會牽動排程的決定，先回去聽那段討論。兩邊說法還有落差，就找負責人確認，再把日期交給接手的人。",
+          "整理一次可以逐句核對。準備把這個方法做成固定流程時，還要知道規則改完後，有沒有把原本寫對的內容也改壞。",
+          "Anthropic 在介紹 AI 評估方法時，建議同時測試某個行為應該發生和不該發生的情況。拿剛才的句子來試，只改工廠的回覆，換成「工廠已確認週五可以出貨」。這次，週五就應該出現在已確定的行程裡。",
+          "兩句都列為待確認，表面上很謹慎，卻會讓客服錯過通知客戶的時間。把兩個版本放在一起測，才能知道這套規則能不能分辨承諾。"
         ],
         [
-          "手上沒有答案時，我讓 AI 幫忙準備問題",
-          "我讀過 Nielsen Norman Group 一篇比較 AI 模擬回答與真人訪談的文章。談到線上課程時，AI 認為討論區很有幫助，實際受訪者對討論區的反應卻冷淡得多。",
-          "我覺得這是做陌生產品時特別容易踩到的坑。我對這個產業知道得越少，越難聽出一段講得頭頭是道的回答，漏掉了哪些現實條件。",
-          "如果是我在規劃課程，我會請 AI 幫我列出學員卡關時可能採取的做法，再請一位真的修過課的人，帶我走一遍上次卡住的經過。當時你先做了什麼？過了多久？最後怎麼解決的？",
-          "假如他身邊就坐著一位願意教他的同事，我會接著問，同事不在的那幾天，他怎麼辦？多聽幾個人講自己求助的過程，我才能分辨，他們缺的是一個提問的地方，還是能及時回覆的人。",
+          "沒有原始資料可查，下一步是去問人",
+          "會議紀錄還有錄音可以重聽。規劃一個從沒接觸過的產品時，AI 對使用者的描述要拿什麼來核對？",
+          "Nielsen Norman Group 用線上課程做過比較。AI 模擬的學員說，參與討論區能加深理解，也能認識其他人。研究中多數真實學員卻很少使用討論區，覺得互動不自然，幫助也有限。",
+          "讀到這裡，我想到的是訪談要從哪裡開始。直接問「討論區對你有幫助嗎？」已經把討論區放進對方的答案裡。換成「上次上課碰到聽不懂的地方，你接著做了什麼？」才有機會聽到他真正的做法。",
+          "接著追問「你等了多久？」或「最後怎麼解決的？」",
+          "有人想找到過去的解答，有人需要當下就有人回覆。前者值得先看看既有內容好不好找，後者還得釐清誰能回覆、多久能回覆。這些都是要帶進訪談確認的方向。"
         ],
         [
-          "我把檢查和重做的時間也算進去",
-          "我在 1111 人力銀行寫開發工單時，主管提供了共用的文件架構。我另外提議做兩套 AI 工具，一套把規格畫成流程圖，另一套做出可以實際操作的原型。我整理了產出規則和格式，也分享給其他產品經理參考。",
-          "這裡有個麻煩。規格、流程圖和原型都出自同一段文字。原稿寫錯的地方，三份可能錯得一模一樣。我會先對照團隊最後的決議，寫下幾個操作後應該出現的結果，再去試原型，特別看中途取消和失敗重試。",
-          "以一份中型工單來說，我估算自己從分析需求、撰寫到檢查，原本約需三天，用了這套做法後約需一天。",
-          "現在評估一個新工具，我會算到同事拿到東西、可以接著做事的那一刻。如果我省下兩小時，卻讓接手的人得花半天查哪些內容能信，我會先改交付方式。",
-        ],
+          "把核對和重做的時間算進去",
+          "在 1111 人力銀行做產品規劃時，我曾遇過 AI 多寫了一項沒討論過的功能。這類錯誤最容易在比對文件時被忽略，因為規格、流程圖和原型可能沿用同一份初稿。",
+          "我把核對的順序往前移。先用初稿確認範圍，從團隊決議列出操作後應該發生的結果，再照著這些條件試原型。遇到取消或重試，就多走一步，看看回到原畫面後留下了哪些資料。",
+          "**三份文件互相吻合，只能說明它們寫得一致。** 真正要核對的是當初大家答應做什麼。要是每次都得重新翻完整份會議紀錄，我會先把決議的出處補進初稿，再評估這套做法省下多少時間。"
+        ]
       ],
       [
         [
-          "Before I hand a task to AI, I imagine the draft is done and it’s my turn to sign off. What would I open to check whether it’s accurate?",
-          "If I can answer quickly, the task is usually worth trying. If checking one sentence would mean replaying a two-hour recording, I’ll ask for a timestamp with every conclusion.",
-          "I also think about who will act on a mistake. For a reading summary I’ll use tomorrow, I can always reopen the original. If people will use the output to schedule staff or promise delivery dates, I verify each commitment before I share it.",
+          "“Sales wants to ship on Friday. The factory will let us know on Wednesday.” Which date belongs on the calendar?",
+          "Consider what happens if an AI summary says “Ship on Friday.” Support might tell the customer to arrange delivery. Nobody at the factory has confirmed that the order can leave on Friday.",
+          "Before I delegate a task, I ask two questions. **What can I check the answer against? Who will act on it?** Those answers determine how thoroughly I review the result and when I need to speak to someone."
         ],
         [
-          "I separate requests from commitments",
-          "When summarizing meetings, I pay particular attention to words like “hoping,” “expecting,” and “confirmed.” They’re easy to drop when ten minutes of discussion become one sentence.",
-          "Suppose the discussion was “Sales wants to ship on Friday. The factory will let us know on Wednesday whether it can.” If the notes just say “Ships Friday,” the customer might book an installer around that date.",
-          "I ask AI to separate decisions from open questions and include the speaker and a quote or timestamp for each. **The calendar entry we can make after this meeting is a Wednesday check-in with the factory.** Scheduling the shipment comes after the factory agrees.",
-          "Before reusing this approach for every meeting, I’d run one more test. I’d change “The factory will let us know on Wednesday” to “The factory has confirmed it can ship on Friday” and see whether the second version lands under confirmed decisions.",
-          "I check for errors in both directions. Treating a request as a promise can cause trouble. Leaving a settled decision on the open list can hold up the next person, too.",
+          "Separate a requested date from a commitment",
+          "In this example, Friday is a request. Wednesday is when the factory expects to respond. I can schedule a follow-up for Wednesday and leave the shipping date open.",
+          "I keep decisions and open items separate in meeting notes. Each item retains a speaker and a quote or a timestamp. When a decision affects a schedule, I listen to the relevant passage. If the accounts differ, I check with the owner before passing on a date.",
+          "For a one-off summary, I can check each line. To reuse the process, I also need to know whether a new instruction broke something that previously worked.",
+          "Anthropic recommends testing situations where an action should occur alongside those where it should not. Change just one detail in the example. “The factory has confirmed it can ship on Friday.” Friday now belongs on the confirmed schedule.",
+          "Marking both dates as tentative might seem cautious, but support could miss the chance to notify the customer. Checking both versions tells me whether the instruction distinguishes a request from a commitment."
         ],
         [
-          "When I don’t know the answer, I use AI to prepare questions",
-          "I read a Nielsen Norman Group article comparing AI-generated responses with interviews with real people. On the subject of online courses, the AI was enthusiastic about discussion forums. The learners the researchers interviewed were far less convinced.",
-          "That’s an easy trap to fall into when working on an unfamiliar product. The less I know about an industry, the harder it is to hear what a polished answer leaves out.",
-          "If I were planning a course, I’d ask AI to list ways learners might look for help. Then I’d ask someone who took the course to walk me through the last time they got stuck. What did you try first? How long did it take? How did you resolve it?",
-          "If a helpful colleague sat next to them, I’d ask what they did on days that colleague was away. After listening to several learners, I’d have a better sense of whether they needed a place to ask questions or someone who could answer in time.",
+          "When the evidence is missing, talk to people",
+          "I can replay a meeting recording. What can I use to check a plausible claim about people who use a product I barely know?",
+          "Nielsen Norman Group compared a simulated learner with people taking self-paced online courses. The AI described discussion forums as useful for understanding material and meeting others. Most actual participants reported little use for the forums and found the exchanges contrived.",
+          "That example changes how I would open an interview. “Was the forum helpful?” puts the forum in the learner’s mind. “What did you do the last time a lesson stopped making sense?” leaves room for their own account.",
+          "I can then ask how long they waited and what finally helped. Someone looking for an existing explanation might need better search. Someone who needs an immediate reply raises questions about availability and response times. Those are possibilities to check in interviews."
         ],
         [
-          "I count the time spent checking and redoing work",
-          "At 1111 Job Bank, my manager provided a shared template for development tickets. I proposed two AI tools, one to turn specifications into flowcharts and another to build interactive prototypes. I defined the generation rules and output formats and shared them with other product managers.",
-          "There’s a catch. The spec, the flowchart, and the prototype all start with the same text. All three can be wrong in exactly the same way. I check the team’s latest decisions and write down the results I expect before trying the prototype. I pay particular attention to canceling partway through and retrying after a failure.",
-          "For a medium-sized ticket, I estimate that my own time for analysis, writing, and review went from about three days to one.",
-          "When I evaluate a new tool, I keep counting until my colleague has what they need to start work. If I save two hours and they spend half a day figuring out what to trust, I’ll change how I hand things over.",
-        ],
-      ],
+          "Count the time it takes to review and redo the work",
+          "At 1111 Job Bank, I saw AI add an unrequested feature to a draft. An error like that can survive a comparison of the spec, the flow and the prototype because all three can share the same starting point.",
+          "I moved the first check earlier. I confirmed scope from the draft and drew up expected outcomes from team decisions before testing the prototype. After cancellation or retry, I checked which data remained on screen.",
+          "**Three matching documents show that they agree with one another.** I still need to compare them with what the team agreed to build. If I have to reread every meeting transcript each time, I add a reference to the original decision before estimating the time saved."
+        ]
+      ]
     ]
-  },
+  }
 }

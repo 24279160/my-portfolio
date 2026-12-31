@@ -16,18 +16,18 @@ def parse_document(text):
     return h.fromstring(text, parser=h.HTMLParser(huge_tree=True))
 roots = {path:parse_document(doc) for path,doc in data['pages'].items()}
 names = {path:'read-'+html.xpath('//*[@data-page]/@data-page')[0] for path,html in roots.items() if not path.startswith('/en/')}
-assert len(names)==13 and len(roots)==26 and names['/']=='read-home'
+assert len(names)==15 and len(roots)==30 and names['/']=='read-home'
 assert all('/en'+p in roots for p in names)
 paths = [p for p in roots['/'].xpath('//main//article//a[starts-with(@href,"/")]/@href') if p in names and p not in ('/','/workflow/') and not p.startswith('/notes/')]
 paths = list(dict.fromkeys(paths))
 assert len(paths)==5,paths
 paths.append('/notes/')
 cards=roots['/notes/'].xpath('//main//a[contains(concat(" ",normalize-space(@class)," ")," wn-card ")]/@href')
-assert len(cards)==5 and len(set(cards))==5, cards
+assert len(cards)==7 and len(set(cards))==7, cards
 paths.extend(cards)
 paths.append('/workflow/')
 assert set(paths)==set(names)-{'/'}, paths
-labels = {'/notes/ai/':'AI 查證方法','/notes/':'全部工作筆記','/notes/wire-stunts/':'商品組合規劃','/notes/prd/':'需求撰寫與驗收','/actorcore/':'ActorCore','/content-store/':'Content Store','/xr/':'警政 XR','/1111/':'1111 求職 App','/bus-plus/':'Bus+ 團隊提案','/notes/summer/':'暑期產品策略','/notes/campaign/':'跨部門需求','/workflow/':'AI 協作'}
+labels = {'/notes/interviews/':'07　使用者訪談','/notes/schedule/':'08　專案排程','/notes/ai/':'AI 查證方法','/notes/':'全部工作筆記','/notes/wire-stunts/':'商品組合規劃','/notes/prd/':'需求撰寫與驗收','/actorcore/':'ActorCore','/content-store/':'Content Store','/xr/':'警政 XR','/1111/':'1111 求職 App','/bus-plus/':'Bus+ 團隊提案','/notes/summer/':'暑期產品策略','/notes/campaign/':'跨部門需求','/workflow/':'AI 協作'}
 normalized = lambda t: re.sub(r'\s+','',t)
 image_ids = {}
 excerpts = []
@@ -57,15 +57,20 @@ def embed(node):
 reader=h.Element('div',id='read-only')
 top=h.Element('div',{'class':'index'})
 stamp=h.Element('strong')
-stamp.text='鄭人豪　／　完整作品集 V24'
+stamp.text='鄭人豪　／　完整作品集 V26'
 top.append(stamp)
-for path in paths:
+quick = ['/workflow/', '/', '/notes/', '/notes/prd/', '/notes/wire-stunts/', '/notes/summer/', '/notes/campaign/', '/notes/ai/']
+reading_order=quick+[p for p in paths if p not in quick]
+assert len(reading_order)==len(names) and set(reading_order)==set(names)
+labels['/']='作品集首頁'
+for path in reading_order:
     top.append(link(labels[path], names[path]))
+top.insert(1,link('文件範例', 'read-home-projects'))
 reader.append(top)
 hint=h.Element('p',{'class':'sample-note'})
-hint.text='目前為靜態閱讀版。若要搜尋文章、操作履歷健檢、更新提醒或切換英文，請下載這份 HTML，以 Chrome、Edge 或 Safari 開啟並允許 JavaScript。'
+hint.text='本版更新文件範例、AI 協作與工作筆記 01–05。這裡是靜態閱讀版，下載後用 Chrome、Edge 或 Safari 開啟並允許 JavaScript，即可切換中英文、對照文件與試用活動通行碼。'
 reader.append(hint)
-for ordinal,path in enumerate(['/']+paths):
+for ordinal,path in enumerate(reading_order):
     doc=roots[path]
     id_=names[path]
     main=doc.xpath('//main')[0]
@@ -128,9 +133,19 @@ for ordinal,path in enumerate(['/']+paths):
     if path=='/workflow/':
         # The offline reader has no React controls. Include every exercise as a
         # native disclosure, using the exact copy from the same React project.
+        # Each interactive tab becomes a named subsection when scripts are off.
+        tab_names=[b.text_content() for b in main.xpath('.//button[@role="tab"]')]
+        panels=select(main,'pass-stage')
+        assert tab_names==['需求規格','操作流程','互動原型'] and len(panels)==3
+        for title,panel in zip(tab_names,panels):
+            heading=h.Element('h3')
+            heading.text=title
+            panel.insert(0,heading)
+            panel.attrib.pop('hidden',None)
+        strip(select(main,'pass-stages')[0])
         workflow=(ROOT/'src/Workflow.jsx').read_text()
         for panel,start,stop,fields,total in [
-            ('review','const topics=[','const groups=[',['我先確認','交給 AI','我的判斷'],8),
+            ('task-catalog','const topics=[','const groups=[',['我先確認','交給 AI','我的判斷'],8),
             ('revisions','const problems=[','const selected=',['發現的問題','我怎麼改','怎麼驗證'],5)]:
             chunk=workflow.split(start,1)[1].split(stop,1)[0]
             rows=re.findall(r"t\('([^']*)',",chunk)
@@ -153,7 +168,7 @@ for ordinal,path in enumerate(['/']+paths):
     if path!='/':
         bar=h.Element('div',{'class':'index'})
         label=h.Element('strong')
-        label.text=f'{ordinal:02}　{labels[path]}'
+        label.text=labels[path]
         bar.append(label)
         bar.append(link('回首頁 ↑','read-home'))
         article.append(bar)
@@ -173,7 +188,11 @@ for ordinal,path in enumerate(['/']+paths):
                 continue
             target=names[route]
             if ref.fragment and ref.fragment!='top':
-                target+='-'+ref.fragment
+                # The tabs are buttons and disappear from the static reader.
+                anchor=ref.fragment
+                if route=='/' and (anchor.startswith('sample-doc-') or anchor in ('pass-invite','pass-short')):
+                    anchor='pass-demo'
+                target+='-'+anchor
             a.set('href','#'+target)
     for node in main.xpath('.//comment()'):
         node.drop_tree()
@@ -235,6 +254,9 @@ for ordinal,path in enumerate(['/']+paths):
     if path.startswith('/notes/'):
         for button in main.xpath('.//button[.//img]'):button.drop_tag()
     for node in main.xpath('.//button|.//svg|.//input|.//script|.//style'):
+        if node.tag=='svg' and path in cards[:2] and node.xpath('ancestor::*[@data-figure]'):
+            # Preserve arrows and icons in place. Their order conveys the flow.
+            continue
         if path.startswith('/notes/') and node.tag=='svg' and node.get('role')=='img':
             stills.append((node.getparent(),node))
             node.getparent().remove(node)
@@ -250,7 +272,12 @@ for ordinal,path in enumerate(['/']+paths):
         if img is not None:node.getparent().replace(node,img)
         else:strip(node)
     for el in main.iterdescendants():
+        field=path in cards[:2] and el.xpath('ancestor-or-self::*[@data-figure]')
+        if field and el.xpath('ancestor-or-self::svg'):
+            continue
         for attr in list(el.attrib):
+            if field and (attr.startswith('data-') or attr in ('style','aria-label','role','aria-hidden')):
+                continue
             if attr not in ('href','id','class','src','alt','colspan','rowspan','scope','target','rel','lang','width','height','title'):
                 del el.attrib[attr]
     for node in select(main,'ac-reference'):node.set('open','open')
@@ -263,7 +290,9 @@ for ordinal,path in enumerate(['/']+paths):
     if path!='/':
         bar=h.Element('div',{'class':'end'})
         bar.append(link('回作品集首頁 ↑','read-home'))
-        if ordinal<len(paths):bar.append(link(labels[paths[ordinal]]+' →',names[paths[ordinal]]))
+        if ordinal+1<len(reading_order) and reading_order[ordinal+1]!='/':
+            nxt=reading_order[ordinal+1]
+            bar.append(link(labels[nxt]+' →',names[nxt]))
         article.append(bar)
     reader.append(article)
 
@@ -285,7 +314,7 @@ header[hidden],#openbar[hidden]{display:none}
 #read-only .wn-jump{text-decoration:underline}
 #read-only .wn-body article,#read-only .wn-body blockquote{margin:18px 0}
 #read-only .wn-body blockquote{padding:8px 15px;border-left:3px solid #ec8e4b}
-#read-only #read-prd table,#read-only #read-wire table{min-width:0;text-align:left}
+#read-only :is(#read-prd,#read-wire,#read-interviews,#read-schedule) table{min-width:0;text-align:left}
 #read-only .wn-card .wn-meta{display:flex;gap:8px}
 #read-only .wn-toc{display:flex;gap:8px 15px;flex-wrap:wrap;margin:1em 0}
 #read-only .wn-toc small{margin-right:6px}
@@ -363,6 +392,10 @@ main:has(#read-only){display:block;overflow:visible}
 #read-only .career-links a,#read-only .method-links a{display:inline-block;margin:8px 16px 8px 0}
 #read-only .more-person img,#read-only .bio-hero img{width:min(44%,270px);border-radius:20px}
 #read-only .bio-notes img{max-width:500px;max-height:360px;object-fit:contain}
+#read-only .sample-shortcuts{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0}
+#read-only .sample-shortcuts a[href="#read-workflow"]{background:#0c5f52;color:white;border-radius:10px;text-decoration:none;padding:10px 15px}
+#read-only details>summary{font-weight:700;color:#125d52;cursor:pointer}
+#read-only #read-workflow-ticket-skill{padding:15px 20px;border:1px solid #cadfd8;border-radius:14px}
 #read-only .ai-reader details{padding:15px 0;border-top:1px solid #cbdad6}
 #read-only .ai-reader summary{font-weight:710;color:#125d52;cursor:pointer}
 #read-only .ai-reader p strong{color:#924616}
@@ -424,6 +457,9 @@ css+="""
 #read-only .wn-info .wn-meta{display:flex;gap:12px;color:#0e5e50;font-size:15px}
 #read-only .wn-supplement{text-align:right}
 """
+# Keep text, grid positions and labels in the two articles when JS is disabled.
+field_css=(ROOT/'src/styles/field.css').read_text(encoding='utf8')
+css+='\n'+field_css.replace('#landing','#read-only')
 def swap(a,b):
     global source
     assert source.count(a)==1,a[:50]
@@ -438,7 +474,7 @@ for(const [path,id] of Object.entries(data.images)){
 }''')
 data['images']=image_ids
 swap(packed,json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))
-source=re.sub(r'(<title>).*?(</title>)',r'\1鄭人豪｜作品集・完整作品集 V24\2',source,count=1)
+source=re.sub(r'(<title>).*?(</title>)',r'\1鄭人豪｜完整作品集 V26\2',source,count=1)
 final=parse_document(source)
 ids=final.xpath('//*[@id]/@id')
 assert len(ids)==len(set(ids)), [k for k in set(ids) if ids.count(k)>1]
@@ -454,6 +490,12 @@ for key,count in sections.items():
     assert len(final.get_element_by_id(key).xpath('.//section'))==count
 assert not final.xpath('//*[@id="read-only"]//button|//*[@id="read-only"]//input')
 static=final.get_element_by_id('read-only')
+assert static.xpath('./article[1]/@id')==['read-workflow']
+for path in cards[:2]:
+    rendered=final.get_element_by_id(names[path])
+    original=parse_document(data['pages'][path])
+    assert rendered.xpath('.//*[@data-figure]/@data-figure')==original.xpath('//main//*[@data-figure and not(ancestor::dialog)]/@data-figure')
+
 assert len(select(static,'xr-static'))>=2 and select(static,'wire-docs')
 assert not any(select(static,key) for key in ('xr-interactive','offer-views','offer-now','bus-lab','bus-interactive'))
 assert INPUT.resolve()!=OUTPUT.resolve()

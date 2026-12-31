@@ -21,7 +21,7 @@ export default function Home(){
    [t('「我的履歷」健檢入口如期上線。改版後，健檢各入口合計成功啟動逾 1 萬次，含重複啟動。','The My Résumés update shipped on time. After release, all entry points together recorded over 10,000 successful review starts, including repeats.'),
     t('規劃首頁、履歷列表及應徵流程的更新提醒。求職者可先應徵，更新一份履歷後，三處提醒同步解除。','I defined reminders on the home screen, résumé list and application form. Applicants can apply first. Updating one résumé clears all three reminders.'),
     t('依我的估算，導入 AI 輔助後，一份中型工單連同人工檢查從約 3 天縮短至約 1 天。','I estimate a medium-sized ticket took me about a day with AI, down from three days, including manual checks.')],
-   [[en?'/en/1111/':'/1111/',t('履歷健檢','Résumé reviews')],[workflow+'#review',t('看 AI 協作與驗證','See how I use and check AI')]]],
+   [[en?'/en/1111/':'/1111/',t('履歷健檢','Résumé reviews')],[workflow+'#pass-case',t('看我用 AI 核對規格與原型','How I check specs and prototypes with AI')]]],
   ['2024.10 – 2026.03',t('甲尚 Reallusion','Reallusion'),t('商品化經理','Commercialization Manager'),
    t('參與 ActorCore 的 AI 描述式搜尋規劃，協調主題分類與篩選機制改版，並負責 Content Store 商品企劃與上市。','I helped plan search by description, coordinated new themes and filters on ActorCore and planned product launches for the Content Store.'),
    [t('將各分類的設計內容分兩週交付，讓設計與前端同週動工。','Two weeks of phased handoffs let design and front-end work start in the same week.'),
@@ -56,7 +56,7 @@ export default function Home(){
    <span>{t('參與規劃 ','I helped plan the AI search flow for ')}<a href="https://actorcore.reallusion.com/3d-motion" target="_blank" rel="noopener noreferrer" aria-label={t('ActorCore 官網，另開分頁','ActorCore website, opens in a new tab')}>ActorCore</a>{t(' 的 AI 搜尋流程，並負責 ', ' and planned product pages for the ')}<a href="https://www.reallusion.com/contentstore/" target="_blank" rel="noopener noreferrer" aria-label={t('Content Store 官網，另開分頁','Content Store website, opens in a new tab')}>Content Store</a>{en?<>. All <b>10+</b> products launched on schedule.</>:<> 的商品頁規劃，超過 <b>10 項商品</b>皆如期上架。</>}</span>
   </li>
  </ul>
- <div className="choices"><a className="primary" href="#selected">{t('看精選作品','View work')} <span>↓</span></a><a href={workflow}>{t('看 AI 協作','AI workflow')} <span>↗</span></a></div>
+ <div className="choices"><a className="primary" href="#selected">{t('看精選作品','View work')} <span>↓</span></a><a href={workflow}>{t('用 AI 做原型','AI prototyping')} <span>↗</span></a></div>
  </div>
  <Portrait/>
  </section></div>

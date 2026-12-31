@@ -1,6 +1,6 @@
 import {strict as assert} from 'node:assert'
 import {readFile,readdir,stat} from 'node:fs/promises'
-import {notes} from '../src/noteCatalog.js'
+import {notes,noteTopics,matchNote,topicLabel} from '../src/noteCatalog.js'
 import {pages,identify,basePage,localeKey} from '../src/pages.js'
 
 const documents=new Map(), images=new Set()
@@ -152,7 +152,11 @@ assert.equal((get('store').match(/class="pk-tile"/g)||[]).length,12)
 for(const term of ['超過 10 個','全部如期上架','pack-controls'])assert(get('store').replace(/<\/?(?:strong|b)>/g,'').includes(term),term)
 assert(get('en').includes('NT$1 million'));assert(get('en-actor').includes('back-end team'))
 for(const id of ['actor','store','xr','job','bus'])assert(get(id).includes('class="case-outcome"'),id)
-for(const {raw} of documents.values())assert(!/角色圖|動作圖|主題圖|製圖工時|14\s*項/.test(raw),'Remove obsolete copy')
+// Only the new scheduling article discusses theme artwork as a deliverable.
+for(const [route,{raw}] of documents){
+ assert(!/角色圖|動作圖|製圖工時|14\s*項/.test(raw),route+' remove obsolete copy')
+ if(route!=='/notes/schedule/')assert(!raw.includes('主題圖'),route+' remove obsolete copy')
+}
 for(const id of ['store','en-store','actor','en-actor'])assert(!/Reusing an existing campaign page|沿用既有活動頁/.test(get(id)),'Keep the campaign story in the work note')
 
 assert(get('store').includes('營運經理負責'))
@@ -190,7 +194,9 @@ for(const id of ['en','home']){
  assert(get(id).includes('class="portrait-plane"')&&get(id).includes('class="portrait-sketch"'))
  assert(get(id).includes('class="win-number"'))
 }
-assert.equal(documents.size,26,'Two languages × thirteen pages')
+assert.equal(documents.size,30,'Two languages × fifteen pages')
+const articleOrder=['interviews','schedule','prd','wire','summer','campaign','ai']
+assert.deepEqual([...noteTopics].sort(),['ai','planning','project','research','strategy'])
 for(const en of [false,true]){
  const home=localeKey('home',en)
  const flow=localeKey('workflow',en)
@@ -202,19 +208,37 @@ for(const en of [false,true]){
  const recent=paths(feed)
  const all=paths(get(archive))
  assert.equal(recent.length,3,home+' previews exactly three notes')
- assert.equal(all.length,5,archive+' lists all five notes')
+ assert.equal(all.length,7,archive+' lists all seven notes')
  assert.deepEqual(recent,all.slice(0,3),home+' previews are the three newest')
  assert(feed.includes('href="'+pages[archive].path+'"'),home+' link to all notes')
  assert(/<input [^>]*type="search"/.test(get(archive))&&page(archive).ids.includes('notes-search'),archive+' search')
- const titles=['summer','campaign','ai','wire','prd']
- assert.deepEqual(new Set(all),new Set(titles.map(name=>pages[localeKey(name,en)].path)))
- assert(recent.includes(pages[localeKey('wire',en)].path)&&recent.includes(pages[localeKey('prd',en)].path))
- for(const name of titles) {
+ const catalog=notes(en)
+ assert.deepEqual(all,articleOrder.map(name=>pages[localeKey(name,en)].path),archive+' publication order')
+ assert.deepEqual(catalog.map(note=>note.id),articleOrder)
+ assert.equal(topicLabel('research',en),en?'User research':'使用者研究')
+ const topicButtons=[...get(archive).matchAll(/<button [^>]*data-topic="([^"]*)"/g)].map(m=>m[1])
+ assert.deepEqual(topicButtons,['',...noteTopics],archive+' All plus five topics')
+ for(const [name,topic,keyword,next,related] of [
+   ['interviews','research','誘導性','schedule','/xr/#scenario'],
+   ['schedule','project','PMP','prd','/actorcore/#delivery']
+ ]){
+   const note=catalog.find(n=>n.id===name)
+   assert.equal(note.path,(en?'/en':'')+'/notes/'+name+'/')
+   assert.equal(note.topic,topic)
+   assert.equal(note.art,'/images/notes-'+name+'.webp')
+   assert.equal(note.related[0],(en?'/en':'')+related)
+   assert.deepEqual(catalog.filter(n=>matchNote(n,keyword)).map(n=>n.id),[name])
+   const article=get(localeKey(name,en))
+   assert(article.includes('href="'+note.related[0]+'"'),name+' related case')
+   assert(article.includes('href="'+pages[localeKey(next,en)].path+'"'),name+' next note')
+ }
+ for(const name of articleOrder) {
     const id=localeKey(name,en)
     assert(get(id).includes('href="'+pages[home].path+'#methods"')||get(id).includes('href="'+pages[archive].path+'"'),id+' notes return link')
  }
- expectImages(archive,['notes-summer.webp','notes-campaign.webp','notes-ai.webp','notes-wire.webp','notes-prd.webp'])
- expectImages(home,['notes-wire.webp','notes-prd.webp'])
+ const covers=articleOrder.map(name=>'notes-'+name+'.webp')
+ expectImages(archive,covers)
+ expectImages(home,covers.slice(0,3))
  assert(page(flow).ids.includes('revisions'),flow+' AI corrections anchor')
  assert(get(localeKey('wire',en)).includes('Wire Stunts'))
  const prdHTML=get(localeKey('prd',en)).split('<article')[1].split('</article>')[0]
@@ -225,7 +249,8 @@ for(const en of [false,true]){
  assert(!all.includes(pages[flow].path),'Keep the demo distinct from the AI article')
  for(const note of notes(en)){
     const id=localeKey(note.id,en), doc=get(id)
-    const start=doc.indexOf('<p class="wn-summary">'+note.summary+'</p>')
+    const summary=note.summary.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#x27;')
+    const start=doc.indexOf('<p class="wn-summary">'+summary+'</p>')
     assert(start>doc.indexOf('</h1>')&&start!==-1,id+' summary below heading')
     assert(start<doc.indexOf('class="wn-banner"'),id+' summary before cover')
     assert.equal(doc.match(/<p class="wn-summary">/g)?.length,1)
@@ -235,12 +260,16 @@ for(const en of [false,true]){
     assert.deepEqual(note.toc.length,note.content.length-1)
     for(const [slug] of note.toc)assert(page(id).ids.includes(slug))
     assert.equal(note.reading.length,2)
-    for(const [url] of note.reading)assert(doc.includes('href="'+url+'"'))
+    for(const [url] of note.reading)assert(doc.includes('href="'+url.replaceAll('&','&amp;')+'"'))
     assert(!/app\.notion\.com|私人參考|libfile_/.test(doc))
     const plain=doc.split('<article>')[1].split('</article>')[0].replace(/<[^>]*>/g,'').replaceAll('&#x27;',"'").replaceAll('&quot;','"').replaceAll('&amp;','&')
     let offset=0
     for(const paragraph of note.content.flat()){
      const text=paragraph.replaceAll('**','')
+     if(text.startsWith('@')){
+       assert(doc.includes('data-figure="'+text.slice(1)+'"'),id+' missing figure '+text)
+       continue
+     }
      const pos=plain.indexOf(text,offset)
      assert(pos>=offset,id+' missing paragraph '+text.slice(0,30))
      offset=pos+text.length
@@ -257,6 +286,19 @@ for(const en of [false,true]){
 
  assert(get(home).includes('id="cover-preview-display"'))
  assert(page(flow).ids.includes('review'))
+ assert(get(home).includes('class="sample-ai" href="'+pages[flow].path+'"'))
+ assert(get(home).includes(en?'How I use AI for PRDs and prototypes':'看我如何用 AI 寫 PRD、做原型'))
+ assert(get(flow).includes(en?'How I work with AI, from PRD to prototype':'從 PRD 到互動原型，'))
+ for(const item of ['ticket-skill','work-library']){
+  const tag=get(flow).match(new RegExp('<details[^>]+id="'+item+'"[^>]*>'))?.[0]
+  assert(tag&&!tag.includes('open'),item+' should start collapsed')
+ }
+ assert.equal((get(flow).split('id="ticket-skill"')[1].split('</details>')[0].match(/<li>/g)||[]).length,4)
+ for(const target of ['sample-doc-0','sample-doc-1','pass-invite','pass-short'])assert(get(flow).includes('href="'+pages[home].path+'#'+target+'"'))
+ for(const n of [0,1,2]){
+  assert(page(flow).ids.includes('stage-'+n))
+  assert(page(flow).ids.includes('stage-content-'+n))
+ }
  assert(!pages[localeKey('about',en)])
  assert(get(home).includes(en?'10,000':'1 萬次'))
  assert(get(localeKey('job',en)).includes(pages[flow].path+'#review'))
@@ -269,7 +311,7 @@ for(const en of [false,true]){
  assert(!/ai10-(audit|flow)|ai-(sample|audit)-pick-|流程圖調整前後|我怎麼建立和驗證一套 Skill/.test(get(flow)))
  assert.equal((get(home).match(/class="story"/g)||[]).length,5)
  for(const name of ['actor','store','xr','job','bus'])assert(page(home).ids.includes('card-'+name))
- for(const name of ['home','actor','store','xr','job','bus','workflow','ai','summer','campaign','notes','prd','wire']){
+ for(const name of ['home','actor','store','xr','job','bus','workflow','notes',...articleOrder]){
   const raw=get(localeKey(name,en))
   assert.equal(raw.split('id="contact"').length,2)
   assert(raw.includes('mailto:a199b5c20@gmail.com')&&raw.includes('tel:+886903832322'))

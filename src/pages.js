@@ -1,6 +1,6 @@
 import {notes,workflowInfo} from './noteCatalog.js'
 export const pages={
- notes:{path:'/notes/',title:'工作筆記｜鄭人豪',description:'瀏覽與搜尋鄭人豪的工作筆記。從產品策略、需求規劃、專案管理到 AI 協作，記下每個決定背後的考量。'},
+ notes:{path:'/notes/',title:'工作筆記｜鄭人豪',description:'瀏覽與搜尋鄭人豪的工作筆記。從使用者研究、產品策略、需求規劃、專案管理到 AI 協作，記下每個決定背後的考量。'},
  home:{path:'/',title:'鄭人豪 Ren Hao Zheng｜產品規劃與專案管理',description:'鄭人豪的產品規劃與專案管理作品集。收錄 ActorCore、Content Store、警政 XR、1111 求職 App 與 Bus+ 五個案例。'},
  actor:{path:'/actorcore/',title:'ActorCore｜AI 搜尋與 3D 素材探索體驗優化 · 鄭人豪',description:'依創作情境規劃主題分類、篩選與後台設定。從 AI 描述式搜尋到跨系列選材，示範工程與設計如何分批交付。'},
  store:{path:'/content-store/',title:'Content Store｜3D 商品企劃、上市營運與系列延伸 · 鄭人豪',description:'從 HD Alien Mixer 角色套組到 Wire Stunts 三款動作商品，整理商品規劃、創作者協作及上市後的營運調整。'},
@@ -21,7 +21,7 @@ export function identify(path) {
 }
 pages.en.description='A bilingual portfolio of five projects in product planning and project management, with interactive prototypes and delivery examples.'
 const englishCases={
- notes:['Work notes','Browse and search notes on product strategy, requirements, project management and working with AI.'],
+ notes:['Work notes','Browse and search notes on user research, product strategy, requirements, project management and working with AI.'],
  actor:['ActorCore | AI search and 3D asset discovery','Explore the search modes, theme filters, campaign editor and delivery plan for a 3D marketplace.'],
  store:['Content Store | Planning and launching 3D products','Compare three stunt motion packs, their product pages, demos and production footage.'],
  xr:['Police XR | Cross-device training','Explore a fictional training exercise from instructor and trainee perspectives, then review an individual event.'],

@@ -7,7 +7,7 @@ const source=fs.readFileSync(process.argv[3]||__dirname+'/../preview.html','utf8
 const unpack=text=>JSON.parse(text.split('const data=')[1].split('\nconst one=q')[0])
 const origin=unpack(source)
 const bundle=unpack(raw)
-assert.equal(Object.keys(origin.pages).length,26)
+assert.equal(Object.keys(origin.pages).length,30)
 assert.deepEqual(Object.keys(origin.pages).sort(),Object.keys(bundle.pages).sort())
 for(const [path,body] of Object.entries(origin.pages))assert(body===bundle.pages[path],path+' changed during packaging')
 assert.deepEqual(Object.keys(origin.videos).sort(),Object.keys(bundle.videos).sort())
@@ -18,8 +18,11 @@ for(const [path,body] of Object.entries(origin.videos)){
 }
 assert(origin.js===bundle.js,'Browser JavaScript changed during packaging')
 assert.deepEqual(Object.keys(bundle.images).sort(),Object.keys(origin.images).sort())
-assert(header.includes('完整作品集 V24'))
+assert(header.includes('完整作品集 V26'))
 assert(header.includes('<header hidden>'))
+for(const id of ['shortcuts','go-projects','go-workflow','go-notes','gohome','openbar','closebar']){
+ assert(header.includes('id="'+id+'"'),'Missing preview control '+id)
+}
 for(const [path,page] of Object.entries(origin.pages)){
  if(path.startsWith('/en/'))continue
  const id=page.match(/data-page="([^"]+)"/)[1]
@@ -47,7 +50,7 @@ const fake={
  documentElement:{},
  querySelector(q){
   if(assets[q])return {getAttribute:name=>{assert.equal(name,'src');return assets[q]}}
-  return state[q]??={replaceChildren(target){current=target;target.onload()},focus(){}}
+  return state[q]??={replaceChildren(target){current=target;target.onload()},focus(){},setAttribute(name,value){this[name]=value}}
  },
  querySelectorAll(){return sizes},
  createElement(){
@@ -109,6 +112,17 @@ const checkPage=page=>{
  }
 }
 checkPage('home')
+assert.equal(focus,'projects')
+assert.equal(state['#shortcuts'].hidden,false)
+assert.equal(state['#go-projects']['aria-current'],'page')
+assert.equal(state['#back'].disabled,true)
+for(const [hash,route] of [['','/#projects'],['projects','/#projects'],['workflow','/workflow/'],['01','/notes/prd/'],['02','/notes/wire-stunts/'],['03','/notes/summer/'],['04','/notes/campaign/'],['05','/notes/ai/'],['07','/notes/interviews/'],['08','/notes/schedule/'],['notes','/notes/'],['methods','/#methods'],['/','/'],['/en/notes/schedule/','/en/notes/schedule/'],['/xr/#scenario','/xr/#scenario'],['/bad/','/']]){
+ assert.equal(vm.runInContext('initialRoute('+JSON.stringify(hash)+')',context),route)
+}
+for(const [key,id] of [['#go-workflow','workflow'],['#go-notes','notes'],['#go-projects','home'],['#gohome','home']]){
+ state[key].onclick();checkPage(id)
+ assert.equal(state[key]['aria-current'],'page')
+}
 go('/1111/');checkPage('job')
 state['#gohome'].onclick()
 checkPage('home')
@@ -120,13 +134,20 @@ state['#gohome'].onclick()
 checkPage('home')
 for(const locale of ['', '/en']){
  go(locale+'/#methods');assert.equal(focus,'methods')
+ for(const action of ['sample-doc-0','sample-doc-1','pass-demo','pass-short','pass-invite']){
+  assert.equal(vm.runInContext('initialRoute('+JSON.stringify(action)+')',context),'/#'+action)
+  if(!origin.pages[locale+'/'].includes('id="'+action+'"'))continue
+  go(locale+'/#'+action)
+  assert.equal(focus,['pass-invite','pass-short'].includes(action)?'pass-demo':action)
+  assert(markup().includes('data-sample-hash="#'+action+'"'),'Missing sample action '+action)
+ }
  const notes=locale+'/notes/'
  const notesId=locale?'en-notes':'notes'
  assert(markup().includes('href="'+notes+'"'),'Missing archive on '+locale)
  go(notes)
  checkPage(notesId)
  assert.equal(typeof filterListener,'function')
- for(const slug of ['summer','campaign','wire-stunts','prd','ai']){
+ for(const slug of ['interviews','schedule','summer','campaign','wire-stunts','prd','ai']){
   const href=notes+slug+'/'
   assert(markup().includes('href="'+href+'"'),'Missing note '+href)
   go(href)
@@ -185,6 +206,12 @@ languageListener({detail:{route:'/bus-plus/#solution',en:false}})
 assert.equal(vm.runInContext('activePath',context),'/bus-plus/#solution')
 languageListener({detail:{route:'/en/bus-plus/#solution',en:true}})
 assert.equal(vm.runInContext('activePath',context),'/en/bus-plus/#solution')
+assert.equal(state['#go-workflow'].textContent,'AI workflow')
+assert.equal(state['#go-notes'].textContent,'All notes')
+for(const [key,id] of [['#go-projects','en'],['#go-workflow','en-workflow'],['#go-notes','en-notes'],['#gohome','en']]){
+ state[key].onclick();checkPage(id)
+ assert.equal(state[key]['aria-current'],'page')
+}
 go('/en/#card-bus');checkPage('en');assert.equal(focus,'card-bus')
 go('/bus-plus/');checkPage('bus')
 for(const b of sizes){b.onclick();assert.equal(current.style.width,b.dataset.width)}
@@ -201,4 +228,4 @@ assert.equal(state['#openbar'].hidden,false)
 state['#openbar'].onclick()
 assert.equal(state.header.hidden,false)
 assert.equal(state['#openbar'].hidden,true)
-console.log('PASS V24, 26 bilingual pages, language events, videos, JS and images, no page dropdown, toolbar, offline navigation, contact links, image mapping, scroll restoration, viewport selector and case anchors.')
+console.log('PASS V26, 30 bilingual pages, document and AI workflow shortcuts, numbered articles, sample actions, language events, videos, JS and images, no page dropdown, toolbar, offline navigation, contact links, image mapping, scroll restoration, viewport selector and case anchors.')

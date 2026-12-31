@@ -1,4 +1,6 @@
 import {useState} from 'react'
+import {ArrowLeft,ChevronDown} from 'lucide-react'
+import PassStudy from './PassStudy.jsx'
 import {workflowInfo} from './noteCatalog.js'
 import {useEnglish} from './language.js'
 import {Header, Footer} from './SiteFrame.jsx'
@@ -7,7 +9,7 @@ import './styles/ai10.css'
 function Review(){
  const en=useEnglish()
  const t=(zh,eng)=>en?eng:zh
- const [task,choose]=useState(0)
+ const [task,choose]=useState(3)
 
  const topics=[
   [t('需求規格 PRD','PRD'),
@@ -59,10 +61,14 @@ function Review(){
  const current=topics[task]
  const labels=[t('我先確認','My starting point'),t('交給 AI','AI’s part'),t('我的判斷','My decision')]
  return <>
-  <section className="frame lab8 ai10-work" id="review" tabIndex="-1">
-   <div className="over">02 / Work with AI</div>
-   <h2>{t('八項工作，我怎麼和 AI 分工','How I divide eight tasks with AI')}</h2>
-   <p>{t('我先想清楚團隊現在需要做什麼決定。要排優先順序，我請 AI 整理證據。大家對操作有不同想像，我就拿原型一起試。','I start with the decision in front of us. When setting priorities, I ask AI to organize evidence. When we picture different outcomes, we try the steps together in a prototype.')}</p>
+  <div id="review" tabIndex="-1"><PassStudy/></div>
+  <Revisions t={t}/>
+  <section className="frame lab8 ai10-work" id="task-catalog" tabIndex="-1">
+   <div className="over">04 / More applications</div>
+   <h2>{t('從產品規劃到改版公告，我還在哪些工作用 AI？','Where else do I use AI?')}</h2>
+   <p>{t('要排開發順序，我先看哪些資料能支持這項決定。要寫改版公告，我先查這一版實際交付了什麼。交給 AI 整理的內容不同，最後核對的依據也跟著變。','For prioritization, I start with evidence for each proposal. For release notes, I check what actually shipped. Each task needs a different source of truth.')}</p>
+   <details className="ai-fold" id="work-library">
+    <summary><span>{t('八項工作，我怎麼和 AI 分工','How I divide eight tasks with AI')}<small>{t('產品規劃、數據分析、使用者回饋與團隊溝通','Planning, data analysis, user feedback and team communication')}</small></span><ChevronDown size={22} aria-hidden="true"/></summary>
    <div className="lab-box">
     <div className="ai10-nav">
      {groups.map(([label,ids])=><div key={ids[0]} role="group" aria-label={label}>
@@ -75,16 +81,17 @@ function Review(){
      <dl>{labels.map((label,i)=><div key={i}><dt>{label}</dt><dd id={'ai-step-'+i}>{current[i+2]}</dd></div>)}</dl>
     </div>
    </div>
+   </details>
   </section>
-  <Revisions t={t}/>
   <section id="boundaries" className="frame lab8 ai10-work">
-   <div className="over">04 / Responsibility</div>
+   <div className="over">05 / Responsibility</div>
    <h2>{t('留給我和團隊的三個決定','Three decisions my team and I own')}</h2>
    <ul className="ai10-list">
     <li><b>{t('先做什麼','Priorities')}</b>{t('AI 可以列出選項。我會說明影響誰、為什麼現在要做，再和團隊依證據、成本及可用人力決定順序。','AI can lay out options. I explain who is affected and why timing matters. The team and I weigh evidence, cost and capacity before deciding what to do first.')}</li>
     <li><b>{t('做到哪裡','Scope')}</b>{t('我和設計、工程確認這一版的範圍與驗收標準。交付後有變更，我保留原文，補上改動原因和受影響的條件，再核對大家手上的版本。','I agree on scope and acceptance criteria with design and engineering. After handoff, I preserve the original, record why a change was made and which criteria it affects, then reconcile our copies.')}</li>
     <li><b>{t('上線後看什麼','Measurement')}</b>{t('我定義指標、觀察期間，並在上線後分析結果。工程負責確認事件有正確記錄和傳送。AI 協助整理資料，數字能支持哪些結論由我判斷。','I define metrics and the observation window, then analyze the release. Engineering verifies event logging and delivery. AI helps organize the data. I decide which conclusions the evidence supports.')}</li>
    </ul>
+    <aside className="time-estimate"><b>{t('約 3 天 → 約 1 天','~3 days → ~1 day')}</b><p>{t('這是我製作一份中型工單的個人估時。前後都包含需求分析、撰寫與人工檢查，導入後還會附上流程圖和互動原型。','My estimate for preparing a medium-sized ticket. Both times include analysis, writing and manual review. The later version also includes a flow and prototype.')}</p></aside>
    <a className="read-specific" href={en?'/en/#projects':'/#projects'}>{t('對照活動通行碼的規格、流程圖與原型','Compare the event pass spec, flow and prototype')} ↗</a>
   </section>
  </>
@@ -122,7 +129,7 @@ function Revisions({t}){
  const selected=problems[issue]
  return <section className="frame lab8 ai10-work" id="revisions" tabIndex="-1">
   <div className="over">03 / Iteration</div>
-  <h2>{t('看見問題後，我怎麼改 AI 的工作方式','How I revised the instructions after spotting mistakes')}</h2>
+  <h2>{t('AI 初稿裡的五種問題，我怎麼修正和驗證','Five problems I found in AI drafts and how I fixed them')}</h2>
   <p>{t('同一份需求交給 AI，規格、流程圖和原型可能各有一套理解。隨著工單反覆修改，我把常見的問題和同事的回饋寫進生成規則，也為每次修改留下檢查方法。','Given one brief, AI can produce a spec, flow and prototype that disagree. As I revised tickets, I turned repeated errors and feedback from colleagues into instructions, with a check for each change.')}</p>
   <div className="lab-box">
    <div className="ai10-options" role="group" aria-label={t('五個常見問題','Five recurring problems')}>
@@ -139,19 +146,17 @@ function Revisions({t}){
 export default function Workflow(){
  const en=useEnglish()
  const note=workflowInfo(en)
- const phrases=en?[note.title]:note.title.split(/(?<=，)|(?=從約)/u)
+ const phrases=en?[note.title]:note.title.split(/(?<=，)/u)
  const date=new Intl.DateTimeFormat(en?'en-US':'zh-TW',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}).format(new Date(note.date))
  const t=(zh,eng)=>en?eng:zh
  return <div id="landing" className="inside8 ai10" lang={en?'en':'zh-Hant'}>
   <Header page="workflow"/><main id="intro">
    <div className="welcome"><section className="frame workflow-head">
-    <div><div className="over">01 / AI workflow <time dateTime={note.date}>{en?date:date.replace(/([年月])/gu,' $1 ').replace('日',' 日')}</time></div>
+    <div><a className="back-samples" href={en?'/en/#projects':'/#projects'}><ArrowLeft size={17} aria-hidden="true"/>{t('文件範例','Document samples')}</a><div className="over">01 / AI workflow <time dateTime={note.date}>{en?date:date.replace(/([年月])/gu,' $1 ').replace('日',' 日')}</time></div>
     <h1>{phrases.map((part,i)=><span className="ai-title-part" key={part}>{part}{i===phrases.length-1&&<span>.</span>}</span>)}</h1>
     <p className="wn-summary">{note.summary}</p>
       <p>{t("在 1111 人力銀行，主管提供了共用的工單架構。我主動提議做兩套工具，分別用 AI 產出流程圖和互動原型。我設計生成規則與輸出格式，也分享給其他產品經理參考。","At 1111 Job Bank, my manager provided a common format for product tickets. I proposed two AI tools to generate user flows and interactive prototypes. I designed the instructions and output formats and shared them with other product managers.")}</p>
-      <p>{t('以 AI 履歷健檢為例，求職者想換一份職缺來比對履歷，勾選後又按「返回」，原本的職缺應該保留。假如 AI 把規格寫成「保留剛勾選的職缺」，流程圖和原型可能跟著錯。我會在原型裡試選另一份職缺再返回，看看最後留下的是哪一份。','For example, when someone considers changing the target job for an AI résumé review, Back should keep the original job. If AI writes “keep the newly checked job” in the spec, the flowchart and prototype may inherit that mistake. I try a different job in the prototype, go back and check which job remains.')}</p>
-    <div className="ai10-links"><a className="read-specific" href="#review">{t('看工作分工','Explore the tasks')} ↓</a><a className="read-specific" href="#revisions">{t('看我怎麼改規則','See how I revised the rules')} ↓</a></div></div>
-    <aside><b>{t('約 3 天 → 約 1 天','~3 days → ~1 day')}</b><p>{t('這是我製作一份中型工單的個人估時。前後都包含需求分析、撰寫與人工檢查，導入後還會附上流程圖和互動原型。','My estimate for preparing a medium-sized ticket. Both times include analysis, writing and manual review. The later version also includes a flow and prototype.')}</p></aside>
+    <div className="ai10-links"><a className="read-specific" href="#pass-case">{t('看通行碼案例','Explore the event pass')} ↓</a><a className="read-specific" href="#revisions">{t('看五種問題與修正方式','See five fixes')} ↓</a></div></div>
    </section></div>
    <Review/>
   </main><Footer/>

@@ -5,7 +5,7 @@ from zipfile import ZipFile,ZIP_DEFLATED
 from lxml import html
 from urllib.parse import urlsplit
 root=Path(__file__).resolve().parent.parent
-out=Path(sys.argv[1] if len(sys.argv)>1 else 'Ren-V24.zip').resolve()
+out=Path(sys.argv[1] if len(sys.argv)>1 else 'Ren-V26.zip').resolve()
 with tempfile.TemporaryDirectory() as temp:
     tmp=Path(temp)
     for name in ['index.html','package.json','package-lock.json','vite.config.js','postcss.config.js']:
@@ -48,7 +48,7 @@ for(const page of Object.values(pages)) page.path=(page.path.slice(1,-1).replace
     subprocess.run(['npm','run','build'],cwd=tmp,check=True)
     dist=tmp/'dist'
     pages={p.name:html.fromstring(p.read_text()) for p in dist.glob('*.html')}
-    assert len(pages)==26
+    assert len(pages)==30
     count=0
     for file,page in pages.items():
         for href in page.xpath('//@src|//@href|//@poster'):
@@ -61,5 +61,5 @@ for(const page of Object.values(pages)) page.path=(page.path.slice(1,-1).replace
             if target in pages:count+=1
     with ZipFile(out,'w',ZIP_DEFLATED,compresslevel=6) as archive:
         for p in sorted(dist.rglob('*')):
-            if p.is_file():archive.write(p,'Ren-V24/'+p.relative_to(dist).as_posix())
+            if p.is_file():archive.write(p,'Ren-V26/'+p.relative_to(dist).as_posix())
     print('Verified',len(pages),'pages with',count,'local links.',out.name)
