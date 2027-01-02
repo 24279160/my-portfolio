@@ -1,11 +1,14 @@
+import {SearchScope, ReleaseReview} from './AssetReviews.jsx'
+import reviewStyles from '../styles/asset-reviews.css?inline'
 import { Tradeoffs, Evaluation } from '../DecisionReview.jsx'
 import CaseIntro from '../CaseIntro.jsx'
 import {useEnglish} from '../language.js'
-import {ActorAnnotation} from '../ActorLabs.jsx'
+import {ActorAnnotation, AnnotationReview} from '../ActorLabs.jsx'
 import styles from '../styles/actor8.css?inline'
 import ThemeDemo from '../ThemeDemo.jsx'
 import OfferEditor from '../OfferEditor.jsx'
 import OfferMap from '../OfferMap.jsx'
+import ActorTour from '../ActorTour.jsx'
 import ActorSearch from '../ActorSearch.jsx'
 import { CaseNav, ZoomImage } from '../Widgets.jsx'
 
@@ -14,23 +17,18 @@ export default function ActorCore() {
   return (
 <div id="reader">
 <style>{styles}</style>
-<header className="bar wrap"><b>RH</b><span>{en?"Ren Hao Zheng / ActorCore":"鄭人豪 / ActorCore"}</span><a href={en?"/en/":"/"}>{en?"Home ↗":"回首頁 ↗"}</a></header><CaseNav id="actor"><a href="#overview">{en?"Overview":"概覽"}</a><a href="#context">{en?"Context":"背景"}</a><a href="#search">{en?"Search":"搜尋"}</a><a href="#annotation">{en?"Annotation":"標註"}</a><a href="#theme">{en?"Themes":"主題"}</a><a href="#offer">{en?"Offer page":"Offer 活動頁"}</a><a href="#delivery">{en?"Delivery":"交付"}</a><a href="#outcome">{en?"Outcomes":"成果"}</a></CaseNav>
+<style>{reviewStyles}</style>
+<header className="bar wrap"><b>RH</b><span>{en?"Ren Hao Zheng / ActorCore":"鄭人豪 / ActorCore"}</span><a href={en?"/en/":"/"}>{en?"Home ↗":"回首頁 ↗"}</a></header><CaseNav id="actor"><a href="#overview">{en?"Overview":"概覽"}</a><a href="#context">{en?"Store tour":"商城導覽"}</a><a href="#search">{en?"Search":"搜尋"}</a><a href="#annotation">{en?"Annotation":"標註"}</a><a href="#theme">{en?"Themes":"主題"}</a><a href="#offer">{en?"Offer page":"Offer 活動頁"}</a><a href="#delivery">{en?"Delivery":"交付"}</a><a href="#outcome">{en?"Outcomes":"成果"}</a><a href="#compatibility">{en?"Release QA":"相容性"}</a></CaseNav>
 <main className="wrap">
 <CaseIntro id="actor" en={en} />
 
 <section id="context">
-<div className="eyebrow"><span className="idx">02</span> Context</div>
+<div className="eyebrow"><span className="idx">02</span> Store tour</div>
 <div>
-<h2>{en?"How creators find and preview 3D assets":"創作者搜尋與預覽 3D 素材的方式"}</h2>
-<p>{en?"An animator may know the shot they want, like a frightened child turning to run, without knowing what the motion is called. Here are three ways to start looking for an asset.":"動畫師想拍「小孩受驚後轉身逃跑」的鏡頭，卻不一定知道動作名稱。我把常見的選材情境分成三種，分別對應到商城的搜尋和瀏覽入口。"}</p>
-<figure className="photoarea">
-<div className="gallery"><ZoomImage src="/images/actorcore.jpg" alt={en?"ActorCore character list with a pack preview on the right":"ActorCore 的角色列表與右側套組預覽"} width={1911} height={959}/></div>
-<figcaption>{en?"After applying filters, creators can preview the characters in a pack on the right.":"篩選角色後，可在右側預覽套組收錄的人物。"} <span>{en?"Enlarge image":"點圖放大"}</span></figcaption></figure>
-<div className="lanes">
-<div><small>01 SEARCH</small><b>{en?"Know the product name":"知道商品名稱"}</b><span>{en?"Search by keyword.":"用關鍵字找特定商品"}</span></div>
-<div><small>02 SEARCH</small><b>{en?"Have a scene or action in mind":"已有動作或情境構想"}</b><span>{en?"Switch to Deep Search and describe it.":"切換到 Deep Search 輸入描述"}</span></div>
-<div><small>03 BROWSE</small><b>{en?"Want to compare collections":"想比較不同系列"}</b><span>{en?"Browse related products by theme.":"從主題頁瀏覽相關商品"}</span></div></div>
-<p>{en?"Search helps creators find a specific asset. A theme page lets them compare packs from different collections for the same scene.":"搜尋功能適合用來找特定素材。若要為同一個場景挑選多套動作，創作者也可以從主題頁瀏覽不同系列。"}</p></div></section>
+<h2>{en?'How do creators find the right 3D assets in ActorCore?':'創作者如何在 ActorCore 找到適合的 3D 素材？'}</h2>
+<ActorTour en={en}/>
+<p>{en?'I used three starting points to plan the store’s navigation. A known title calls for a keyword search. An action in a storyboard calls for a description. A scene that needs a whole set of motions benefits from browsing packs by theme.':'規劃商城入口時，我先看創作者手上有什麼線索。知道商品名稱的人可以直接搜尋，有分鏡的人可以描述動作。要為整場戲挑選多段動作時，從主題頁比較不同系列會更方便。'}</p>
+</div></section>
 
 <section id="search">
 <div className="eyebrow"><span className="idx">03</span> Deep Search</div>
@@ -38,10 +36,10 @@ export default function ActorCore() {
 <h2>{en?"Adding descriptive search to the existing search bar":"在原搜尋欄加入描述式搜尋"}</h2>
 <p>{en?"During my competitive review, I proposed letting creators enter a title or a scene without choosing a mode first. Engineering and I compared merging the results with keeping the two modes separate.":"做競品分析時，我提議讓創作者直接輸入商品名稱或一段情境，省去選模式的步驟。和工程師討論後，我們把這個提案和保留模式切換的做法放在一起比較。"}</p>
 <Tradeoffs project="actor" />
-<p>{en?"To make that choice clearer, I agreed on the mode names, input hints and tutorial link with the designer, then documented how the bar changes when someone switches modes.":"為了讓創作者知道何時要切換，我和設計確認模式名稱、輸入提示與教學入口，並把切換前後的畫面寫進規格。"}</p>
+<p>{en?"Keyword Search works for a known name. Deep Search lets creators describe a shot. I agreed on mode names, input hints and tutorial access with the designer, then documented how the bar changes between modes.":"知道素材名稱時，可以用關鍵字搜尋。只記得鏡頭裡的動作時，則可以用描述式搜尋。我和設計師確認模式名稱、輸入提示和教學入口，再把切換前後的畫面寫進規格。"}</p>
 <figure className="ac-interactive">
 <ActorSearch />
-<figcaption><b>{en?"Fig. 01":"圖 01"}</b> {en?"Use the green icon to switch modes. Try a sample, press Enter and select a result to preview a still. This prototype uses a small local dataset, independent of the live ActorCore search service.":"點搜尋欄左側的綠色圖示切換模式。試填範例後按 Enter，再點選搜尋結果預覽動作定格。這個原型以本機範例模擬搜尋，未連接 ActorCore 的 AI 服務。"}</figcaption>
+<figcaption><b>{en?"Fig. 01":"圖 01"}</b> {en?"Follow the arrow to switch modes. Try a sample, press Enter and select a result to preview a still. This prototype uses a small local dataset, independent of the live ActorCore search service.":"跟著箭頭切換搜尋模式，試填範例後按 Enter，再點選結果預覽動作定格。這個原型使用本機範例，未連接 ActorCore 的 AI 服務。"}</figcaption>
 </figure>
 <details className="ac-reference"><summary>{en?"Compare with the original ActorCore screens":"對照 ActorCore 搜尋選單與結果原圖"}</summary>
 <div className="search-shots">
@@ -56,19 +54,18 @@ export default function ActorCore() {
 <div><b>{en?"Loading":"等待中"}</b><span>{en?"Show that the search is still running.":"讓創作者知道搜尋仍在進行。"}</span></div>
 <div><b>{en?"No results":"查無結果"}</b><span>{en?"Suggest checking the mode or rephrasing the search.":"檢查搜尋模式或換個說法再找。"}</span></div>
 <div><b>{en?"Service error":"系統異常"}</b><span>{en?"Explain that the search did not complete and offer a retry.":"說明搜尋未完成，可稍後重試。"}</span></div></div>
+<SearchScope en={en} />
 <a className="video" id="tutorial" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=AM50tAZAT8s"><span><b>{en?"Watch the ActorCore search walkthrough":"看 ActorCore 網站搜尋示範"}</b><small>{en?"Quick Tips · 43 seconds · Open on YouTube":"Quick Tips · 43 秒 · 在 YouTube 開啟"}</small></span></a>
 <p className="credit">{en?"I wrote the script and storyboard, coordinated production responsibilities and reviewed the tutorial. It shows creators how to refine a motion description during a search.":"我負責教學影片的腳本、分鏡、製作分工與審稿。影片以實際搜尋過程示範如何補充動作描述。"}</p></div></section>
 
 <section id="annotation">
 <div className="eyebrow"><span className="idx">04</span> Annotation</div>
 <div>
-<h2>{en?"How much detail belongs in a motion label?":"同樣是跪下，哪些細節值得標註？"}</h2>
-<p>{en?"I reviewed each motion and asked which details would change an animator’s choice. I turned those decisions into a shared tagging procedure, annotated motions and had a senior colleague review them. The technical team built the search model and software.":"整理動作素材時，我會先想，哪個細節會讓動畫師改選另一段動作？我把判斷原則整理成團隊共用的標註 SOP，實際標註後交由資深同事複核。搜尋模型與程式由技術團隊負責。"}</p>
+<h2>{en?'How does an animator find a motion without knowing its name?':'不知道素材名稱，怎麼在 ActorCore 找到這段動作？'}</h2>
+<p>{en?'An animator needs a soldier to turn, walk a few steps, then stop and drop to one knee. The clip is called SWAT Motion-Kneel. The title tells you how it ends, but does the character walk into position or kneel on the spot?':'動畫師要找一段「士兵轉身走了幾步，停下來單膝跪地」的動作。這段素材叫 SWAT Motion-Kneel。光看名稱，知道角色會跪下，卻看不出他是原地跪下，還是先往前走。這個差別會決定動作能不能接上前一個鏡頭。'}</p>
 <ActorAnnotation en={en}/>
-<ul className="ac8-list">
-  <li><b>{en?"Keep distinguishing features":"保留能區分素材的特徵"}</b>{en?"I described the action and the posture that sets it apart, leaving out incidental details.":"先記下主要動作，再補上影響選材的姿態，省略無助於辨認的細節。"}</li>
-  <li><b>{en?"Add relevant context":"補充使用情境"}</b>{en?"When relevant, I added product names or campaign keywords alongside the description of what actually happens.":"依營運需求補上相關商品名稱或活動關鍵字，同時保留畫面中實際發生的動作。"}</li>
-</ul>
+<p>{en?'I documented observable character details, action order, pose and context. A creator may remember a frightened child running for cover, so I checked how well the words matched what the clip showed. A senior colleague reviewed my work. The technical team built the model and the search software.':'我把畫面中能確認的角色特徵、動作順序、姿勢和情境整理成標註規範。創作者可能只記得「小孩嚇得跑去躲起來」，所以我也會核對這些描述能不能對應畫面。我完成標註後，由資深同事複核。搜尋模型和程式由技術團隊負責。'}</p>
+<AnnotationReview en={en}/>
 </div></section>
 
 <section id="theme">
@@ -78,7 +75,7 @@ export default function ActorCore() {
 <p>{en?"For a hand-to-hand fight scene, an animator could start from a theme on the homepage or follow a tag on a motion they already like. Both paths lead to Hand Combat, where they can compare full packs and individual moves.":"要替一場徒手格鬥戲找動作，創作者可以從首頁選擇主題，也可以從喜歡的動作繼續找同類素材。這兩個入口都會開啟 Hand Combat 主題頁，讓創作者一次比較不同系列的套組和單件動作。"}</p>
 <ThemeDemo en={en}/>
 <ul className="ac8-list">
-  <li><b>{en?"Entry points":"入口規劃"}</b>{en?"I worked with design to place themes on the homepage and on product pages, so someone already previewing a motion can explore related options without starting over.":"我和設計確認首頁主題分類及商品詳情頁的標籤位置，讓正在預覽動作的創作者可以直接找同類素材，省去回首頁重找的步驟。"}</li>
+  <li><b>{en?"Entry points":"入口規劃"}</b>{en?"I brought the home and product page layouts to design review so we could place the two entry points. Creators previewing a motion can now follow its theme without starting over.":"我在提案裡列出首頁分類和商品詳情頁的入口，再和設計確認標籤位置。創作者預覽動作時，可以直接從商品頁繼續找同類素材。"}</li>
   <li><b>{en?"Filter rules":"篩選規則"}</b>{en?"I selected motions from multiple collections and agreed with engineering on which packs and individual items should appear for each theme. Both entry points use the same rules.":"我從不同系列挑選符合主題的動作，和工程確認套組與單件素材的收錄條件。兩個入口共用同一套篩選規則，確保結果一致。"}</li>
   <li><b>{en?"Managing tags":"後台管理"}</b>{en?"A colleague and I wrote the engineering ticket for managing theme tags. Operations can update which themes each product belongs to.":"我和同事把主題標籤的後台設定寫成工單，讓工程團隊實作。商品上架後，營運人員可以自行維護商品所屬的主題。"}</li>
 </ul>
@@ -143,7 +140,9 @@ export default function ActorCore() {
   <li><b>{en?"Admin tools":"營運後台"}</b>{en?"Operations can maintain theme tags and update campaign artwork, copy and links on the Offer page.":"營運人員能維護主題標籤，也能更新 Offer 活動頁的圖文與連結。"}</li>
 </ul>
 <Evaluation project="actor" />
-</div></section></main>
+</div></section>
+<ReleaseReview en={en} />
+</main>
 <footer className="wrap subnav"><a href={en?"/en/#card-actor":"/#card-actor"}>{en?"← Selected work":"← 精選作品"}</a><a href={en?"/en/workflow/":"/workflow/"}>{en?"AI collaboration":"AI 協作"}</a><a href={en?"/en/content-store/":"/content-store/"}>{en?"Next · Content Store →":"下一篇 Content Store →"}</a></footer></div>
   )
 }

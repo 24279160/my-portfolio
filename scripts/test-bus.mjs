@@ -6,6 +6,7 @@ import {resolve} from 'node:path'
 const outDir='.check-bus-events'
 const source=`
  export {default as BusDemo,CardStudy} from './BusDemo.jsx'
+ export {InterviewPanel} from './BusVoices.jsx'
  export {BusComparison} from './cases/BusPlus.jsx'
  export {reset,rewind,setLanguage} from 'virtual:hooks'`
 const hooks=`
@@ -15,6 +16,7 @@ const hooks=`
  export function rewind(){cursor=0}
  export function reset(){state=[];rewind()}
  export function useEffect(){}
+ export function useRef(current){return {current}}
  export function useState(initial){
    const k=cursor++
    if(!(k in state))state[k]=initial
@@ -29,7 +31,7 @@ await build({logLevel:'error',publicDir:false,plugins:[{
   if(id===resolve('src/CaseIntro.jsx'))return 'export default function CaseIntro(){return null}'
   if(id===resolve('src/render.jsx'))return source
   if(id===resolve('src/cases/BusPlus.jsx'))return src.replace("from 'react'","from 'virtual:hooks'").replace("from '../language.js'","from 'virtual:hooks'")+'\nexport { BusComparison }'
-  if(id!==resolve('src/BusDemo.jsx'))return
+  if(id!==resolve('src/BusDemo.jsx')&&id!==resolve('src/BusVoices.jsx'))return
   return src.replace("from 'react'","from 'virtual:hooks'").replace("from './language.js'","from 'virtual:hooks'")
  }
 }],build:{ssr:'src/render.jsx',outDir,emptyOutDir:true,rollupOptions:{output:{entryFileNames:'handlers.mjs'}}}})
@@ -101,6 +103,32 @@ try{
   mount(lib.CardStudy)
   click(p=>p['aria-pressed']===false)
   includes('南京吉林路口','Nanjing & Jilin')
+  for(const testing of [false,true]){
+   mount(testing?lib.BusComparison:()=>lib.InterviewPanel({en:english}))
+   const visible=()=>all.filter(p=>p.role==='tooltip'&&!p.hidden).length
+   const seen=new Set()
+   const insights=new Set()
+   const move=(p,handler,event)=>{p[handler](event);render();steps++}
+   assert.equal(visible(),0)
+   for(let i=0;i<3;i++){
+    const id=(testing?'test':'interview')+'-rider-'+i
+    const open=()=>get(id)['aria-expanded']
+    const leave=()=>move(all.filter(p=>p.className==='bv-person')[i],'onPointerLeave',{pointerType:'mouse'})
+    assert.equal(get(id)['aria-controls'],id+'-bubble')
+    move(get(id),'onPointerEnter',{pointerType:'mouse'})
+    assert(open()&&!get(id+'-bubble').hidden)
+    seen.add(all.filter(p=>p.className==='bv-words')[i].children)
+    assert.equal(visible(),1)
+    insights.add(get(testing?'bus-observation':'rider-consideration').children)
+    if(testing)assert.equal(get('bus-location')['data-highlight'],['both','position','none'][i])
+    leave();assert(!open())
+    move(get(id),'onFocus',{currentTarget:{matches:()=>true}})
+    assert(open());move(get(id),'onBlur',{});assert(!open())
+    move(get(id),'onPointerEnter',{pointerType:'touch'})
+    assert(!open());click(id);leave();assert(open());click(id);assert(!open())
+   }
+   assert.equal(seen.size,3);assert.equal(insights.size,3)
+  }
   mount(lib.BusComparison)
   const compareButton=i=>p=>p===all.filter(b=>b['aria-pressed']!==undefined)[i]
   const hasCard=name=>all.some(p=>p.src==='/images/bus'+name+'.jpg')
@@ -108,11 +136,10 @@ try{
   assert(!all.some(p=>p.id==='bus-judgment'||p.className==='xb8-reset'))
   assert(hasCard('before'))
   for(const i of [1,0,1,0]){
-   includes('測試發現','Test findings')
-   includes('問題分析','Why it was confusing')
-   includes('修訂方式','Revision')
+   get('bus-observation')
    click(compareButton(i))
    assert(hasCard(i?'after':'before'))
+   assert.equal(get('bus-location')['data-highlight'],i?'revised':'both')
    assert.doesNotMatch(strings,/你的第一個判斷|Your first impression|選一個答案|Choose an answer/)
   }
  }

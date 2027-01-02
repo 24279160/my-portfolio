@@ -5,7 +5,7 @@ import {notes,noteTopics,matchNote,topicLabel} from '../src/noteCatalog.js'
 import {pages,identify,basePage,localeKey} from '../src/pages.js'
 
 const documents=new Map(), images=new Set()
-const count={actor:8,store:5,xr:6,job:7,bus:8}
+const count={actor:9,store:7,xr:6,job:7,bus:8}
 const phone='tel:+886903832322'
 let links=0
 assert.equal(pages.bus?.path,'/bus-plus/')
@@ -85,7 +85,13 @@ for(const id of ['home','en']){
   const link=card.split('</a>')[0]
   assert((name==='job'?link.includes('id="cover-bg"')&&link.includes('id="cover-preview-bg"'):link.includes('<img '))&&link.includes('<h3 ')&&link.includes('work-meta')&&link.includes('<ul>')&&link.includes('action-arrow')&&!link.includes('read-specific'))
  }
- assert(get(id).includes('href="#pass-demo"'))
+ assert(page(id).ids.includes('pass-demo'))
+ assert(!get(id).includes('href="#pass-demo"'))
+ assert(!/試用活動通行碼|查看全部文件|Try an event code|All files in Chinese/.test(get(id)))
+ const samples = get(id).split('id="product-sample"')[1].split('id="pass-demo"')[0]
+ assert.equal((samples.match(/<a /g)||[]).length,1)
+ assert(samples.includes('class="sample-ai"'))
+ assert(get(id).indexOf('class="sample-folder"')>get(id).indexOf('id="work-example"'))
  assert(get(id).includes(id==='en'?'Product &amp; Project Management Portfolio':'產品規劃與專案管理作品集'))
  const nav=get(id).split('</nav>')[0]
  assert(nav.includes('class="contact"')&&nav.indexOf('class="language"')>nav.indexOf('class="contact"'))
@@ -164,10 +170,10 @@ assert.equal((get('store').match(/class="pk-tile"/g)||[]).length,12)
 for(const term of ['超過 10 個','全部如期上架','pack-controls'])assert(get('store').replace(/<\/?(?:strong|b)>/g,'').includes(term),term)
 assert(get('en').includes('NT$1 million'));assert(get('en-actor').includes('back-end team'))
 for(const id of ['actor','store','xr','job','bus'])assert(get(id).includes('class="case-outcome"'),id)
-// Only the new scheduling article discusses theme artwork as a deliverable.
+// The planning exercise and scheduling article share the same handoff example.
 for(const [route,{raw}] of documents){
  assert(!/角色圖|動作圖|製圖工時|14\s*項/.test(raw),route+' remove obsolete copy')
- if(route!=='/notes/schedule/')assert(!raw.includes('主題圖'),route+' remove obsolete copy')
+ if(!['/notes/schedule/','/content-store/'].includes(route))assert(!raw.includes('主題圖'),route+' remove obsolete copy')
 }
 for(const id of ['store','en-store','actor','en-actor'])assert(!/Reusing an existing campaign page|沿用既有活動頁/.test(get(id)),'Keep the campaign story in the work note')
 
@@ -177,12 +183,12 @@ expectImages('store',['wirefight.jpg','wireswat.jpg','wireexplosion.jpg'])
 expectImages('xr',['xrsetup.jpg','xrgroup.jpg','xrreport.jpg','xrcheck.jpg','xrchange.jpg'])
 expectImages('bus',['bushomeold.png','bushomenew.png','busbefore.jpg','buscards.jpg'])
 assert(page('job').ids.includes('lead-bg') && page('home').ids.includes('cover-bg'))
-expectImages('actor',['offerwinter.jpg','offergift.jpg','offerthree.png','offerlicense.jpg','offerpage.jpg','actorcore.jpg','search.jpg','motionresults.jpg','themehome.jpg','themetags.jpg','themeresult.jpg'])
+expectImages('actor',['offerwinter.jpg','offergift.jpg','offerthree.png','offerlicense.jpg','offerpage.jpg','search.jpg','motionresults.jpg','themehome.jpg','themetags.jpg','themeresult.jpg'])
 
 // Alternate states, such as the revised Bus+ card, appear only after a click.
 const scripts=(await readdir('dist/assets')).filter(file=>file.endsWith('.js'))
 const bundle=(await Promise.all(scripts.map(file=>readFile('dist/assets/'+file,'utf8')))).join('\n')
-for(const clip of ['fight','swat','explosion','bts','alien-turntable','alien-mixer','actor-tour','store-tour','xr-tour']){
+for(const clip of ['fight','swat','explosion','bts','alien-turntable','alien-mixer','actor-tour','actor-guide','actor-search','store-tour','xr-tour']){
  const name='/media/'+clip+'.mp4'
  assert(bundle.includes(name),'Missing media reference '+name)
  const original=await readFile('public'+name)
@@ -211,6 +217,20 @@ const articleOrder=['interviews','schedule','prd','wire','summer','campaign','ai
 assert.deepEqual([...noteTopics].sort(),['ai','planning','project','research','strategy'])
 for(const en of [false,true]){
  const home=localeKey('home',en)
+ const planner=localeKey('store',en)
+ const capacity=pages[planner].path
+ assert(!get(home).includes('sample-pair"')&&!get(home).includes('class="sample-choice'))
+ assert(!Object.values(pages).some(p=>p.path.endsWith('/planning/')))
+ assert(get(home).includes('class="sample-personal"'))
+ assert(get(planner).includes('href="#capacity"'))
+ assert(get(planner).includes('id="release"') && get(planner).indexOf('id="release"')<get(planner).indexOf('id="capacity"'))
+ assert.equal((get(home).match(/class="case-strengths"/g)||[]).length,5)
+ assert(get(home).includes('href="'+capacity+'"'))
+ for (const n of ['campaign','schedule'])assert(get(localeKey(n,en)).includes('href="'+capacity+'#capacity"'))
+ for (const anchor of ['capacity','ownership','pl-tab-0','pl-tab-1','pl-tab-2','pl-tab-3','pl-tab-4'])assert(page(planner).ids.includes(anchor),planner+' needs '+anchor)
+ for (const [n,ids] of Object.entries({actor:['search-review','label-review','compatibility'],store:['release'],job:['job-trends'],xr:['ready-checks']})){
+   for(const anchor of ids)assert(page(localeKey(n,en)).ids.includes(anchor),n+' needs '+anchor)
+ }
  const flow=localeKey('workflow',en)
  // Pin important destinations to the link context. A valid but wrong anchor can pass an HTTP check.
  const local=name=>get(localeKey(name,en))
@@ -218,7 +238,15 @@ for(const en of [false,true]){
  const j=local('job'),summer=local('summer')
  assert(chapter('job','job-priorities').includes('href="'+pages[localeKey('summer',en)].path+'"'))
  assert(summer.includes('href="'+pages[localeKey('job',en)].path+'#entry"'))
- for(const doc of [j,summer])assert(doc.includes('P1')&&!/最高優先級|highest priority|\bP0\b/.test(doc))
+ for(const doc of [j,summer])assert.doesNotMatch(doc.replace(/<style[^>]*>[\s\S]*?<\/style>/g,'').replace(/<[^>]*>/g,''),/最高優先級|highest priority|\bP[01]\b|畢業專題|技術長|CTO/)
+ assert(j.includes('class="jp-needs"')&&j.includes('id="job-features"'))
+ assert(j.includes(en?'My manager and I':'我和主管'))
+ for(const group of ['interview','test'])for(let i=0;i<3;i++){
+   const id=group+'-rider-'+i
+   assert(local('bus').includes('aria-controls="'+id+'-bubble"'))
+   assert(local('bus').includes('id="'+id+'-bubble"'))
+   assert(local('bus').includes('BusPlus-0'+(i+(group==='test'?4:1))+'.png'))
+ }
  for(const word of (en?['survey feedback','graduate school','changed jobs']:['問卷回饋','研究所','準備轉職']))assert(chapter('job','reminder').includes(word))
  assert(chapter('job','reminder').includes(en?'Long-term business hypothesis':'長期商業假設'))
  assert(chapter('job','evaluation').includes(en?'Updates after a reminder':'提醒後履歷更新率'))
@@ -328,7 +356,7 @@ for(const en of [false,true]){
  assert(prdHTML.includes('href="'+pages[localeKey('job',en)].path+'#target"'))
  assert(prdHTML.includes('href="'+pages[home].path+'#projects"'))
  assert(get(home).split('class="choices"')[1].split('</div>')[0].includes('href="'+pages[flow].path+'"'))
- assert(get(localeKey('summer',en)).includes(en?'summer priorities':'開發的優先順序'))
+ assert(get(localeKey('summer',en)).includes(en?'Start right away':'立即上工'))
  assert(get(localeKey('campaign',en)).includes(en?'two weeks':'兩週'))
 
  assert(get(home).includes('id="cover-preview-display"'))
@@ -349,8 +377,17 @@ for(const en of [false,true]){
  assert(!pages[localeKey('about',en)])
  assert(get(home).includes(en?'10,000':'1 萬次'))
  assert(get(localeKey('job',en)).includes(pages[flow].path+'#review'))
+ const tour=get(localeKey('actor',en)).split('id="context"')[1].split('</section>')[0]
+ assert(tour.includes('poster="/images/actor-guide-cover.jpg"')&&tour.includes('src="/media/actor-guide.mp4"'))
+ for(const [n,key] of ['search','annotation','theme'].entries()){
+  assert(tour.includes('id="at-step-'+n+'"')&&tour.includes('id="at-route-'+n+'"')&&tour.includes('href="#'+key+'"'))
+ }
+ for(const id of ['oe-step-0','oe-step-1','oe-step-2','oe-group-slot','oe-group-art','oe-group-text','oe-group-buttons'])assert(get(localeKey('actor',en)).includes('id="'+id+'"'))
  assert(get(localeKey('actor',en)).includes('id="offer-editor"'))
  assert(get(localeKey('actor',en)).includes('id="actor-annotation"'))
+ const annotated=get(localeKey('actor',en)).split('id="annotation"')[1].split('</section>')[0]
+ assert(annotated.includes('actor-search.mp4')&&annotated.includes('id="mt-movie"')&&annotated.includes('id="mt-compare"')&&!annotated.includes('id="mt-query"'))
+ assert(annotated.includes('ActorStages.png')&&annotated.includes('actor-search-cover.jpg')&&annotated.includes('id="mt-step-2"')&&annotated.includes('id="mt-frame-2"')&&!annotated.includes('<canvas'))
  assert(!get(flow).includes('改一份履歷'))
  for(const stamp of ['05.28','06.02','06.11','07.21']) assert(!get(flow).includes(stamp))
  for(const [part,n] of Object.entries({task:8,issue:5}))for(let i=0;i<n;i++)assert(page(flow).ids.includes('ai-'+part+'-pick-'+i))
@@ -364,7 +401,7 @@ for(const en of [false,true]){
   assert(raw.includes('mailto:a199b5c20@gmail.com')&&raw.includes('tel:+886903832322'))
  }
 }
-console.log('Checked',documents.size,'pages,',links,'internal links,',used.size,'images and',2*Object.values(count).reduce((a,b)=>a+b,0),'localized case sections and nine videos.')
+console.log('Checked',documents.size,'pages,',links,'internal links,',used.size,'images and',2*Object.values(count).reduce((a,b)=>a+b,0),'localized case sections and eleven videos.')
 
 for(const en of [true,false]){
  const xr=get(localeKey('xr',en))

@@ -1,3 +1,4 @@
+@import './styles/annotation.css';
 [hidden]{display:none!important}
 *{box-sizing:border-box}
 html{scroll-padding-top:78px}

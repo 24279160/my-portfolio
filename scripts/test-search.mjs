@@ -54,22 +54,37 @@ try{
     assert(one('ac-results')['aria-busy']);assert(active)
   }
   function submit(){start();active();render();assert(!one('ac-results')['aria-busy'])}
+  function checkHint(index){
+    const arrows=flat.filter(n=>n.id==='ac-pointer')
+    assert.equal(arrows.length,index===null?0:1)
+    if(index!==null){
+      assert.equal(arrows[0]['data-at'],index)
+      const label=flat.find(n=>n.id==='ac-hint-note')
+      assert(label && label.children.length>2)
+      assert.equal(/[一-鿿]/.test(label.children),!en)
+    }
+    assert.deepEqual(all('ac-hint').map(p=>p['aria-pressed']),[0,1,2].map(k=>index===k))
+  }
   for(en of [true,false]){
     reset();render()
     assert.equal(all('ac-result').length,8)
-    click('ac-tips');one('ac-tip-content')
-    click('ac-example')
+    checkHint(0)
+    for(const i of [1,2,0]){click('ac-hint',i);checkHint(i)}
+    click('ac-tips');one('ac-tip-content');checkHint(2)
+    click('ac-example');checkHint(1)
     assert.equal(one('ac-input').value,'A scared child turns around and runs away')
     start();click('ac-erase');assert(!active)
-    change('小孩害怕地轉身跑開');submit();one('ac-token')
+    change('小孩害怕地轉身跑開');checkHint(null);submit();one('ac-token')
     assert.equal(one('ac-title').children,'Fearful Turn & Run A…')
     click('ac-result');one('ac-detail');click('ac-next');click('ac-previous');click('ac-close')
     flat.find(el=>el.type==='select').onChange({target:{value:'high'}});render()
     assert.equal(one('ac-price').children[1],'4.50')
     click('ac-mode')
-    const sel=flat.filter(el=>'aria-pressed' in el)
+    checkHint(0)
+    const sel=flat.filter(el=>'aria-pressed' in el && el.className!=='ac-hint')
     assert.equal(sel.length,2)
-    sel[1].onClick();render()
+    sel[1].onClick();render();checkHint(1)
+    assert.equal(flat.find(n=>n.id==='ac-hint-note').children,en?'Enter a motion name':'輸入素材名稱')
     assert.equal(one('ac-input')['aria-label'],'Keyword Search')
     submit();one('ac-blank')
     click('ac-example');submit()
@@ -78,7 +93,7 @@ try{
     click('ac-token')
     assert.equal(one('ac-input').value,'')
   }
-  console.log('ActorCore demo passed in both languages: switch, sample, cancel, Chinese query, sort, still preview, empty results, keyword and clear.')
+  console.log('ActorCore demo passed in both languages with three guided arrows, switch, sample, cancel, Chinese query, sort, still preview, empty results, keyword and clear.')
 }finally{
   globalThis.setTimeout=originalSetTimeout;globalThis.clearTimeout=originalClearTimeout
   await rm(outDir,{recursive:true,force:true})

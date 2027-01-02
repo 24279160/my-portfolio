@@ -11,7 +11,7 @@ function content(en){
    lead:t('ActorCore 是 3D 角色與動作素材商城。創作者即使不知道商品名稱，也能用一句話描述想拍的動作，或依主題跨系列比較素材。','ActorCore is a marketplace for 3D characters and motion clips. Creators who know the scene but not the product name can describe the motion or compare collections by theme.'),
    scope:t('參與描述式搜尋規劃，負責主題分類、篩選規則與活動頁後台規格。','I helped plan descriptive search and wrote requirements for themes, filters and the campaign editor.'),
    team:t('AI 團隊負責模型，我與設計師確認入口，前後端工程師實作篩選機制。','The AI team built the model. I worked with designers on entry points, and engineers implemented the filters.'),
-   links:[['search','試用搜尋','Try search'],['theme','操作主題篩選','Explore filters'],['offer-editor','編輯活動頁','Edit an offer'],['delivery','查看排程','View schedule']],
+   links:[['search','試用搜尋','Try search'],['annotation','從標註到搜尋','From tags to search'],['theme','操作主題篩選','Explore filters'],['offer-editor','編輯活動頁','Edit an offer']],
    outcomes:[
     [null,t('同一主題，多個入口','More ways to find a theme'),t('AI 描述式搜尋、主題分類與商品標籤已上線，創作者可從不同入口找到同一主題。','Creators can now use AI search, categories and product tags to find assets by theme.')],
     [null,t('營運可獨立更新','Self-service updates'),t('營運人員能在後台調整商品所屬主題，也能直接更新 Offer 活動頁。','The operations team can assign products to themes and update the Offer page in the admin panel.')],
@@ -26,9 +26,9 @@ function content(en){
    name:'Content Store', title:t('3D 商品企劃、上市營運與系列延伸','Planning, launching and expanding a line of 3D assets'),
    meta:t('甲尚 Reallusion・商品化經理','Reallusion · Commercialization Manager'),period:'2024.10 – 2026.03',
    lead:t('Content Store 是 Reallusion 的 3D 素材商城。創作者挑角色時，想看造型能怎麼變。挑動作時，則想知道幾段特技能否串成一場戲。','Reallusion’s Content Store sells 3D assets. Artists want to see how a character’s appearance can change. Animators want to see how individual stunts fit together in a scene.'),
-   scope:t('規劃角色與動作商品的組合、命名、商品頁及示範內容，協調上架。','I planned pack contents, naming, product pages and demos, and coordinated launches.'),
+   scope:t('規劃商品組合、命名、商品頁及示範片，安排製作人力、審稿與交付時程。','I planned pack contents, naming, pages and demos. I coordinated staffing, reviews and delivery across releases.'),
    team:t('與營運經理分析需求，和 3D 團隊及海外創作者確認展示素材。','I assessed demand with the operations manager and reviewed demo materials with the 3D team and international creators.'),
-   links:[['character','看角色展示','See characters'],['motion','比較三款特技動作','Compare stunt packs'],['packs','瀏覽 12 款商品','Browse 12 packs'],['operations','看上市後的調整','After launch']],
+   links:[['character','看角色展示','See characters'],['motion','比較三款特技動作','Compare stunt packs'],['capacity','試排人力與時程','Try the schedule'],['operations','看上市後的調整','After launch']],
    result:t('交付與銷售成果','Delivery and sales'),
    outcomes:[
     ['10+',t('商品頁全部如期上架','Product pages launched on time'),t('我規劃了超過 10 個角色與動作商品頁。','I planned more than 10 character and motion product pages. All went live on schedule.')],
@@ -62,7 +62,7 @@ function content(en){
   job:{
    name:'1111 App',title:t('AI 履歷健檢與履歷更新流程優化','AI résumé reviews and update reminders'),
    meta:t('1111 人力銀行・產品經理（產品專員）','1111 Job Bank · Product Manager (Product Specialist)'),period:'2026.05 – 2026.08',
-   lead:t('畢業季，有人正準備投第一份正職，也有人帶著幾年前的履歷回來找工作。我在 1111 求職 App 負責兩項改版，讓求職者更容易針對職缺調整履歷，也能在投遞前留意過時的資料。','During graduation season, some people apply for their first full-time job while others return with an old résumé. At 1111 I worked on two changes to help applicants tailor a résumé to a job and spot outdated information before applying.'),
+   lead:t('在 1111 求職 App，我負責規劃兼差打工搜尋、AI 履歷健檢入口與履歷更新提醒。這裡先介紹暑期需求的排序，再以兩個履歷流程為例，說明我怎麼把需求寫成規格和驗收條件。','At 1111, I planned part-time job search, the entry point for AI résumé reviews and résumé update reminders. I’ll cover how we set summer priorities and how I turned the two résumé flows into specifications and acceptance criteria.'),
    scope:t('我提出自動帶入履歷、加入「我的收藏」兩項改動，並規劃履歷更新提醒，讓求職者可以先完成應徵。','I proposed carrying the selected résumé into the review and adding Saved Jobs. I also designed reminders that let applicants finish applying first.'),
    team:t('設計師完成介面，App 工程師串接既有服務，QA 依規格設計並執行測試。','Designers created the screens, app engineers connected the existing service and QA wrote and ran tests against the specifications.'),
    result:t('上線功能與使用量','Release and usage'),

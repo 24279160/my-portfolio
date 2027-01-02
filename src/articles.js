@@ -204,33 +204,33 @@ export const articles = {
   },
   summer: {
     "title": [
-      "投遞量下滑時，我怎麼安排暑期開發順序",
-      "How a drop in applications shaped my summer priorities"
+      "求職需求正在改變，暑期版本應該優先開發哪些功能？",
+      "As job seekers’ needs change, what should we build first for summer?"
     ],
     "summary": [
-      "八月投遞量降得比瀏覽量快。我怎麼判斷該先改善健檢入口，還是讓「立即上工」更顯眼？",
-      "Applications fell faster than job views in August. Should we simplify résumé reviews or give “Start right away” more visibility?"
+      "我和主管回顧暑期投遞量的變化，再從畢業生和回流求職者的需求，討論這次先改哪些功能。",
+      "My manager and I reviewed seasonal changes in applications and discussed which improvements would help graduates and returning job seekers this summer."
     ],
     "toc": [
       [
         "signals",
-        "驗證原因",
-        "Evidence"
+        "看懂投遞量",
+        "Application counts"
       ],
       [
         "priorities",
-        "延後的代價",
-        "Cost of delay"
+        "開發時機",
+        "Timing"
       ],
       [
         "summer-plan",
-        "暑期策略",
-        "Summer plan"
+        "驗證方法",
+        "What to test"
       ],
       [
         "decision",
-        "開發取捨",
-        "Trade-offs"
+        "暫緩的提案",
+        "What I deferred"
       ]
     ],
     "reading": [
@@ -248,68 +248,60 @@ export const articles = {
     "content": [
       [
         [
-          "在 1111 人力銀行規劃求職 App 的暑期策略時，我注意到一個落差。前一年從七月到八月，職缺瀏覽和點擊都減少了，成功投遞履歷的次數卻降得更快。",
-          "學生看到的班別跟自己有空的時段對不上，可能連「我要應徵」都沒點。另一個人選好職缺，卻在送出履歷時遇到錯誤。報表上都少了一次投遞，產品團隊該先改哪裡？"
+          "學生點開一份餐廳工讀，發現晚班要從四點開始，那時他還在上課。另一位學生可以配合，填完應徵資料卻送不出去。兩個人都沒送出應徵。只看成功投遞的總數，分不出他們停下來的原因。",
+          "第一個人早點知道時段不合，還能省下填表的時間。第二個人明明有意願，卻卡在最後一步。**排開發的優先順序時，我會先問，手上的資料能解釋求職者為什麼停下來嗎？這項改動晚一個月，還能幫到誰？**"
         ],
         [
-          "同一個數字，能不能想出兩種解釋？",
-          "這也是我讀 Baymard 購物車研究時特別注意的地方。受訪者把商品放進購物車後沒有結帳，有人還在比價，有人嫌運費太高，也有人覺得結帳太麻煩。",
-          "想知道縮短結帳流程有沒有用，得先分清楚這幾種人。對一位加上運費就超出預算的顧客來說，少填兩個欄位，總價還是一樣。",
-          "回到求職 App，我想先分清楚的是，**八月開始應徵的次數有沒有減少？已經開始的應徵，有多少比例順利送出？**",
-          "要回答這兩個問題，得先確認兩個月的紀錄都完整，重複點擊也用相同方式計算。接著把每次開始應徵和後續的送出結果配對，才能算出完成比例。",
-          "開始應徵的次數減少，完成比例卻差不多，值得先查的是學生看到了哪些職缺、班別合不合適。開始的次數相近，完成比例卻下降，就要去看大家停在哪一欄、送出時有沒有出錯。"
+          "投遞量下滑，該先改應徵表單嗎？",
+          "在 1111 人力銀行規劃 2026 年暑期版本時，我和主管一起回顧前一年的 App 使用紀錄。我們看到 2025 年八月成功送出應徵的次數比七月少，降幅也比整個 App 的畫面瀏覽和點擊來得大。",
+          "這讓我想到 Baymard 對購物車的研究。有些人還在比價，有些人加上運費就超出預算，也有人嫌結帳太麻煩。對第二種人來說，少填兩欄資料，總價還是一樣。",
+          "求職 App 也有同樣的盲點。整個 App 的點擊包含打開履歷、查看收藏等操作。光靠總數，我分不出八月有多少人按了「我要應徵」，更不知道他們停在哪一步。"
         ],
         [
-          "這項改動晚一個月，誰會受影響？",
-          "暑期打工有個很實際的限制。七月能做滿兩個月的班，到了八月底，學生手上可能只剩一兩週空檔。等到短期職缺更容易找了，工作時段也未必還合適。",
-          "排優先順序時，我會把預計能上線的日期，跟使用者還需要這項功能的時間放在一起看。趕不上檔期的改動，可以先評估用既有的推薦位置呈現短期職缺，替開發團隊留時間查清楚投遞減少的原因。"
+          "等到能上線，學生還有幾週能打工？",
+          "七月初，學生還有將近兩個月可以排班。到八月底，即使原本的暑期職缺全都找得到，能配合的時間也只剩一兩週。",
+          "我和主管討論後認為，暑期不同階段需要分開規劃。六月提報時，我建議七月先把短期打工的班別時段寫清楚。八月上旬，畢業生陸續投遞正職，我建議讓他們從應徵紀錄找相似職缺，再用履歷健檢對照下一份工作，調整履歷後繼續投遞。",
+          "回頭看，若新的搜尋功能趕不上暑假，既有的推薦區就可以先放時段清楚的職缺。等課表出來，選哪些班別來推薦也得跟著改。"
         ],
         [
-          "把暑期打工和畢業求職分開規劃",
-          "當時手上的資料有個限制。瀏覽、點擊和成功投遞都能比較七、八月，兼差打工職缺數卻只有八、九月可比。八月和九月的職缺數差不多，無法說明七月到八月之間，學生能選的工作有沒有變少。",
-          "暑假也碰上畢業季。學生找打工，在意的是能排幾週班。剛畢業、準備找正職的人，可能已經收藏了幾份工作，卻不確定履歷該強調哪段專案經驗。工作一段時間後回來求職的人，則可能還沒補上這段期間的經歷。",
-          "我在暑期提案裡把這些需求分開處理。七月先讓學生找到合適的班別，八月把履歷準備也排進來。至於去年八月的投遞量為什麼下降，光看總數還無法判斷。"
+          "哪一種結果會讓我改變順序？",
+          "前一年的兼差打工職缺數只有八、九月可比。兩個月的數量接近，還是回答不了七月到八月，學生能選的工作有沒有變少。要補查七月的職缺，也得把同一次應徵的開始和送出結果對起來。",
+          "今天再看這個問題，我會先確認兩個月的紀錄都完整，同一筆應徵連點幾次也只算一次。再分開比較開始應徵的次數，以及開始後成功送出的比例。"
         ],
         [
-          "為什麼優先改善健檢入口，暫緩調整「立即上工」？",
-          "主管採用這份分析作為暑期規劃的依據。我在安排開發的優先順序時，除了看需求出現的時間，也考量團隊手上有多少證據，能確定改動會解決哪個問題。",
-          "以列為 P1 的 AI 履歷健檢入口為例，求職者剛從一份履歷點進健檢，系統又要他選一次履歷。我在 App 裡能直接重現這個問題，也能和工程師確認如何省去這一步。至於求職者看完建議後有沒有修改履歷、投遞職缺，還需要另外追蹤。",
-          "另一個提案是把「立即上工」放到更顯眼的位置。當時還不清楚有多少工作能在幾天內報到，所以我建議先核對職缺。",
-          "下次討論這個提案，我會挑一個地區，限定學生有空的時段，先找出確實能在幾天內報到的工作，再用相同條件到 App 搜尋。",
-          "**明明有合適的工作，搜尋結果卻很難找到，才值得優先調整入口或排序。** 連可選的工作都很少，就得先和業務討論，哪些企業還能提供符合條件的班別。"
+          "為什麼暫緩把「立即上工」放到更顯眼的位置？",
+          "當時報表裡標為「立即上工」的職缺很少。我還不確定是企業真的沒有急著找人，還是有些職缺沒被歸進這一類，所以建議先核對資料來源。",
+          "拿前面的餐廳工讀來說，我想先在同一區找出能在幾天內報到、傍晚六點才開工的職缺，確認還在徵人，再用相同條件到 App 搜尋。**有工作卻找不到，才值得優先調整入口或排序。** 找來找去都得四點上班，就要先跟業務確認，哪些店家能提供晚一點的班。",
+          "我從「我的履歷」開啟 AI 健檢時，下一步又要重選同一份履歷。這個問題每次操作都能重現，我就提議直接帶入已選的履歷。要知道改版有沒有幫助求職者繼續投遞，還得追蹤看完報告的人有多少修改了履歷，又有多少投了目標職缺。"
         ]
       ],
       [
         [
-          "While planning summer priorities for the 1111 Job Bank app, I noticed a gap in the previous year’s figures. Job views and clicks fell from July to August, but completed applications fell more sharply.",
-          "A student who can’t work the available shifts might never tap “Apply.” Another applicant might fill out the form and get an error on submission. Both leave without applying. Where should the team start?"
+          "Imagine a student opening a restaurant listing. The evening shift starts at four, while they’re still in class. Another student can work those hours, but gets an error on submission. Neither student applied. The submission count alone can’t tell us why.",
+          "The first student saves time by ruling out the job early. The second wanted to apply but couldn’t. **When setting summer priorities, I ask two questions. What can our data tell us about why people stopped? Who would still benefit if the change shipped a month later?**"
         ],
         [
-          "Can two different explanations fit the numbers?",
-          "A detail in Baymard’s research on shopping carts caught my attention. Among people who left items in their carts, some were comparing prices, some thought shipping cost too much, and others found checkout too complicated.",
-          "It matters which group we’re trying to help. Removing two fields from checkout leaves the total unchanged for someone whose order went over budget once shipping was added.",
-          "For our app, that led to two questions. **How did the number of application starts change in August? What share of those applications went through?**",
-          "First I’d check for gaps in both months’ records and make sure repeat taps counted the same way. Then I’d match each application start to its outcome to see how many applications went unfinished.",
-          "Fewer starts with a steady completion rate would lead me to look at the jobs students saw and whether the shifts fit their schedules. With similar starts and a lower completion rate, I’d look for fields where people stopped and errors they saw when submitting."
+          "Should we change the application form first?",
+          "My manager and I reviewed the previous year’s app usage when planning the summer 2026 release at 1111 Job Bank. We saw that submitted applications fell more sharply from July to August 2025 than screen views or clicks across the app.",
+          "It reminded me of Baymard’s research on cart abandonment. Some shoppers are comparing prices, some go over budget when shipping is added, and others find checkout too complicated. Removing two fields does nothing for the shopper who can’t afford shipping.",
+          "Our totals had a similar blind spot. App clicks included opening a résumé and checking saved jobs. I couldn’t tell how many people tapped Apply in August or where they stopped."
         ],
         [
-          "Who would lose out if we waited a month?",
-          "A student who can work for two full months in July may have just a week or two free by late August. By the time we make a job easier to find, the shift may no longer fit.",
-          "I compare the earliest release date with the period when people still need the change. If a new feature would miss the summer hiring window, one option is to highlight short-term roles in an existing section while the team investigates the drop in applications."
+          "How many weeks of work will be left by release day?",
+          "In early July, students can still take on nearly two months of shifts. By late August, even if all the same jobs are easy to find, students may have only a week or two left.",
+          "My manager and I agreed that priorities should change over the summer. In June, I proposed making shift times clear for temporary jobs in July. For early August, I proposed helping graduates find similar openings from their application history, review their résumé against the next job and apply again.",
+          "Looking back, if a new search feature would miss the break, I’d use existing recommendation slots to highlight jobs with clear shift times. Once students know their class schedules, I’d change which shifts we recommend."
         ],
         [
-          "Planning for summer jobs and graduate hiring",
-          "We had July and August data for views, clicks and submissions. For part-time job listings, we could only compare August and September. A steady number of openings over those two months told us little about how many options students had lost or gained since July.",
-          "Students looking for summer jobs in July need to know how many weeks they can work. Recent graduates may already have saved a few full-time openings but be unsure how to describe a project on their résumé. People returning to the app after time in a job may need to add their latest experience.",
-          "I proposed making shifts easier to find in July and adding résumé support to the August plan. The total number of applications alone couldn’t tell us why submissions had fallen the previous August."
+          "What evidence would change my priorities?",
+          "I had comparable part-time job counts only for August and September of the previous year. They were similar, but that didn’t tell me whether students had fewer options in August than in July. I’d need July listings and a way to link each application start to its outcome.",
+          "Revisiting this today, I’d first check both months for missing records and count repeated taps on the same application only once. Then I’d compare how many applications started and what share of those went through."
         ],
         [
-          "Why prioritize résumé reviews and wait on “Start right away”?",
-          "My manager used this analysis in summer planning. To recommend what to build first, I considered when people needed each change and how clearly we could identify the problem it would solve.",
-          "The AI review entry point was a P1 priority. I could reproduce the issue in the app. Applicants tapped a résumé and immediately had to select it again. I could work with engineering to remove that step. Whether applicants edited their résumé and applied after reading the report was a separate question to measure.",
-          "Another proposal was to make “Start right away” easier to spot. I recommended checking the listings first because we didn’t know how many jobs let applicants start within days.",
-          "To revisit the idea, I’d pick a neighborhood and a time slot that students could work. I’d identify jobs they could actually start within days, then search for those jobs in the app using the same criteria.",
-          "**When suitable openings exist but are hard to find, I’d prioritize where they appear and how we rank them.** When few jobs qualify, I’d talk to our sales team about employers who could offer shifts that fit."
+          "Why I held off on promoting “Start right away”",
+          "Very few openings carried that label in the reports. It was unclear whether employers had few immediate openings or whether the category missed some listings. I recommended checking the data source first.",
+          "Take the restaurant example. I’d identify nearby jobs that were still open, had six o’clock shifts and let students start within days. Then I’d run the same search in the app. **If suitable jobs exist but are hard to find, I’d prioritize visibility or ranking.** If every shift starts at four, I’d ask our sales team which restaurants could offer later hours.",
+          "Every time I launched an AI review from My Résumés, the next screen asked me to select the same résumé again. I proposed carrying the selected résumé forward. To assess whether the change helped people apply again, I’d track how many report viewers edited their résumé and how many applied to the target job."
         ]
       ]
     ]

@@ -1,3 +1,6 @@
+import Planning from '../Planning.jsx'
+import {StoreRelease} from './AssetReviews.jsx'
+import reviewStyles from '../styles/asset-reviews.css?inline'
 import { useState } from 'react'
 import storeJobStyles from '../styles/storejob8.css?inline'
 import CaseIntro from '../CaseIntro.jsx'
@@ -67,7 +70,8 @@ export default function ContentStore() {
 <div id="reader" lang={en ? "en" : "zh-Hant"}>
 <style>{comparisonStyles}</style>
 <style>{storeJobStyles}</style>
-<header className="bar wrap"><b>RH</b><span>{t("鄭人豪 / Content Store", "Ren Hao Zheng / Content Store")}</span><a href={en?"/en/":"/"}>{t("回首頁 ↗", "Home ↗")}</a></header><CaseNav id="store"><a href="#overview">{t("概覽", "Overview")}</a><a href="#character">{t("角色商品", "Characters")}</a><a href="#series">{t("系列延伸", "Series")}</a><a href="#motion">{t("動作商品", "Motions")}</a><a href="#operations">{t("商城營運", "Operations")}</a></CaseNav>
+<style>{reviewStyles}</style>
+<header className="bar wrap"><b>RH</b><span>{t("鄭人豪 / Content Store", "Ren Hao Zheng / Content Store")}</span><a href={en?"/en/":"/"}>{t("回首頁 ↗", "Home ↗")}</a></header><CaseNav id="store"><a href="#overview">{t("概覽", "Overview")}</a><a href="#character">{t("角色商品", "Characters")}</a><a href="#series">{t("系列延伸", "Series")}</a><a href="#motion">{t("動作商品", "Motions")}</a><a href="#release">{t("商品化流程", "Release")}</a><a href="#capacity">{t("人力與排程", "Scheduling")}</a><a href="#operations">{t("商城營運", "Operations")}</a></CaseNav>
 <main className="wrap">
 <CaseIntro id="store" en={en} />
 
@@ -100,8 +104,8 @@ export default function ContentStore() {
 <div className="eyebrow"><span className="idx">04</span> Motion</div>
 <div>
 <h2>{t("Wire Stunts｜同一批特技動作，依場景分成三款商品", "Wire Stunts | Three motion packs for three kinds of scenes")}</h2>
-<p>{t("我和營運經理參考商城銷售資料、Google Analytics 的商品頁流量及 YouTube 留言，發現創作者對戰鬥場景有需求。", "The operations manager and I reviewed store sales, product page traffic in Google Analytics and YouTube comments. We saw demand for motions that creators could use in combat scenes.")}</p>
-<p>{t("拍近身對打需要踢擊和摔投，拍攻堅行動則要翻牆和垂降。我們決定依拍攝情境分組，由我規劃各款要收錄的動作、商品名稱和展示方式。", "A close fight calls for kicks and throws. A tactical entry needs wall climbs and rappels. We grouped the footage by scene, then I selected the motions for each pack, named it and planned how to show it.")}</p>
+<p>{t("我和營運經理先從商城銷售紀錄看哪些動作有人買，再用 Google Analytics 查看商品頁流量。這兩項資料能看出買家對哪些商品有興趣，但要知道他們想拍什麼，我們還一起讀了 YouTube 留言。", "The operations manager and I checked store sales to see which motions people bought and product page traffic in Google Analytics to see which ones drew attention. We read YouTube comments to understand what creators wanted to film.")}</p>
+<p>{t("我們看到了戰鬥場景的需求。拍近身對打需要踢擊和摔投，拍攻堅要看翻牆和垂降，拍爆炸則要選人物受衝擊後拋飛的方向。團隊決定依場景拆成三款，我負責挑選收錄動作、命名與規劃展示。", "We saw demand for combat scenes. A close fight needs kicks and throws, a tactical entry needs climbs and rappels, and a blast needs a body thrown in the right direction. The team grouped the footage by scene. I selected the motions for each pack, named it and planned the previews.")}</p>
 <WireGallery />
 <div className="shooting">
   <div>
@@ -115,8 +119,11 @@ export default function ContentStore() {
 
 <div className="cta"><a target="_blank" rel="noopener noreferrer" href="https://magazine.reallusion.com/2025/05/09/digitized-wire-stunts-reallusion-turns-daredevil-acts-into-visceral-3d-motions/">{t("查看 Wire Stunts 系列與製作介紹 ↗", "Explore the series and its production ↗")}</a></div></div></section>
 
+<StoreRelease en={en} />
+<Planning embedded/>
+
 <section id="operations">
-<div className="eyebrow"><span className="idx">05</span> Operations</div>
+<div className="eyebrow"><span className="idx">07</span> Operations</div>
 <div>
 <h2>{t("上市後的商品追蹤與商城調整", "How I tracked releases and refined the store")}</h2>
 <p>{t("動作商品銷售走弱時，我和營運、行銷團隊一起檢查買家怎麼找到商品，以及看完頁面後還有哪些疑問。點選下方五個項目，可以看我怎麼從數字和回饋判斷該調整什麼。", "When motion sales slowed, I worked with operations and marketing to examine how buyers found products and what questions the pages left unanswered. Choose a source below to see how I used sales data and feedback across the store.")}</p>

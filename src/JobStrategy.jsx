@@ -1,12 +1,62 @@
-import { createElement } from "react"
-import { BookOpenText, BriefcaseBusiness, GraduationCap, History, ArrowRight } from 'lucide-react'
+import { JobAudienceTable } from './JobAudience.jsx'
+import { useState } from 'react'
+import { BookOpenText, ArrowRight, ChevronDown } from 'lucide-react'
 import { useEnglish } from './language.js'
 
-const audiences = [
-  [BriefcaseBusiness, '暑期打工', '開學前能排哪些班？', '在「兼差打工」先選職類、略過地點，看過班別再縮小範圍。', 'Summer work', 'Which shifts fit before term starts?', 'Browse by job category first, then narrow the location after checking shifts.'],
-  [GraduationCap, '畢業求職', '同一段專題經驗，應徵不同工作該怎麼寫？', '帶入選好的履歷，讓求職者從收藏挑選健檢目標。', 'Graduation', 'Which parts of a project matter for this job?', 'Carry over the résumé and let applicants review it against a saved job.'],
-  [History, '重新求職', '上次投遞後，履歷還少了哪些經歷？', '提醒回到平台的求職者檢查舊資料，仍可直接應徵。', 'Returning applicants', 'What has changed since the last application?', 'Flag outdated résumés while keeping the option to apply immediately.']
-]
+function SummerTimeline({en}) {
+  const [selected, select] = useState(0)
+  const t=(zh,eng)=>en?eng:zh
+  const periods = [
+    {
+      date:t('7 月','July'), focus:t('短期打工','Temp jobs'),
+      question:t('短期打工要先顯示哪些資訊？','Which details should students see first in a temporary job listing?'),
+      reason:t('暑假只剩兩個月。學生就算找到喜歡的工作，班別寫得不清楚，也很難決定要不要投。','With only two months off, students need to know the hours before they can decide whether to apply.'),
+      plan:t('七月先推薦短期、餐飲和工讀職缺。班別旁直接列出上下班時間，讓學生一眼看出能不能配合。','I proposed shortcuts to temporary roles, restaurant jobs and student work, with start and end times for each shift.')
+    },
+    {
+      date:t('8 月上旬','Early Aug'), focus:t('畢業求職','First jobs'),
+      question:t('畢業生等回覆時，我能怎麼協助下一次投遞？','How can we help graduates apply again while waiting for replies?'),
+      reason:t('這時仍有學生在找短期打工，畢業生也開始投遞正職。我希望他們在等回覆時，可以從已投過的工作找出下一個機會。','Students still need temporary jobs as graduates apply for full-time work. I wanted graduates to be able to find their next opportunity from jobs they had already applied for.'),
+      plan:t('保留短期打工，優先讓求職者從應徵紀錄找到相似職缺、再次投遞。也能用履歷健檢對照下一份職缺，調整履歷。','I proposed keeping temporary jobs visible and prioritizing similar openings in application history so people could apply again. Résumé reviews could help them tailor the next application.')
+    },
+    {
+      date:t('8 月下旬','Late Aug'), focus:t('課後兼職','After class'),
+      question:t('首頁的打工推薦什麼時候該換？','When should home screen recommendations change?'),
+      reason:t('只剩一兩週就開學。學生現在找到的暑期工作，開學後可能沒辦法繼續做。','With just a week or two left, students may have to give up a summer job as soon as classes start.'),
+      plan:t('把首頁的「暑假打工」換成「課後兼職」，讓學生先找下週就能開始、開學後也能接著排班的工作。','I proposed changing the home screen from summer jobs to after-class work, highlighting roles students could start next week and keep during term.')
+    },
+    {
+      date:t('9 月','Sept'), focus:t('穩定排班','Steady shifts'),
+      question:t('開學後，哪些班別值得優先推薦？','Which shifts should we recommend once classes start?'),
+      reason:t('前一年八、九月的兼差打工職缺數相近。開學後，能不能配合每週的課表，比是不是暑期工作更重要。','The previous August and September had similar numbers of part-time listings. Once classes start, the weekly schedule matters more than a summer label.'),
+      plan:t('延續兼職推薦，改以晚班、假日班和能固定排班的職缺為主，方便學生按課表挑選。','I proposed continuing part-time recommendations with an emphasis on evening, weekend and recurring shifts.')
+    }
+  ]
+  return <figure id="job-trends" aria-labelledby="job-trend-caption">
+    <figcaption id="job-trend-caption">
+      <strong>{t('2026 暑期提案｜從放暑假到開學','Summer 2026 proposal · From break to the new term')}</strong>
+      <span>{t('點選月份，看我建議優先處理哪些需求。','Select a period to see what I proposed and why.')}</span>
+    </figcaption>
+    <div className="jp-insight">
+      <div className="jp-measures" role="group" aria-label={t('切換暑期提案時段','Choose a period')}>
+        {periods.map(({date,focus},i)=>
+          <button type="button" key={date} aria-pressed={i===selected} onClick={()=>select(i)} aria-controls="job-trend-detail">
+            <span>{date}</span><i aria-hidden="true"/><strong>{focus}</strong>
+          </button>
+        )}
+      </div>
+      <div className="jp-panels" aria-live="polite" aria-atomic="true">
+        {periods.map(({date,question,reason,plan},i)=>
+          <dl key={date} className="jp-month" id={i===selected?'job-trend-detail':undefined} hidden={i!==selected}>
+            <dt><span>{date}</span>{question}</dt>
+            <dd>{reason}</dd>
+            <dd><b>{t('我的提案','My proposal')}</b>{plan}</dd>
+          </dl>
+        )}
+      </div>
+    </div>
+  </figure>
+}
 
 export function Priorities() {
   const en=useEnglish()
@@ -14,19 +64,18 @@ export function Priorities() {
   return <section id="job-priorities">
     <div className="eyebrow"><span className="idx">02</span>Priorities</div>
     <div>
-      <h2>{t('暑期求職旺季，從找工作到準備履歷','Summer priorities from search to application')}</h2>
-      <p>{t('在 1111 規劃暑期版本時，我比較了前一年七、八月的職缺瀏覽、點擊和投遞資料，再依求職者當下要完成的事，整理出三種不同的需求。','For the summer plan at 1111, I compared job views, clicks and completed applications from the previous July and August. I grouped the work around three tasks people came to the app to do.')}</p>
-      <div className="jp-needs" role="list" aria-label={t('求職情境、問題與對應設計','Job search needs and design decisions')}>
-        {audiences.map(([Icon,zh,q,a,eng,ask,answer])=>
-          <div key={eng} role="listitem">
-            <span>{createElement(Icon,{"aria-hidden":true,size:20,strokeWidth:1.75})}{t(zh,eng)}</span>
-            <div><strong>{t(q,ask)}</strong><span>{t(a,answer)}</span></div>
-          </div>)}
-      </div>
-      <p>{t('AI 履歷健檢入口改版列為 P1。當時已有能對照職缺提供修改建議的服務，求職者卻得先重選履歷、重新搜尋收藏過的工作。我把改版範圍集中在「我的履歷」，讓準備投遞的人能直接用手上的資料開始健檢。','The AI review entry redesign was a P1 priority. The service already offered feedback for a specific job, yet people had to pick the same résumé and look up a saved job again. I focused on My Résumés so applicants could start with what they had already selected.')}</p>
+      <h2>{t('從放暑假到開學，求職者的需求怎麼變？','How do job seekers’ needs change over the summer?')}</h2>
+      <p>{t('規劃 2026 年暑期版本時，我和主管一起回顧前一年的 App 使用紀錄。七月的日均瀏覽和點擊高於五、六月的平均。到了八月，兩項數字都回落，成功送出應徵的次數降幅更大。','My manager and I reviewed the previous year’s app usage when planning the summer 2026 release. Daily views and clicks in July exceeded the May–June average. Both fell in August, and submitted applications fell more sharply.')}</p>
+      <p>{t('我們討論後認為，暑期不同階段要分開看。我在六月的提案裡把七月的重點放在短期打工和班別資訊。八月上旬，我把畢業生求職時需要的履歷健檢與再次投遞列入規劃。接近開學時，則要讓學生看得出哪些工作能配合新課表。','We agreed that priorities should change over the summer. In June, I proposed highlighting temporary jobs and shift times in July, then helping graduates review their résumés and apply again in early August. As classes approached, students would need to spot jobs that fit their new schedules.')}</p>
+      <SummerTimeline en={en}/>
+      <details className="jp-source">
+        <summary>{t('當時怎麼看待轉職意願？','What might have affected people’s willingness to change jobs?')}<ChevronDown size={18} aria-hidden="true"/></summary>
+        <p>{t('我也考慮到景氣的不確定性和 AI 帶來的工作變化，可能讓部分在職者更謹慎地評估轉職。這是我當時對市場的觀察。從 App 整體的瀏覽、點擊和應徵總量，還無法判斷個別求職者減少投遞的原因。','I thought economic uncertainty and changes in the workplace due to AI might make some employees more cautious about switching jobs. This was my reading of the market. App-wide totals for views, clicks and applications can’t tell us why an individual applied less often.')}</p>
+      </details>
+      <JobAudienceTable en={en}/>
       <a className="jp-deep" href={en?'/en/notes/summer/':'/notes/summer/'}>
         <BookOpenText aria-hidden="true" size={22}/><span><small>{t('工作筆記 03　／　產品策略','Work note 03 · Product strategy')}</small>
-        {t('看我如何用投遞數據安排暑期開發順序','How application data informed my summer priorities')}</span>
+        {t('求職需求正在改變，暑期版本應該優先開發哪些功能？','As job seekers’ needs change, what should we build first for summer?')}</span>
         <ArrowRight size={22} aria-hidden="true"/>
       </a>
     </div>

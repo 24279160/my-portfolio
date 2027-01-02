@@ -4,8 +4,14 @@ import {build} from 'vite'
 import {rm} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {resolve} from 'node:path'
+import {groups,describe} from '../src/motionTerms.js'
 const outDir='.check-events'
 const exportsSource=`
+ export {default as Planning} from './Planning.jsx'
+ export {makePlan} from './planning-data.js'
+ export {StoreRelease} from './cases/AssetReviews.jsx'
+ export {ActorAnnotation} from './ActorLabs.jsx'
+ export {Priorities} from './JobStrategy.jsx'
  export {Review} from './Workflow.jsx'
  export {JobChoice, ResumeReminder} from './JobDemos.jsx'
  export {default as Gallery} from './WireGallery.jsx'
@@ -28,7 +34,7 @@ const hooks=`
  export function useRef(current){return {current}}
  export function useState(initial){
    const k=cursor++
-   if(!(k in state))state[k]=initial
+   if(!(k in state))state[k]=typeof initial==='function'?initial():initial
    return [state[k],value=>{state[k]=typeof value==='function'?value(state[k]):value}]
  }
  export function useSyncExternalStore(a,b,c){return c()}`
@@ -38,6 +44,7 @@ await build({logLevel:'error',publicDir:false,plugins:[{
  load(id){if(id==='\0hooks')return hooks},
  transform(src,id){
   // The isolated BusComparison test does not render the shared case header.
+  if(id===resolve('src/SiteFrame.jsx'))return "export function Header(){return null} export function Footer(){return null}"
   if(id===resolve('src/CaseIntro.jsx'))return 'export default function CaseIntro(){return null}'
   if(id===resolve('src/render.jsx'))return exportsSource
   if(id===resolve('src/language.js'))return "export {useEnglish,LanguageSwitch} from 'virtual:hooks'" 
@@ -71,6 +78,151 @@ try{
  const pressed=()=>all.filter(p=>typeof p['aria-pressed']==='boolean')
  for(const en of [false,true]){
    lib.setLanguage(en)
+   const controls=id=>all.filter(p=>p['aria-controls']===id)
+   const contents=node=>Array.isArray(node)?node.map(contents).join(''):node&&typeof node==='object'?contents(node.props?.children):String(node??'')
+   const detail=id=>contents(get(id).children)
+   const exercise=(component,id,n)=>{
+     open(()=>component({en}))
+     assert.equal(controls(id).length,n)
+     const checked=new Set()
+     for(let k=0;k<n;k++){
+       click(controls(id)[k])
+       assert(controls(id)[k]['aria-pressed'])
+       assert.equal(controls(id).filter(p=>p['aria-pressed']).length,1)
+       checked.add(detail(id))
+     }
+     assert.equal(checked.size,n,id+' has a different answer in every state')
+   }
+   exercise(lib.Priorities,'job-trend-detail',4)
+   exercise(lib.StoreRelease,'release-stage',6)
+   open(()=>lib.ActorAnnotation({en}))
+   const stepAt=i=>{
+     assert(get('mt-step-'+i)['aria-pressed'])
+     assert.equal(get('mt-compare').hidden,i!==2)
+   }
+   const pose=()=>{
+     const pic=all.find(p=>p.className==='mt-pose')
+     assert.equal(pic.src,'/images/ActorStages.png')
+     assert(pic.alt)
+     return pic.style.objectPosition
+   }
+   stepAt(0)
+   const frameAt=i=>{
+     assert(get('mt-frame-'+i)['aria-pressed'])
+     assert.equal(get('mt-scrub').value,i)
+     assert.equal(get('mt-back-frame').disabled,i===0)
+     assert.equal(get('mt-forward-frame').disabled,i===2)
+     assert.equal(pose(),(50*i)+'% center')
+   }
+   frameAt(0)
+   click('mt-forward-frame');frameAt(1)
+   get('mt-scrub').onChange({target:{value:'2'}});render();frameAt(2)
+   click('mt-back-frame');frameAt(1)
+   const frames=new Set()
+   for(let i=0;i<3;i++){
+     click('mt-frame-'+i);frameAt(i)
+     frames.add(detail('mt-notes'))
+   }
+   assert.equal(frames.size,3)
+   click('mt-next');stepAt(1)
+   const fullTags=detail('mt-record')
+   assert.equal(pose(),'100% center')
+   for(const [i,g] of groups.entries()){
+     const label=detail('mt-tag-'+i)
+     assert(label.includes(g[en?'en':'zh']))
+     if(!en)assert(label.includes(g.en))
+   }
+   click('mt-toggle-all')
+   const plain=detail('mt-record')
+   assert(plain.includes(describe([],en))&&!plain.includes('→'))
+   // Selecting in a different order still yields a chronological description.
+   const selectedTags=new Set()
+   for(const i of [2,0,1]){
+     click('mt-tag-'+i)
+     selectedTags.add(groups[i].key)
+     assert(get('mt-tag-'+i)['aria-pressed'])
+     assert.equal(pose(),i===0?'50% center':'100% center')
+     assert(detail('mt-record').includes(describe([...selectedTags],en)))
+   }
+   assert.equal(detail('mt-record'),fullTags)
+   click('mt-next');stepAt(2)
+   get('mt-movie')
+   assert(/keyword\s*search/i.test(detail('mt-a')))
+   assert(/deep\s*search/i.test(detail('mt-b')))
+   const complete=detail('mt-feedback').trim()
+   assert(complete)
+   assert(!all.some(p=>p.id==='mt-query'))
+   clicks('mt-prev','mt-tag-0','mt-next')
+   const incomplete=detail('mt-feedback').trim()
+   assert(incomplete&&incomplete!==complete)
+   clicks('mt-prev','mt-tag-0','mt-next')
+   assert.equal(detail('mt-feedback').trim(),complete)
+   clicks('mt-prev','mt-toggle-all','mt-next','mt-reset')
+   stepAt(0);frameAt(0)
+   click('mt-step-1')
+   assert.equal(detail('mt-record'),fullTags)
+   clicks('mt-step-0')
+   frameAt(0)
+   console.log('PASS motion viewer, scrubber, bilingual tags, recorded search, tag feedback and reset',en?'EN':'ZH')
+   open(lib.Planning)
+   const pickPlan=(id,value)=>{get(id).onChange({target:{value:String(value)}});render()}
+   const markPlan=i=>{const c=get('pl-check-'+i);assert(!c.disabled);c.onChange({target:{checked:true}});render()}
+   for(const [i,step] of ['pl-reset','pl-rush','pl-move'].entries()){
+     const plan=lib.makePlan(i,(a,b)=>en?b:a)
+     assert.deepEqual(plan.used,[[4,5,3,3],[4,7,3,3],[4,5,5,3]][i])
+     assert.equal(plan.total,[15,17,17][i])
+     click(step)
+     const list=all.find(p=>p.className==='pl-requests')
+     for(const p of plan.projects)assert(contents(list.children).includes(p.requester))
+     for(let j=1;j<=4;j++){
+       click('pl-week-'+j)
+       assert(get('pl-week-'+j)['aria-pressed'])
+       assert(get('pl-week-'+j)['aria-label'].includes(plan.used[j-1]+' / 5'))
+     }
+   }
+   for(let m=0;m<3;m++){
+     pickPlan('pl-month',m)
+     for(let role=0;role<6;role++){
+       pickPlan('pl-resource',role)
+       const model=lib.makePlan(2,(a,b)=>en?b:a,0,m,role)
+       assert.equal(controls('pl-week').length,model.used.length)
+       model.used.forEach((n,k)=>assert(get('pl-week-'+(k+1))['aria-label'].includes(n+' / '+model.weeks[k].capacity)))
+     }
+   }
+   clicks('pl-reset','pl-tab-1')
+   pickPlan('pl-project',1)
+   pickPlan('pl-role',4)
+   click('pl-task-draft')
+   assert(get('pl-task-draft')['aria-expanded'])
+   assert(detail('pl-task-detail').includes('2/9–2/13'))
+   clicks('pl-tab-2','pl-delay')
+   const milestones=()=>contents(all.find(p=>p.className==='pl-milestones').children)
+   assert(milestones().includes('3/4')&&milestones().includes('2/18'))
+   click('pl-tab-1')
+   assert(detail('pl-task-detail').includes('2/12–2/18'))
+   clicks('pl-tab-2','pl-parallel')
+   assert(milestones().includes('2/27')&&!milestones().includes('3/4'))
+   const releaseDays=[0,1,2].map(d=>lib.makePlan(0,a=>a,d).tasks.find(r=>r.id==='launch').end)
+   assert.deepEqual(releaseDays,[19,22,19])
+   click('pl-tab-3')
+   for(let i=1;i<=3;i++){
+     click('pl-clip-'+i)
+     assert(detail('pl-clip').includes('A0'+i+'_take.fbx'))
+   }
+   click('pl-tab-4')
+   assert(get('pl-check-3').disabled)
+   for(let i=0;i<4;i++)markPlan(i)
+   const issue=()=>click(all.findLast(p=>p.className==='pl-next'&&p.disabled===undefined))
+   issue()
+   assert(get('pl-check-2').disabled&&!get('pl-check-2').checked&&!get('pl-check-3').checked)
+   issue();issue()
+   markPlan(2);markPlan(3)
+   clicks('pl-tab-0','pl-tab-4')
+   assert(get('pl-check-3').checked)
+   click(all.find(p=>p.className==='pl-next'&&p.disabled===false))
+   assert(all.filter(p=>p.type==='checkbox').every(c=>!c.checked))
+   console.log('PASS planning, trends, release phases',en?'EN':'ZH')
+
    open(lib.Review)
    const selected=(kind,i)=>get('ai-'+kind+'-pick-'+i)['aria-pressed']
    const choose=(kind,i)=>click('ai-'+kind+'-pick-'+i)

@@ -180,6 +180,15 @@ export default function PoliceXR() {
 <p>{en?"I worked with hardware and software engineers to map each headset, hand tracker and training device to the right trainee on the console. Equipment reports its connection and battery level. The VR application reports when the scene has loaded. Showing both on the same card helps the instructor see who is still waiting.":"我和軟硬體工程師逐一核對頭盔、手部定位器與模擬警具，確認教官臺能把各裝置回報的連線狀態和電量對應到正確的學員。VR 程式另行回報情境載入進度，我將這兩種狀態放在同一張學員卡上，讓教官看出誰還在等待。"}</p>
 </div>
 <XrPrepare onConfigure={configure} running={running} onRunning={setRunning} onStop={()=>training.current?.end()}/>
+<details id="ready-checks" className="ready-criteria">
+ <summary>{en?'Acceptance check · When should the instructor be able to start?':'驗收範例｜頭盔已連線，為什麼還不能開始？'}</summary>
+ <p>{en?'The group starts together. To test the start button, change one trainee’s status at a time and check the roster along with the button.':'訓練需要全組一起開始。驗收時，每次只改變一位學員的狀態，同時核對教官臺的就緒人數和「啟動訓練」按鈕。'}</p>
+ <ol>
+  <li><strong>{en?'B is loading. ':'模擬 B 載入中　'}</strong>{en?'All five headsets are online. Four scenes are ready. Start stays disabled until the last scene loads.':'五台頭盔都已連線，只有四人載入完成。此時無法啟動訓練。點選 B 的「情境載入中」模擬完成，再確認按鈕是否開放。'}</li>
+  <li><strong>{en?'E goes offline. ':'模擬 E 離線　'}</strong>{en?'Return to the first page. Even though E is on the second page, the group must still wait. Restore the connection and check scene readiness.':'E 在第二頁。切回第一頁時，系統仍應顯示全組尚未就緒。教官可以回到 E 的卡片檢查連線，再確認場景是否已載入。'}</li>
+  <li><strong>{en?'Everyone is ready. ':'模擬全員就緒　'}</strong>{en?'Start becomes available. A low battery still calls for a separate equipment check.':'全組就緒後才開放啟動。此時仍要看各設備的電量提示，確認是否需要更換電池。'}</li>
+ </ol>
+</details>
 </section>
 
 <section id="scenario">

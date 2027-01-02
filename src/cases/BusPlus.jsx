@@ -1,3 +1,5 @@
+import {InterviewPanel,RiderVoices} from '../BusVoices.jsx'
+import voicesStyle from '../styles/voices.css?inline'
 import CaseIntro from '../CaseIntro.jsx'
 import {useState} from 'react'
 import {CaseNav,ZoomImage} from '../Widgets.jsx'
@@ -10,27 +12,31 @@ import busStyles from '../styles/bus9.css?inline'
 function BusComparison(){
  const en=useEnglish(),l=(zh,us)=>en?us:zh
  const [selected,setSelected]=useState(0)
+ const [rider,setRider]=useState(0)
+ function hear(i){setRider(i);setSelected(0)}
  const notes=[
    l('標示「未發車」，但東湖國小左側已有公車圖示。','The label says “Not departed”, but a bus appears to the left of Donghu Elementary.'),
    l('保留「未發車」和站名，等公車發車後再標示位置。','The stop names and “Not departed” status stay visible. The bus icon appears only after departure.')
  ]
- return <div className="xb8-panel xb8-bus">
+ const context=[
+  notes[0],
+  l('圖示出現在站名前，乘客看不出車還停在前一站，或已經開往下一站。','The icon in front of the stop made it hard to tell whether the bus was stationary or already moving.'),
+  l('這位受測者肯定班次卡的易讀性，沒有提到未發車圖示。','This participant found the card easier to read and made no comment about the departure icon.')
+ ]
+ return <div className="bv-study bv-testing">
+   <RiderVoices en={en} testing onRead={hear}/>
    <figure>
      <div className="xb8-switch" role="group" aria-label={l('比較兩版 903 班次卡片','Compare versions of the 903 card')}>
        {[l('測試版','Tested'),l('修訂版','Revised')].map((label,i)=>
          <button key={i} type="button" aria-pressed={selected===i} onClick={()=>setSelected(i)}>{label}</button>
        )}
      </div>
-     <div className="gallery">
+     <div className="gallery bv-location" id="bus-location" data-highlight={selected?'revised':rider===2?'none':rider===1?'position':'both'}>
        <ZoomImage src={selected?'/images/busafter.jpg':'/images/busbefore.jpg'} alt={notes[selected]} width={485} height={290}/>
+       <i aria-hidden="true" className="bv-status"/><i aria-hidden="true" className="bv-icon"/>
      </div>
-     <figcaption aria-live="polite" aria-atomic="true">{notes[selected]} <span>{l('點圖放大','Enlarge')}</span></figcaption>
+     <figcaption id="bus-observation" aria-live="polite" aria-atomic="true">{selected?notes[1]:context[rider]} <span>{l('點圖放大','Enlarge')}</span></figcaption>
    </figure>
-   <ul className="xb8-list bp-findings">
-     <li><strong>{l('測試發現','Test findings')}</strong>{l('8 位受測者中，3 位對進站動態提出回饋。有人看到路線上的公車圖示，無法確定這班車是否已經發車。','Three of the eight participants commented on the arrival display. The bus icon left some riders unsure whether the bus had departed.')}</li>
-     <li><strong>{l('問題分析','Why it was confusing')}</strong>{l('以 903 為例，文字標示「未發車」，圖示卻像是公車已經在往東湖國小的路上。','On route 903, the text said “Not departed” while the icon suggested that the bus was already heading toward Donghu Elementary.')}</li>
-     <li><strong>{l('修訂方式','Revision')}</strong>{l('我們保留班次和發車狀態，讓乘客仍能查詢這班車。車輛出發後，卡片才會顯示它的位置。','We kept the trip and its status visible so riders could still look it up. The card now shows the location only once a bus departs.')}</li>
-   </ul>
  </div>
 }
 
@@ -41,15 +47,20 @@ export default function BusPlus(){
  return <div id="reader" className="buspage" lang={en?'en':'zh-Hant-TW'}>
   <style>{xrBusStyles}</style>
   <style>{busStyles}</style>
+  <style>{voicesStyle}</style>
   <header className="bar wrap"><b>RH</b><span>{l('鄭人豪','Ren Hao Zheng')} / Bus+</span><a href={en?'/en/':'/'}>{l('回首頁','Home')} ↗</a></header>
   <CaseNav id="bus">{sections.map(([key,zh,us])=><a key={key} href={'#'+key}>{l(zh,us)}</a>)}</CaseNav>
   <main className="wrap">
    <CaseIntro id="bus" en={en} />
    <section id="research">{eyebrow(1)}<div>
     <h2>{l('10 位受訪者中，5 位擔心錯過班次','Five of ten interviewees worried about missing their bus')}</h2>
-    <p>{l('團隊訪談有搭公車通勤經驗的乘客時，也有 5 位提到畫面太雜，很難一眼找到重點。','Five of the commuters our team interviewed also said clutter made key information hard to spot.')}</p>
-    <p>{l('部分受訪者每天搭同一路線，仍會重新搜尋，因為沒注意到 App 已有收藏功能。我們把通勤時要做的決定分成三個時刻。','Some riders repeated the same search every day because they had missed the existing favorites feature. We focused on three decisions during the commute.')}</p>
+    <p>{l('夥伴訪談了 10 位搭公車通勤的乘客。有些人到了站牌，還會再查一次最快到站的班次。我和團隊整理回饋時，發現光知道車還有幾分鐘到，乘客仍要自己估算走到站牌要多久。','My teammates interviewed ten bus commuters. Some checked the next bus again as soon as they reached the stop. As we reviewed the interviews, we saw that an arrival estimate alone still left riders to work out how long it would take to walk there.')}</p>
+    <InterviewPanel en={en}/>
+    <details className="bv-more"><summary>{l('還有哪些資訊影響乘客的判斷？','What else shaped riders’ decisions?')}</summary>
+     <p>{l('10 位受訪者中，有 5 位覺得畫面太雜。有人只想知道常搭的公車還有多久到，也有人覺得台鐵時刻表很方便。我們優先調整站牌與常用路線的位置，把其他交通工具的資訊往下移。','Five of the ten found the layout cluttered. Some just wanted to see when their usual bus would arrive, while others valued the train timetable. We moved stops and frequent routes higher and placed other transport options further down.')}</p>
+     <p>{l('整理訪談時，我們把通勤途中要做的決定分成三個時刻。','We grouped the decisions commuters made into three moments.')}</p>
     <div className="lanes">{[[l('出門前','Before leaving'),l('常搭的車還有多久到？','When will my usual bus arrive?')],[l('趕往站牌','On the way'),l('公車和我，誰會先到？','Will I get there before the bus?')],[l('下班候車','At rush hour'),l('要現在上車，還是等比較空的下一班？','Should I wait for a quieter bus?')]].map(([title,desc],i)=><div key={i}><small>0{i+1}</small><b>{title}</b><span>{desc}</span></div>)}</div>
+    </details>
    </div></section>
    <section id="decision">{eyebrow(2)}<div>
     <h2>{l('先調整首頁，讓既有的收藏功能更容易被找到','Make existing favorites easier to find')}</h2>
@@ -91,9 +102,11 @@ export default function BusPlus(){
     <p className="credit"><a href="https://www.figma.com/proto/Zqj906uj1rMQpcvOwg24LE/BUS--UI?node-id=710-73139&amp;viewport=-7095%2C1439%2C0.27&amp;t=5moGYy3YTwDanl3R-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=710%3A73139&amp;show-proto-sidebar=1&amp;page-id=138%3A1498" target="_blank" rel="noopener noreferrer">{l('開啟原始 Figma 原型','Open the original Figma prototype')} ↗</a></p>
    </div></section>
    <section id="revision">{eyebrow(6)}<div>
-    <h2>{l('從使用者測試發現公車位置的判讀問題','How a bus icon confused riders before departure')}</h2>
+    <h2>{l('明明寫著「未發車」，為什麼路線上已經有車？','Why show a bus on the route before it has left?')}</h2>
+    <p>{l('8 位受測者都覺得新版公車資訊更好讀，但有 3 位針對進站動態提出回饋。當中有兩則意見讓我們注意到，卡片明明寫著「未發車」，圖示卻讓人以為公車已經在路上了。','All eight participants found the redesigned bus information easier to read. Three commented on the arrival display. Two of those comments drew our attention to a conflict between the label and a bus icon that made the bus appear to be on its way.')}</p>
     <BusComparison/>
-    <p className="credit">{l('修訂版尚未複測，前述測試結果來自修訂前的原型。','The team has yet to retest the revised design. All findings refer to the original prototype.')}</p>
+    <p className="bv-takeaway">{l('我和團隊保留原本的班次卡、站名和「未發車」文字。等到車輛出發，才在路線上標示它的位置。','My team and I kept the card, stop names and departure status. We changed the prototype to show the bus location only after departure.')}</p>
+    <p className="credit">{l('頭像呈現兩則圖示疑問與一則整體操作回饋。結果來自修訂前的測試，修訂版尚未複測，提案未上線。','The portraits illustrate two comments on the icon and one on the overall experience. All comments refer to the tested prototype. The revision was not retested or released.')}</p>
    </div></section>
    <section id="states">{eyebrow(7)}<div>
     <h2>{l('未發車、行駛、進站與多車同行','How the card changes as buses approach')}</h2>

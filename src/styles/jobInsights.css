@@ -1,0 +1,209 @@
+/* Summer proposal. Each point represents an editorial period, not a data value. */
+#reader #job-trends {
+  --jp-teal:#155d56;
+  --jp-quiet:#45586b;
+  --jp-pad:clamp(14px,2.5vw,26px);
+  margin:24px 0;
+  padding:var(--jp-pad);
+  border-radius:16px;
+  border:1px solid #d8e6e7;
+  background:#f2f7f7;
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.65;
+  text-align:start;
+  overflow-wrap:anywhere;
+  scroll-margin-top:90px;
+}
+#reader #job-trends figcaption {
+  display:block;
+  margin:0 0 14px;
+  padding:0;
+  text-align:start;
+  line-height:1.5;
+  color:var(--jp-quiet);
+  font-size:14px;
+}
+#reader #job-trends figcaption strong {
+  display:block;
+  color:var(--ink);
+  margin-bottom:5px;
+  font-weight:700;
+  font-size:clamp(18px,2vw,21px);
+  letter-spacing:-.015em;
+  text-wrap:balance;
+}
+#reader .jp-measures {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}
+#reader .jp-measures button {
+  display:grid;
+  align-content:start;
+  gap:6px;
+  padding:8px 0;
+  min-width:0;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:var(--jp-quiet);
+  font:inherit;
+  font-size:15px;
+  font-weight:550;
+  text-align:center;
+  line-height:1.35;
+  text-wrap:balance;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+#reader .jp-measures button i {display:grid;position:relative;place-items:center;height:18px}
+#reader .jp-measures button i::before {content:"";position:absolute;inset-inline:0;height:2px;background:#abc7c6}
+#reader .jp-measures button:first-child i::before {inset-inline-start:50%}
+#reader .jp-measures button:last-child i::before {inset-inline-end:50%}
+#reader .jp-measures button i::after {content:"";position:relative;width:10px;height:10px;background:white;border:2px solid #638c89;border-radius:50%}
+#reader .jp-measures button strong {font-weight:650}
+#reader .jp-measures button:hover {color:var(--jp-teal);background:#e2efee}
+#reader .jp-measures button[aria-pressed=true] {color:var(--jp-teal);font-weight:750;background:#d8ece9}
+#reader .jp-measures button[aria-pressed=true] i::after {background:var(--jp-teal);border-color:white;width:14px;height:14px;box-shadow:0 0 0 2px var(--jp-teal)}
+#reader .jp-measures button:focus-visible,#reader .jp-source summary:focus-visible {outline:3px solid var(--copper);outline-offset:2px}
+#reader .jp-month {background:white;border:1px solid #d8e6e7;padding:var(--jp-pad);border-radius:12px;margin:0;text-wrap:pretty}
+#reader .jp-month[hidden] {display:none}
+#reader .jp-month dt {display:flex;align-items:baseline;gap:12px;font-weight:700;font-size:clamp(17px,2vw,20px);line-height:1.5;margin-bottom:7px}
+#reader .jp-month dt span {flex:none;font-size:14px;color:var(--copper)}
+#reader .jp-month dd {margin:0;color:var(--jp-quiet)}
+#reader .jp-month dd + dd {border-top:1px solid #d8e6e7;margin-top:13px;padding-top:13px;color:var(--ink)}
+#reader .jp-month dd b {color:var(--jp-teal);margin-right:12px}
+#reader .jp-source {padding:0;border:0;margin:6px 0 26px;background:transparent;font-size:15px;line-height:1.7}
+#reader .jp-source summary {display:flex;align-items:center;gap:8px;min-height:44px;font-weight:650;cursor:pointer;color:#155d56;list-style:none}
+#reader .jp-source summary::-webkit-details-marker {display:none}
+#reader .jp-source summary:after {content:none}
+#reader .jp-source summary svg {flex:none}
+#reader .jp-source[open] summary svg {transform:rotate(180deg)}
+#reader .jp-source p {color:var(--dull);font-size:inherit;margin:0 0 7px}
+#reader .jp-work {margin:0;font-size:clamp(19px,2vw,23px);line-height:1.45}
+#reader .jp-needs {
+  width:100%;
+  table-layout:fixed;
+  border-collapse:collapse;
+  margin:14px 0 0;
+  line-height:1.65;
+  font-size:16px;
+  overflow-wrap:anywhere;
+}
+#reader .jp-needs :is(th,td) {
+  padding:16px 14px;
+  text-align:start;
+  vertical-align:top;
+  border-bottom:1px solid var(--line);
+}
+#reader .jp-needs th {font-weight:650}
+#reader .jp-needs thead th {background:#edf6f4;color:#155d56;font-size:15px;padding-block:10px}
+#reader .jp-needs td {color:var(--dull)}
+@media (max-width:680px) {
+  #reader .jp-needs {display:block;border-top:1px solid var(--line)}
+  #reader .jp-needs thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #reader .jp-needs :is(tbody,tr,th,td) {display:block}
+  #reader .jp-needs tbody tr {padding:16px 0;border-bottom:1px solid var(--line)}
+  #reader .jp-needs tbody :is(th,td) {border:0;padding:0}
+  #reader .jp-needs tbody th {font-size:17px}
+  #reader .jp-needs td[data-label] {margin:3px 0 7px;font-size:14px;color:#155d56}
+  #reader .jp-needs td[data-label]::before {content:attr(data-label);margin-inline-end:.6em;font-weight:650}
+}
+@media(max-width:600px) {
+  #reader #job-trends {font-size:15px}
+  #reader .jp-measures {margin-inline:-6px}
+  #reader .jp-measures button {font-size:clamp(13px,3.6vw,15px)}
+  #reader .jp-month dt {display:grid;gap:5px}
+  #reader .jp-month dd b {display:block;margin-bottom:3px}
+  #reader[lang=en] .jp-measures button strong {padding-inline:4px}
+}
+@media(max-width:355px) {
+  #reader #job-trends {--jp-pad:10px}
+  #reader .jp-measures button {font-size:12px}
+}
+@media print {
+  #reader .jp-measures,#reader #job-trends figcaption span {display:none}
+  #reader .jp-month[hidden] {display:block}
+  #reader .jp-month {break-inside:avoid}
+}
+
+/* Four portraits, each one quadrant of a single 1254px square illustration. */
+#reader .ja-hint{font-size:14px;line-height:1.6;color:var(--dull);margin-block:6px 16px}
+#reader .ja-touch{display:none}
+#reader .jp-needs tbody :is(th,td){vertical-align:middle}
+#reader .jp-needs tbody tr[data-reading=true]{background:#eef8f7}
+#reader .jp-needs tr[data-reading=true] td:last-child{color:#124e4d}
+#reader .ja-person{--portrait:56px;--tip:calc(12px + var(--portrait)/2);position:relative}
+#reader .ja-person + .ja-person{margin-top:11px}
+#reader .ja-target{
+  display:flex;align-items:center;gap:11px;padding:0;width:100%;min-height:48px;
+  font:inherit;line-height:1.45;text-align:left;cursor:pointer;background:transparent;
+  border:0;border-radius:10px;color:#164c51;touch-action:manipulation;scroll-margin-block:200px;
+}
+#reader .ja-target:focus-visible{outline:3px solid #127871;outline-offset:3px}
+#reader .ja-name{font-size:15px;line-height:1.45;overflow-wrap:normal;word-break:normal;text-wrap:balance;font-weight:650}
+#reader .ja-portrait{width:var(--portrait);flex:none;position:relative;transition:transform .16s ease}
+#reader .ja-face{
+  width:100%;aspect-ratio:1;border-radius:50%;background:white;display:block;
+  position:relative;overflow:hidden;box-shadow:0 0 0 1px #bcdad9;
+}
+#reader .ja-face img{display:block;position:absolute;top:0;left:0;width:200%;height:200%;max-width:none;max-height:none;margin:0;object-fit:contain}
+#reader .ja-person[data-index="1"] .ja-face img{transform:translate(-50%,0)}
+#reader .ja-person[data-index="2"] .ja-face img{transform:translate(0,-50%)}
+#reader .ja-person[data-index="3"] .ja-face img{transform:translate(-50%,-50%)}
+#reader .ja-dot{
+  display:grid;place-items:center;position:absolute;bottom:0;right:-4px;width:22px;
+  height:18px;border-radius:10px 10px 10px 2px;box-shadow:0 0 0 2px white;
+  background:#145d64;color:white;font:700 9px/1 Arial;letter-spacing:1px;
+}
+#reader .ja-target[aria-expanded=true] .ja-dot{background:#164359;font-size:12px}
+#reader .ja-target[aria-expanded=true] .ja-portrait{transform:translateY(-2px) scale(1.06)}
+#reader .ja-target[aria-expanded=true] .ja-face{box-shadow:0 0 0 2px #16847b,0 0 0 5px #d1eeea}
+#reader .ja-bubble{
+  position:absolute;z-index:8;left:-12px;bottom:calc(100% + 14px);width:min(342px,51vw);
+  background:#153846;color:white;padding:15px 18px 16px;border-radius:15px;
+  font-size:15px;text-align:left;line-height:1.65;box-shadow:0 8px 22px #16344230;
+  isolation:isolate;animation:ja-in .15s ease-out;box-sizing:border-box;
+}
+#reader .ja-bubble[hidden]{display:none!important}
+#reader .ja-bubble:before,#reader .ja-bubble:after{
+  content:"";position:absolute;top:100%;left:0;width:100%;height:18px;
+}
+#reader .ja-bubble:after{
+  width:16px;height:16px;left:var(--tip);transform:translate(-50%,-55%) rotate(45deg);
+  background:inherit;border-radius:2px;z-index:-1;
+}
+#reader .ja-bubble[data-below=true]{top:calc(100% + 14px);bottom:auto}
+#reader .ja-bubble[data-below=true]:before{top:auto;bottom:100%}
+#reader .ja-bubble[data-below=true]:after{top:0;transform:translate(-50%,-45%) rotate(45deg)}
+#reader .ja-head{display:block;color:#a5f0df;font-size:16px;line-height:1.5;font-weight:680;margin-bottom:4px}
+#reader .ja-note{display:block;color:white}
+#reader .jp-audience-note{font-size:14px;line-height:1.6;color:var(--dull);margin:12px 0 0}
+@keyframes ja-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media (min-width:681px){
+  #reader .jp-needs thead th:first-child{width:23%}
+  #reader .jp-needs thead th:nth-child(2){width:31%}
+}
+@media (min-width:681px) and (max-width:880px){
+  #reader .jp-needs :is(th,td){padding-inline:8px}
+  #reader .ja-person{--portrait:47px}
+}
+@media (hover:none),(pointer:coarse){
+  #reader .ja-touch{display:inline}
+  #reader .ja-mouse{display:none}
+}
+@media (max-width:680px){
+  #reader .ja-person{--portrait:52px}
+  #reader .jp-needs td[data-label]{margin:8px 0 12px}
+  #reader .jp-needs td[data-label]:before{display:block;margin:0 0 8px;font-size:13px}
+  #reader .jp-needs tr[data-reading=true]{box-shadow:10px 0 #eef8f7,-10px 0 #eef8f7}
+  #reader .ja-bubble,#reader .ja-bubble[data-below=true]{position:relative;inset:auto;width:100%;margin:13px 0 0;padding:13px 15px}
+  #reader .ja-bubble:before{display:none}
+  #reader .ja-bubble:after,#reader .ja-bubble[data-below=true]:after{top:0;left:calc(var(--portrait)/2);transform:translate(-50%,-45%) rotate(45deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  #reader .ja-bubble,#reader .ja-portrait{animation:none;transition:none}
+}
+@media print{
+  #reader .ja-hint,#reader .ja-dot,#reader .ja-bubble:before,#reader .ja-bubble:after{display:none}
+  #reader .ja-person{break-inside:avoid}
+  #reader .ja-bubble,#reader .ja-bubble[data-below=true],#reader .ja-bubble[hidden]{display:block!important;position:static;width:auto;background:white;box-shadow:none;padding:8px 0;font-size:12px}
+  #reader .ja-note,#reader .ja-head{color:#173a45}
+}

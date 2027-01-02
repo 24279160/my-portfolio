@@ -31,7 +31,7 @@ function Review(){
    t('有限的開發時間，先改善哪一步？','Which part of the journey deserves the next development slot?'),
    t('我把「讓人找到合適職缺」和「讓人完成應徵」分開看，各自列出可追蹤的行為。','I treat finding a relevant vacancy and completing an application as separate goals, each with its own observable behavior.'),
    t('把候選功能依影響範圍、時效、開發成本及證據整理成表，標出還缺哪些資料。','I use AI to compare reach, urgency, effort and available evidence, and flag missing data for each option.'),
-   t('暑期規劃時，我建議七月優先呈現短期打工，八月先查應徵在哪一步減少，再決定要不要改流程。「立即上工」等可應徵的職缺數核實後再評估。','I proposed highlighting short-term jobs in July. In August, I wanted to trace the drop in applications before deciding whether to change the flow. I held off on promoting jobs with immediate starts until we could verify how many were available.')],
+   t('我和主管一起回顧前一年的 App 使用紀錄後，決定分階段規劃暑期版本。我建議七月優先呈現短期打工，八月上旬協助畢業生修改履歷、再次投遞。至於應徵表單，得先查清楚使用者在哪一步遇到困難。「立即上工」等可應徵的職缺數核實後再評估。','My manager and I reviewed the previous year’s app usage and agreed to plan the summer in phases. I proposed highlighting short-term jobs in July. In early August, I proposed helping graduates revise their résumés and apply again. Changes to the form depended on where people were getting stuck. I held off on promoting jobs with immediate starts until we could verify how many were available.')],
   [t('營運分析','Data analysis'),
    t('暑期的求職流量和應徵量，變化一致嗎？','Do summer visits and applications move together?'),
    t('我先看 Firebase 匯出報表，確認曝光、點擊和成功應徵各自記的是事件次數還是人數。','I check the Firebase exports for views, clicks and successful applications to see which columns count people and which count events.'),

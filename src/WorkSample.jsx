@@ -1,4 +1,4 @@
-import {useRef,useState,useImperativeHandle,useEffect} from 'react'
+import {useRef,useState,useEffect} from 'react'
 import WorkPlan from './WorkPlan.jsx'
 import planStyles from './styles/work-plan.css?inline'
 import dialogStyles from './styles/work-dialog.css?inline'
@@ -21,14 +21,13 @@ function original(){
  window.open(url,'_blank','noopener,noreferrer')
  window.setTimeout(()=>URL.revokeObjectURL(url),90000)
 }
-export default function WorkSample({demo,onDemo}={}){
+export default function WorkSample(){
  const en=useEnglish()
  const t=(zh,eng)=>en?eng:zh
  const codeInput=useRef(null)
  const notice=useRef(null)
  const [idx,select]=useState(0)
  const [task,setTask]=useState(2)
- useImperativeHandle(demo,()=>()=>select(2),[])
  const [value,setValue]=useState('')
  const [out,setOut]=useState(null)
  const [joined,setJoined]=useState(false)
@@ -95,22 +94,15 @@ export default function WorkSample({demo,onDemo}={}){
    <div className="heading"><div className="over">Work samples</div>
     <h2>{t('文件範例','Document samples')}<span>.</span></h2>
    </div>
-   <div className="sample-head">
+   <div className="sample-head" id="product-sample" tabIndex="-1">
     <div className="sample-context">
-    <p className="sample-meta"><b>{t('個人模擬案例','Independent exercise')}</b>2026.12</p>
-    <h3>{t('從 PRD 到驗收，我怎麼規劃一項功能','How I document a feature from planning to sign-off')}</h3>
-    <p>{t('以求職 App 的「活動通行碼」為例，從掃碼、確認到報名成功，我把每一步的操作與例外情況整理成設計、工程和 QA 都能對照的文件。','I use event registration in a job search app to show how I document a feature for designers, engineers and QA.')}</p>
-    <ul>
-      <li><strong>{t('需求規格','Requirements')}</strong>{t('在 PRD 定義報名資格、開發範圍與驗收條件。','Define eligibility, scope and acceptance criteria in the PRD.')}</li>
-      <li><strong>{t('流程與原型','Flow and prototype')}</strong>{t('畫出掃碼與手動輸入的路徑，用原型驗證失敗後能否重試。','Map scanning and manual entry, then check retries in the prototype.')}</li>
-      <li><strong>{t('專案管理','Project planning')}</strong>{t('依雙平台人力與前置工作，安排開發、測試和送審時程。','Plan builds, testing and submission around team capacity and dependencies.')}</li>
-      <li><strong>{t('開發與驗收','Implementation and QA')}</strong>{t('把 API 回傳結果對應到畫面提示，寫成可重複執行的測試步驟。','Match API responses to on-screen messages and write repeatable tests.')}</li>
-    </ul></div>
+     <p className="sample-meta"><b>{t('活動通行碼','Event pass')}</b>2026.12 <span className="sample-personal">{t('個人模擬案例','Independent exercise')}</span></p>
+     <h3>{t('從 PRD 到驗收，我怎麼規劃一項功能','From a PRD to acceptance tests')}</h3>
+     <p>{t('掃碼和手動輸入都能報名。如果有人拿到邀請碼，卻用另一個帳號登入，系統該怎麼處理？切換下方文件，看同一條規則如何落實到原型、API 與 QA 驗收。','Both scanning and typing a code can register someone. What if an invited guest signs in with a different account? Trace the same rule through the prototype, API and QA checks below.')}</p>
+    </div>
     <div className="sample-shortcuts">
      <div className="sample-caption">{t('「活動通行碼」製作過程','Making the event pass demo')}</div>
      <a className="sample-ai" href={en?'/en/workflow/':'/workflow/'} aria-label={t('看我如何用 AI 寫 PRD、做原型，以活動通行碼為例','How I use AI for PRDs and prototypes in the event pass demo')}>{t('看我如何用 AI 寫 PRD、做原型','How I use AI for PRDs and prototypes')} <span aria-hidden="true">→</span></a>
-     <a href="#pass-demo" onClick={onDemo}>{t('試用活動通行碼','Try an event code')} <span aria-hidden="true">↓</span></a>
-     <a href={files} target="_blank" rel="noreferrer">{t('查看全部文件','All files in Chinese')} <ArrowUpRight size={18}/></a>
     </div>
    </div>
    <div className="sample-targets" aria-hidden="true"><span id="pass-invite"/><span id="pass-short"/></div>
@@ -147,6 +139,9 @@ export default function WorkSample({demo,onDemo}={}){
      </div>
     </div>}
    </div>
-   <p className="sample-note">{t('離職後依工作經驗改寫的示範案例。帳號、場次、通行碼與 API 皆為模擬資料。','Recreated after I left 1111, with fictional accounts, events, codes and API responses. Original documents are in Chinese.')}</p>
+   <div className="sample-resources">
+    <p className="sample-note">{t('離職後依工作經驗改寫的示範案例。帳號、場次、通行碼與 API 皆為模擬資料。','Recreated after I left 1111, with fictional accounts, events, codes and API responses. Original documents are in Chinese.')}</p>
+    <a className="sample-folder" href={files} target="_blank" rel="noopener noreferrer">{t('開啟活動通行碼資料夾','Event pass files in Chinese')} <ArrowUpRight aria-hidden="true" size={16}/></a>
+   </div>
  </section>
 }

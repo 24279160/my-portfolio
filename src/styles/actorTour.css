@@ -1,0 +1,74 @@
+#reader #at-guide{--green-ac:#bada4a;--at-text:#f3f5f6;--at-sub:#c2c6cb;--at-line:#424348;--at-ui:Arial,"PingFang TC","Microsoft JhengHei",sans-serif;container:acguide / inline-size;min-width:0;margin:0 0 24px;line-height:1.65;text-align:left}
+#reader #at-guide *{box-sizing:border-box;min-width:0}
+#reader #at-guide .at-lead{margin:10px 0 20px;color:inherit;font-size:inherit;line-height:1.85}
+#reader #at-guide button{cursor:pointer;padding:0;margin:0;appearance:none;color:inherit;border:0;background:transparent;border-radius:0;font:inherit;box-shadow:none;letter-spacing:normal;transition:background .16s ease}
+#reader #at-guide :is(button,a,input):focus-visible{outline:3px solid #719ffe;outline-offset:-3px}
+#reader #at-guide button:disabled{opacity:.45;cursor:default}
+#reader .at-shell{border-radius:10px;overflow:hidden;color:var(--at-text);font:15px/1.6 var(--at-ui);background:#1b1b1d;border:1px solid #2a2c2f}
+#reader .at-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--at-line);gap:1px;background:var(--at-line)}
+#reader #at-guide .at-steps button{display:flex;align-items:center;gap:10px;padding:14px;justify-content:flex-start;font-weight:600;text-align:left;color:var(--at-sub);background:#27282b;font-size:15px}
+#reader #at-guide .at-steps button[aria-pressed=true]{box-shadow:inset 0 -3px var(--green-ac);background:#343633;color:#fff}
+#reader #at-guide .at-steps button:hover{background:#383a3e}
+#reader .at-steps button span{font-weight:700;font-size:13px;color:var(--at-sub)}
+#reader .at-steps [aria-pressed=true] span{color:var(--green-ac)}
+#reader .at-steps small{margin-left:auto;font:12px/1.2 monospace;color:var(--at-sub)}
+#reader .at-player{background:#17181a}
+#reader .at-player:fullscreen{display:flex;flex-direction:column;align-items:center;justify-content:center}
+#reader .at-player:fullscreen>*{width:min(100%,calc((100dvh - 165px)*16/9))}
+#reader .at-stage{position:relative;overflow:hidden;background:#181818;isolation:isolate;aspect-ratio:16/9}
+#reader #at-guide .at-stage :is(img,video),#reader #at-guide .at-stage .at-overlay,#reader #at-guide .at-stage .at-screen{position:absolute;display:block;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;border:0;border-radius:0;margin:0}
+#reader #at-guide .at-stage .at-overlay{background:#171719}
+#reader #at-guide .at-stage .at-screen{display:grid;place-items:center}
+#reader .at-screen span{display:inline-flex;gap:9px;align-items:center;line-height:1.5;font-weight:650;color:#192108;border-radius:6px;padding:11px 17px;background:var(--green-ac);box-shadow:0 5px 30px #0007}
+#reader .at-screen:hover span{background:#d3f273}
+#reader .at-marker{border:2px solid var(--green-ac);border-radius:5px;position:absolute;pointer-events:none;box-shadow:0 0 0 200vmax #04060862,0 0 0 1px #0009;transition:inset .25s ease,width .25s ease,height .25s ease}
+#reader .at-pointer{position:absolute;display:flex;gap:5px;align-items:center;white-space:nowrap;padding:5px 9px;background:var(--green-ac);color:#142006;font:700 13px/1.25 var(--at-ui);border-radius:4px;box-shadow:0 2px 9px #0008}
+#reader .at-pointer svg{width:16px;height:16px;animation:at-point 1.7s ease-in-out infinite}
+#reader .at-under{top:calc(100% + 6px)}
+#reader .at-above{bottom:calc(100% + 6px)}
+#reader .at-start{left:0}
+#reader .at-end{right:0;flex-direction:row-reverse}
+#reader .at-start.at-above svg,#reader .at-end.at-under svg{scale:-1 1}
+#reader .at-marker .at-inset{top:5px;bottom:auto}
+@keyframes at-point{50%{translate:0 -2px}}
+#reader .at-tools{display:flex;align-items:center;padding:1px 8px;gap:4px;border-block:1px solid var(--at-line);background:#1d1e21}
+#reader #at-guide .at-tools button{display:inline-flex;align-items:center;justify-content:center;border-radius:4px;flex:none;width:40px;height:40px;color:#eee}
+#reader #at-guide .at-tools .at-return{width:auto;margin-right:auto;gap:7px;padding:0 6px}
+#reader #at-guide .at-tools button:is(:hover,[aria-pressed=true]){color:var(--green-ac);background:#333438}
+#reader .at-tools span{font:12px/1.45 monospace;color:#d7dbde;white-space:nowrap;margin:0 4px}
+#reader #at-guide .at-tools input{margin:0 7px 0 0;padding:0;height:32px;min-width:28px;width:auto;flex:1;cursor:pointer;accent-color:var(--green-ac);background:none;border:0;box-shadow:none}
+#reader .at-description{display:flex;align-items:baseline;gap:12px;background:#252629;padding:15px 17px;min-height:5.55em;color:#eff1f3}
+#reader .at-description strong{color:var(--green-ac);font-size:13px;flex:none}
+#reader .at-note{font-size:14px;color:var(--dull,#536174);line-height:1.65;margin-top:9px}
+#reader .at-choice{display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 10px;gap:3px 10px;flex-wrap:wrap}
+#reader #at-guide .at-choice h3{font:700 19px/1.45 var(--at-ui);margin:0;color:inherit}
+#reader .at-choice>span{font-size:13px;color:var(--dull,#536174)}
+#reader .at-routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#reader #at-guide .at-routes .at-route{display:flex;flex-direction:column;justify-content:flex-start;width:100%;gap:6px;border-top:2px solid #28333c;padding:12px 7px;font:600 15px/1.45 var(--at-ui);color:#1a252e;text-align:left;text-decoration:none;background:transparent}
+#reader .at-routes .at-route span{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;font-weight:600;color:#945023;font-size:13px}
+#reader #at-guide .at-routes .at-route:is([data-active=true],:hover){background:#eef4e2;border-color:#779b18}
+#reader #at-guide #at-pack{display:inline-flex;align-items:center;gap:6px;padding:4px 6px;vertical-align:middle;color:#106457;font-size:14px;font-weight:600}
+@container acguide (max-width:660px){
+  #reader #at-guide .at-steps button{padding:11px 5px;gap:5px;justify-content:center;font-size:14px;text-align:center}
+  #reader .at-steps small{display:none}
+  #reader .at-description{flex-wrap:wrap;gap:3px 8px;min-height:7em;font-size:14px;padding:12px}
+  #reader .at-tools{padding:1px 3px;gap:2px}
+  #reader .at-tools span{font-size:11px}
+  #reader #at-guide .at-tools button{width:36px}
+  #reader .at-pointer{font-size:11px;padding:3px 5px}
+  #reader .at-routes{gap:5px}
+  #reader .at-routes .at-route span{font-size:12px}
+  #reader #at-guide .at-routes .at-route{padding:9px 4px;font-size:14px}
+  #reader .at-screen span{font-size:13px;padding:8px 10px}
+}
+@container acguide (max-width:470px){
+  #reader #at-guide .at-steps button{flex-direction:column;gap:1px;font-size:13px}
+  #reader .at-routes{grid-template-columns:1fr;gap:0}
+  #reader #at-guide .at-routes .at-route{border-top:1px solid #cdd7db;padding:11px 3px;display:grid;align-items:center;grid-template-columns:47% 1fr}
+  #reader .at-routes .at-route span{padding-right:6px}
+  #reader .at-marker{border-width:1.5px}
+  #reader .at-pointer svg{width:12px;height:12px}
+  #reader .at-marker .at-pointer{font-size:10px}
+  #reader .at-note{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){#reader #at-guide .at-marker{transition:none}#reader #at-guide .at-pointer svg{animation:none}}

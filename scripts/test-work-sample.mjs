@@ -16,7 +16,6 @@ const hooks=`
    return [slots[i],next=>{slots[i]=next}]
  }
  export function useEffect(fn){fn()}
- export function useImperativeHandle(ref,fn){if(ref)ref.current=fn()}
  export function useRef(current){return useState({current})[0]}
  export function ZoomImage(){return null}
 `
@@ -49,8 +48,16 @@ try {
   if(type==='dialog')props.ref.current=panel
   visit(props.children)
  }
- const demo={current:null}
- function render(){rewind(en);nodes=[];visit(WorkSample({demo}))}
+ function render(){rewind(en);nodes=[];visit(WorkSample())}
+ function go(hash){
+  const previous=globalThis.window
+  globalThis.window={location:{hash},addEventListener(){}}
+  try{render()}finally{
+   if(previous===undefined)delete globalThis.window
+   else globalThis.window=previous
+  }
+  render()
+ }
  const find=(type,match=()=>true)=>{
   const el=nodes.find(n=>n.type===type&&match(n.props))
   assert(el,'Expected '+type);return el.props
@@ -66,6 +73,12 @@ try {
   const byId=id=>find('button',p=>p.id===id)
   const tab=i=>byId('sample-doc-'+i)
   const task=i=>byId('plan-task-'+i)
+  const ai=find('div',p=>p.className==='sample-shortcuts').children.filter(n=>n.type==='a')
+  assert.deepEqual(ai.map(el=>el.props.href),[en?'/en/workflow/':'/workflow/'])
+  assert(!nodes.some(n=>n.props.href==='#pass-demo'))
+  const folder=find('a',p=>p.className==='sample-folder')
+  assert(folder.href.startsWith('https://drive.google.com/drive/folders/'))
+  assert(nodes.findIndex(n=>n.props===folder)>nodes.findIndex(n=>n.props.id==='work-example'))
   for(let i=0;i<6;i++){
    click(tab(i))
    assert(tab(i)['aria-pressed'])
@@ -92,7 +105,13 @@ try {
     if(i===4)assert(href.includes('1Y9wCP'))
    }
   }
-  demo.current();render();assert(input())
+  for(let i=0;i<6;i++){
+   go('#sample-doc-'+i)
+   assert(tab(i)['aria-pressed'])
+  }
+  go('#pass-demo');assert(input())
+  go('#pass-short');assert.equal(input().value,'A-9')
+  go('#pass-invite');assert.equal(input().value,'DEMO-INVITE')
   click(find('button',p=>p.children?.[1]===(en?'QA tests':'QA 驗收')))
   click(find('button',p=>p.className==='sample-link'))
   assert.equal(input().value,'DEMO-INVITE')
@@ -131,7 +150,7 @@ try {
   preset('DEMO-OPEN');submit()
   assert.equal(status()['data-ok'],true)
  }
- console.log('PASS event sample · both languages, six document views, six project tasks, QA prefill, rejected invitation, close and edit, timeout, retry, successful join, duplicate and reset')
+ console.log('PASS event sample · both languages, AI-only shortcut, document folder, hash routing, six document views, six project tasks, QA prefill, rejected invitation, close and edit, timeout, retry, successful join, duplicate and reset')
 }finally{
  await rm(outDir,{recursive:true,force:true})
 }

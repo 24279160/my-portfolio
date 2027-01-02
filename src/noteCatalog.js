@@ -63,7 +63,7 @@ const keywords={
   schedule:'專案管理計畫 PMP 甘特圖 專案排程 時程表 版型 任務拆解 工作分解 WBS 工時估算 時間管理 工程 資源分配 多專案 主題頁 ActorCore 相依關係 並行 審稿 分批交付 Gantt chart dependency handoff project management plan',
   "prd": "產品需求文件 規格撰寫 需求訪談 工單 流程圖 原型 驗收條件 驗收標準 風險 功能規則 1111 AI 履歷健檢 職缺 改選 活動通行碼 QA AC requirements product specification risks handoff",
   "wire": "Wire Stunts 商品定位 商品企劃 商品組合 產品定位 拆包 動作包 場景 特勤 甲尚 電鑽 電池 麥克風 DJI 3D 行銷 展示 定價 bundles kits pricing merchandise",
-  "summer": "暑期策略 數據分析 需求排序 優先順序 暑假 兼差 立即上工 打工 轉換率 投遞 應徵 漏斗 供給 1111 購物車 電商 結帳 運費 假設 畢業季 新鮮人 畢業生 AI 履歷健檢 更新提醒 回流 P1 roadmap prioritization summer graduate résumé",
+  "summer": "暑期策略 數據分析 需求排序 優先順序 暑假 兼差 立即上工 打工 投遞 應徵 事件 畫面瀏覽 點擊 趨勢 供給 1111 購物車 電商 結帳 運費 假設 畢業季 新鮮人 畢業生 AI 履歷健檢 更新提醒 回流 roadmap prioritization summer graduate résumé",
   "campaign": "跨部門 臨時需求 急件 時程 排程 管理 資源 插單 協調 交期 成本 活動頁 商城 營運 兩週 甲尚 電子報 活動連結 曝光檔期 分批交付 deadline scope campaign content store",
   "ai": "人工智慧 AI 工具 協作 工單 會議紀錄 出貨 交期 訪談 原型 流程圖 AI 初稿 人工檢查 1111 查證 效率 workflow testing prototype fact check meeting notes"
 }

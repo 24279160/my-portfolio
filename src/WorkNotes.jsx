@@ -128,6 +128,11 @@ function Story({id}){
        {note.toc.map(([anchor,name],n)=><a key={anchor} href={'#'+anchor}><small>0{n+1}</small>{name}</a>)}
       </div>
       <ArticleText note={note} en={en}/>
+      {(id==='schedule'||id==='campaign')&&<a className="schedule-try" id={id==='campaign'?'try-rush':'try-planning'} href={(en?'/en':'')+'/content-store/#capacity'}>
+       <span><small>{t('甲尚 Content Store　／　多專案管理與資源協調','Content Store · Managing team capacity')}</small>
+       <strong>{id==='schedule'?t('幾個專案排在同一週，人力夠用嗎？','Can the same team cover several projects in a week?'):t('在原排程加一件急件，哪些交期會受影響？','Add a rush request. Which deadlines are at risk?')}</strong>
+       <span>{t('查看月度人力圖表，試排一項臨時需求','Open the monthly chart and try a rush request')}</span></span><ArrowUpRight size={27} aria-hidden="true"/>
+      </a>}
       <div className="wn-foot">
        <a href={note.related[0]}><small>{t('相關作品','Related work')}</small>
         <strong>{note.related[1]} <ArrowUpRight size={20} aria-hidden="true"/></strong></a>

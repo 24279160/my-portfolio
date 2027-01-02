@@ -83,3 +83,42 @@
  #reader .ac-demo .ac-result{padding:8px 5px 6px}
  #reader .ac-demo .ac-token{max-width:calc(100% - 98px)}
 }
+
+/* Each arrow is anchored to its control, including when the preview reflows. */
+#reader .ac-demo .ac-targets{
+ display:flex;align-items:stretch;justify-content:flex-start;gap:14px;
+ padding:4px 16px;background:#f3f7f6;color:#36524e;border:1px solid #dce5e2;
+ border-radius:12px 12px 0 0
+}
+#reader .ac-demo .ac-hint{gap:6px;justify-content:center;font-weight:650;min-height:40px;border-radius:6px;padding:4px 12px}
+#reader .ac-hint span{font-size:12px;font-weight:700;opacity:.82}
+#reader .ac-demo .ac-hint[aria-pressed=true]{color:#fff;background:#0c6254}
+#reader .ac-demo .ac-hint[aria-pressed=false]:hover{background:#dceee8;color:#0c5245}
+#reader .ac-demo .ac-hint:focus-visible{outline-color:#bf5c12}
+#reader .ac-demo .ac-head{padding-top:52px}
+#reader .ac-demo .ac-mode,#reader .ac-demo .ac-tips{position:relative}
+#reader #ac-pointer{
+ --arrow:50%;position:absolute;bottom:calc(100% + 15px);display:block;pointer-events:none;white-space:nowrap;
+ text-align:center;font:600 13px/1.4 Arial,"PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:0;
+ background:#daf0a1;color:#172a17;padding:4px 10px;border-radius:6px
+}
+#reader #ac-hint-note{display:block}
+#reader #ac-pointer[data-at="0"]{--arrow:28px;left:0}
+#reader #ac-pointer[data-at="1"]{left:calc(50% + 5px);transform:translateX(-50%)}
+#reader #ac-pointer[data-at="2"]{--arrow:calc(100% - 37px);right:0}
+#reader #ac-pointer::before,#reader #ac-pointer::after{content:"";position:absolute;left:var(--arrow);transform:translateX(-50%);top:100%}
+#reader #ac-pointer::before{height:9px;width:2px;background:#daf0a1}
+#reader #ac-pointer::after{border:5px solid transparent;border-top:6px solid #daf0a1;margin-top:8px}
+@container(max-width:609px){
+ #reader .ac-demo .ac-targets{gap:4px;padding:4px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #reader .ac-demo .ac-hint{font-size:13px;gap:4px;padding:5px 1px}
+ #reader #ac-pointer[data-at="0"]{--arrow:24px}
+}
+@container(max-width:398px){
+ #reader #ac-pointer[data-at="2"]{--arrow:calc(100% - 18px)}
+ #reader .ac-hint span{font-size:11px}
+}
+@container(max-width:315px){
+ #reader .ac-demo .ac-hint{font-size:12px}
+ #reader .ac-hint span{display:none}
+}

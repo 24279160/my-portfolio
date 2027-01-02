@@ -1,7 +1,7 @@
 """Package the offline Vite preview with a self-contained Chinese reading view."""
 from pathlib import Path
 from urllib.parse import urlsplit
-import json, re, base64, sys
+import ast, json, re, base64, sys
 from lxml import html as h, etree
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,7 +26,7 @@ cards=roots['/notes/'].xpath('//main//a[contains(concat(" ",normalize-space(@cla
 assert len(cards)==7 and len(set(cards))==7, cards
 paths.extend(cards)
 field_paths=('/notes/interviews/', '/notes/schedule/')
-paths.append('/workflow/')
+paths.extend(['/workflow/'])
 assert set(paths)==set(names)-{'/'}, paths
 labels = {'/notes/interviews/':'07　使用者訪談','/notes/schedule/':'08　專案排程','/notes/ai/':'AI 查證方法','/notes/':'全部工作筆記','/notes/wire-stunts/':'商品組合規劃','/notes/prd/':'需求撰寫與驗收','/actorcore/':'ActorCore','/content-store/':'Content Store','/xr/':'警政 XR','/1111/':'1111 求職 App','/bus-plus/':'Bus+ 團隊提案','/notes/summer/':'暑期產品策略','/notes/campaign/':'跨部門需求','/workflow/':'AI 協作'}
 normalized = lambda t: re.sub(r'\s+','',t)
@@ -58,15 +58,15 @@ def embed(node):
 reader=h.Element('div',id='read-only')
 top=h.Element('div',{'class':'index'})
 stamp=h.Element('strong')
-stamp.text='鄭人豪　／　完整作品集 V30'
+stamp.text='鄭人豪　／　完整作品集 V36'
 top.append(stamp)
-quick = ['/', '/1111/', '/notes/summer/', '/xr/', '/actorcore/', *field_paths, '/workflow/', '/notes/']
+quick = ['/', '/content-store/', '/1111/', '/notes/summer/', '/xr/', '/actorcore/', *field_paths, '/workflow/', '/notes/']
 reading_order=quick+[p for p in paths if p not in quick]
 assert len(reading_order)==len(names) and set(reading_order)==set(names)
 labels['/']='作品集首頁'
 for path in reading_order:
     top.append(link(labels[path], names[path]))
-top.insert(2,link('文件範例', 'read-home-projects'))
+top.insert(2,link('文件範例', 'projects'))
 reader.append(top)
 hint=h.Element('p',{'class':'sample-note'})
 hint.text='這裡是中文靜態閱讀版。下載後用 Chrome、Edge 或 Safari 開啟並允許 JavaScript，即可切換中英文、操作原型及試用排程工具。'
@@ -84,7 +84,12 @@ for option in wrapper.xpath('//select[@id="changes"]/option[string-length(@value
         assert len(page.xpath('//main//*[@id=$id]',id=route.fragment))==1, (prefix,route)
     anchors.add((route.path,route.fragment))
     changes.append(link(option.text,route.fragment))
-assert len(anchors)==10
+assert len(anchors)==8
+# Keep old bookmarks valid in the static reader too.
+for old in ast.literal_eval(source.split('const previousTargets=',1)[1].splitlines()[0]):
+    route=urlsplit(old)
+    assert len(roots[route.path].xpath('//main//*[@id=$id]',id=route.fragment))==1, route
+    anchors.add((route.path,route.fragment))
 def reader_id(path,fragment):
     return fragment if (path,fragment) in anchors else names[path]+'-'+fragment
 
@@ -93,6 +98,173 @@ for ordinal,path in enumerate(reading_order):
     id_=names[path]
     main=doc.xpath('//main')[0]
     for item in select(main,'portrait-sketch')+select(main,'preview-layer'): item.drop_tree()
+    # Preserve useful, non-interactive summaries in HTML-only previewers.
+    if path=='/content-store/':
+        import subprocess
+        stats=json.loads(subprocess.check_output(['node','--input-type=module','-e',"""
+            import {makePlan,limit} from './src/planning-data.js'
+            console.log(JSON.stringify([0,1,2].map(i=>({...makePlan(i,v=>v),limit}))))
+        """],cwd=ROOT,text=True))
+        shell=main.get_element_by_id('capacity')
+        shell.clear()
+        shell.set('class','plan-reading')
+        shell.set('id','capacity')
+        etree.SubElement(shell,'h2').text='月度人力規劃｜第二週能再接一項需求嗎？'
+        etree.SubElement(shell,'p').text='我曾在甲尚同時跟進 3 至 5 個專案。以下模擬二月平面設計的排程，每週可排 5 人日，四週共 20 人日。1 人日相當於一人工作一天。'
+        table=etree.SubElement(shell,'table')
+        head=etree.SubElement(etree.SubElement(table,'thead'),'tr')
+        for k in ['情境','第 1 週','第 2 週','第 3 週','第 4 週','全月']:
+            etree.SubElement(head,'th',scope='col').text=k
+        body=etree.SubElement(table,'tbody')
+        for label,v in zip(['原排程','加入急件','調整交期'],stats):
+            r=etree.SubElement(body,'tr')
+            etree.SubElement(r,'th',scope='row').text=label
+            for n in v['used']:
+                td=etree.SubElement(r,'td')
+                if n>v['limit']:td.set('class','plan-excess')
+                td.text=str(n)
+            etree.SubElement(r,'td').text=str(v['total'])
+        etree.SubElement(shell,'p').text='第二週加入兩人日的限期活動圖後，全月還有三人日，第二週卻超出兩人日。場景包已有首批圖片可排版，和審稿人確認後，第二批可以移到第三週。案名、日期、人日及異動為示意。'
+        etree.SubElement(shell,'h3',id='pl-tab-1').text='跨專案甘特圖與交接'
+        for project in stats[2]['projects']:
+            card=etree.SubElement(shell,'details')
+            etree.SubElement(card,'summary').text=project['name']+'　·　'+str(len(project['work']))+' 項工作'
+            etree.SubElement(card,'p').text=project['brief']
+            ol=etree.SubElement(card,'ol')
+            for row in project['work']:
+                etree.SubElement(ol,'li').text=row['task']+'　'+stats[2]['names'][row['role']]+' · '+str(row['days'])+' 人日。'+row['out']
+        etree.SubElement(shell,'h3',id='pl-tab-2').text='單案 PMP｜示範片初稿延後三個工作日'
+        etree.SubElement(shell,'p').text='原訂 2/13 交付的初稿延到 2/18。若後面的審稿、修改、定稿與排版都依序進行，上架就會從 2/27 延至 3/4。取得同意後，設計可以先用核可的展示圖排版，等影片定稿再整合，保留原上架日期。'
+        etree.SubElement(shell,'h3',id='pl-tab-3').text='商品內容與交付管理'
+        etree.SubElement(shell,'p').text='逐筆核對動作名稱、起始與結束姿勢、循環條件、審查意見與檔案版本。成對的出招與受擊必須在同一時間點接上。'
+        etree.SubElement(shell,'h3',id='pl-tab-4').text='上架驗收與異常處理'
+        etree.SubElement(shell,'p').text='上架前確認網頁能播放新版預覽，上架後再實際下載，檢查各種格式能否開啟，核對內容與商品頁說明。'
+        etree.SubElement(shell,'h3',id='ownership').text='不同團隊怎麼安排月排程？'
+        etree.SubElement(shell,'p').text='我負責製作個別專案的 PMP，依團隊分工直接維護設計月排程，或向設計主管提出人力需求再協調交期。使用共用排程時，我更新負責的專案，並整理調整方案與主管確認。'
+    if path=='/content-store/':
+        cycle=select(main,'asset-cycle')[0]
+        cycle.clear()
+        cycle.set('class','release-reading')
+        js=(ROOT/'src/cases/AssetReviews.jsx').read_text()
+        stages=ast.literal_eval(js.split('const stepsZh=',1)[1].split('const stepsEn=',1)[0].strip())
+        assert len(stages)==6
+        for i,(name,ask,out,work,check) in enumerate(stages):
+            d=etree.SubElement(cycle,'details')
+            etree.SubElement(d,'summary').text='0'+str(i+1)+'　'+name+'　·　'+out
+            etree.SubElement(d,'h3').text=ask
+            etree.SubElement(d,'p').text=work
+            etree.SubElement(d,'p').text='確認重點　'+check
+    if path=='/actorcore/':
+        tour=main.get_element_by_id('at-guide')
+        title=select(tour,'at-lead')[0].text_content()
+        tour.clear()
+        tour.set('class','read-annotation')
+        etree.SubElement(tour,'p').text=title
+        tour.extend(h.fragments_fromstring('''
+          <h3><span>01　挑選角色</span></h3>
+          <p>從角色分類和清單挑選外型不同的路人，讓觀眾能辨認追逐戲中的主角。</p>
+          <h3><span>02　確認套組</span></h3>
+          <img src="/images/actorcore.jpg" style="aspect-ratio:auto" alt="SWAT &amp; Gangsters 中央的角色清單與右側的整組造型"/>
+          <p>對照中間的角色清單和右側套組預覽，確認警員和歹徒的造型能否清楚區分。</p>
+          <h3><span>03　挑選動作</span></h3>
+          <p>在 MOTION 選取 Action Movies，對照候選動作的移動方向和停步姿勢。用瀏覽器開啟互動版可播放三段實錄與套組截圖。</p>
+        '''))
+        # The static version retains all three hints next to the original screenshots.
+        walkthrough=select(main,'ac-interactive')[0]
+        guide=h.Element('dl',{'class':'read-search'})
+        hints=select(walkthrough,'ac-hint')
+        assert len(hints)==3
+        for hint,copy in zip(hints,[
+            '搜尋欄左側可以切換 Keyword 和 Deep Search。',
+            '選 Keyword 時填素材名稱。切換到 Deep Search 後，提示會改成描述動作或場景。',
+            '搜尋欄右側的 Search Tips 提供描述範例。']):
+            row=etree.SubElement(guide,'div')
+            etree.SubElement(row,'dt').text=re.sub(r'^(\d+)', r'\1　', hint.text_content())
+            etree.SubElement(row,'dd').text=copy
+        walkthrough.getparent().replace(walkthrough,guide)
+        # The recording is in the interactive edition. Keep a storyboard, the
+        # searchable action and a link to the published tutorial in print.
+        lab=main.get_element_by_id('actor-annotation')
+        lab.clear()
+        lab.set('id','actor-annotation')
+        lab.set('class','read-annotation')
+        lab.extend(h.fragments_fromstring("""
+          <h3 id="label-review"><span>01　觀察動作</span>SWAT Motion-Kneel</h3>
+          <img src="/images/ActorStages.png" width="2172" height="724" alt="同一位人偶從站立、往前走到單膝跪地的三個動作示意"/>
+          <div class="read-poses"><span>站立</span><span>向前走</span><span>停步、單膝跪地</span></div>
+          <h3><span>02　建立搜尋標註</span></h3>
+          <p>只記錄「跪下」，會漏掉角色之前走了幾步。我在標註裡補上動作順序和最後的姿勢，讓素材描述能對應動畫師寫的分鏡。</p>
+          <div class="read-tags"><span>往前走</span> → <span>停步</span> → <span>單膝跪地</span></div>
+          <h3><span>03　比較搜尋方式</span></h3>
+          <div id="mt-compare">
+            <div class="mt-pair">
+              <div id="mt-a" class="mt-variant">
+                <h4>Keyword Search</h4>
+                <div class="read-query" lang="en">SWAT Motion-Kneel</div>
+                <p>知道素材名稱時，直接輸入名稱就能查找。只記得 kneel 這個字時，還要逐一預覽，才能確認角色有沒有先往前走。</p>
+              </div>
+              <div id="mt-b" class="mt-variant">
+                <h4>Deep Search</h4>
+                <div class="read-query" lang="en">A soldier walks forward, stops, then kneels on one knee.</div>
+                <p>手上只有分鏡時，可以直接描述角色怎麼移動、在哪裡停步、最後怎麼跪下。找到候選素材後，再預覽確認節奏。</p>
+              </div>
+            </div>
+            <p class="read-recording">用同一句士兵分鏡試搜時，Keyword Search 的結果有 One-Knee Takeoff，Deep Search 的結果有 C085 Run To Kneel。後者包含移動和跪下，但跑步能否配合原本走路的鏡頭，仍要預覽確認。這是 2027/01/02 的查詢節選。在另一個例子裡，先搜尋「跑步」，再補上「小孩」和「受到驚嚇」的情境，結果中就出現逃離和躲藏等動作。這是我在動作標註中保留情境的原因。詳見 <a href="https://www.youtube.com/watch?v=AM50tAZAT8s" target="_blank" rel="noopener noreferrer">ActorCore 官方搜尋教學 ↗</a>。</p>
+          </div>
+        """))
+    if path=='/bus-plus/':
+        # Read every excerpt directly from the server-rendered speech bubbles.
+        # Preserve each participant's topic, context and illustration together.
+        for voices in select(main,'bv-voices'):
+            transcript=h.Element('div',{'class':'read-voices','id':voices.get('id')})
+            etree.SubElement(transcript,'h3').text=select(voices,'bv-intro')[0].xpath('./b')[0].text_content()
+            items=etree.SubElement(transcript,'ul')
+            people=select(voices,'bv-person')
+            assert len(people)==3
+            for person in people:
+                row=etree.SubElement(items,'li')
+                row.append(person.xpath('.//img')[0])
+                text=etree.SubElement(row,'div')
+                text.extend(person.xpath('.//strong|.//small'))
+                etree.SubElement(text,'p').text=select(person,'bv-words')[0].text_content()
+            transcript.append(select(voices,'bv-disclosure')[0])
+            voices.getparent().replace(voices,transcript)
+        # The React switch mounts one image at a time. Show both in print.
+        tester=select(main,'bv-testing')[0]
+        frame=tester.xpath('./figure')[0]
+        labels_ab=[b.text_content() for b in select(frame,'xb8-switch')[0].xpath('./button')]
+        assert len(labels_ab)==2
+        before=frame.xpath('.//img')[0]
+        after=h.Element('img',src='/images/busafter.jpg',alt='保留「未發車」和站名，等公車發車後再標示位置。')
+        stills=h.Element('div',{'class':'bus-stills','id':'bus-location'})
+        for pic,label in zip((before,after),labels_ab):
+            f=etree.SubElement(stills,'figure')
+            f.append(pic)
+            c=etree.SubElement(f,'figcaption')
+            etree.SubElement(c,'strong').text=label
+            c[-1].tail=pic.get('alt')
+        tester.replace(frame,stills)
+    if path=='/1111/':
+        # Static portraits share one CSS sprite. Keep the scenarios and
+        # feature mapping from the live table, without hover or tap prompts.
+        for hint in select(main,'ja-hint'): strip(hint)
+        people=select(main,'ja-person')
+        assert len(people)==4
+        for i,person in enumerate(people):
+            assert person.get('data-index')==str(i)
+            assert person.xpath('.//img/@src')==['/images/JobAudience.png']
+            portrait=h.Element('div',{'class':'read-person read-person-'+str(i)})
+            heading=etree.SubElement(portrait,'div')
+            etree.SubElement(heading,'span',{'class':'read-portrait'})
+            for parent,key,tag in [(heading,'ja-name','strong'),(portrait,'ja-head','b'),(portrait,'ja-note','p')]:
+                etree.SubElement(parent,tag,{'class':key}).text=select(person,key)[0].text_content()
+            person.getparent().replace(person,portrait)
+        insight=select(main,'jp-insight')[0]
+        for node in select(insight,'jp-measures')+main.xpath('.//*[@id="job-trend-caption"]/span'):
+            strip(node)
+        months=select(insight,'jp-month')
+        assert len(months)==4
+        for month in months: month.attrib.pop('hidden',None)
     if path.startswith('/notes/'):
         for dialog in main.xpath('.//dialog'):strip(dialog)
         # Readers without JavaScript should still be able to compare both outcomes.
@@ -116,7 +288,7 @@ for ordinal,path in enumerate(reading_order):
         e.clear()
         e.set('id','offer-editor')
         e.set('class','sample-note')
-        e.text='瀏覽器互動版可編輯活動圖片、文字與連結並預覽。New Release 和 Best Seller 由系統帶入，只能瀏覽及切換分類。'
+        e.text='先選版位，在圖片、文字和按鈕設定中修改內容，再儲存並預覽前台。New Release 和 Best Seller 由系統帶入，只能瀏覽及切換分類。'
     for e in main.xpath('.//*[@id="dual-view"]'):
         e.clear()
         e.set('id','dual-view')
@@ -146,9 +318,6 @@ for ordinal,path in enumerate(reading_order):
         for cap in f.xpath('./figcaption'):
             cap.clear()
             cap.text='圖 03　當時的 Offer 活動頁，下方依序說明各區域的規劃考量。'
-    for f in select(main,'bus-compare'):
-        for cap in f.xpath('./figcaption'):
-            cap.clear()
     if path=='/workflow/':
         # The offline reader has no React controls. Include every exercise as a
         # native disclosure, using the exact copy from the same React project.
@@ -244,22 +413,6 @@ for ordinal,path in enumerate(reading_order):
             f.append(c)
             replacement.append(f)
         node.getparent().replace(node,replacement)
-    for node in select(main,'bus-compare'):
-        replacement=h.Element('div',{'class':'bus-stills'})
-        first=node.xpath('.//img')[0]
-        title=[b.text_content() for b in node.xpath('.//button')][:2]
-        alt=next(x for x in images if x.endswith('/busafter.jpg'))
-        second=h.Element('img',src=alt,alt=title[1]+'班次卡片')
-        for pic,label in zip((first,second),title):
-            f=h.Element('figure')
-            f.append(pic)
-            c=h.Element('figcaption')
-            c.text=label
-            f.append(c)
-            replacement.append(f)
-        for text in node.xpath('.//p'):
-            replacement.append(text)
-        node.getparent().replace(node,replacement)
     for node in select(main,'mode-demo'):
         f=node.getparent()
         for caption in f.xpath('./figcaption'):
@@ -300,6 +453,8 @@ for ordinal,path in enumerate(reading_order):
             if attr not in ('href','id','class','src','alt','colspan','rowspan','scope','target','rel','lang','width','height','title'):
                 del el.attrib[attr]
     for node in select(main,'ac-reference'):node.set('open','open')
+    for node in select(main,'jp-needs'):
+        node.set('aria-labelledby',reader_id(path,'job-features'))
     for img in main.xpath('.//img'):
         embed(img)
     for host,still in stills:host.insert(0,still)
@@ -325,9 +480,7 @@ assert set(images)==set(image_ids), set(images)-set(image_ids)
 reader_html=h.tostring(reader,encoding='unicode',method='html')
 css="""
 header[hidden],#openbar[hidden]{display:none}
-#read-job .jp-needs>div{padding:.8em 0;border-top:1px solid #d8dee5}
-#read-job .jp-needs>div>span,#read-job .jp-deep small,#read-job .jp-value strong,#read-job .jp-hyp b{display:block;color:#145a56;font-weight:bold}
-#read-job .jp-needs strong{display:block}
+#read-job .jp-deep small,#read-job .jp-value strong,#read-job .jp-hyp b{display:block;color:#145a56;font-weight:bold}
 #read-job .jp-value{padding:1em;background:#f1f6f6}
 #read-job .jp-value figcaption{font-weight:bold;margin-bottom:.6em}
 #read-only .wn-compact,#read-only .wn-mobile-caption{display:none}
@@ -346,12 +499,7 @@ header[hidden],#openbar[hidden]{display:none}
 #read-only .wn-figure th,#read-only .wn-figure td{padding:7px 4px;border:1px solid #dde3e6}
 #read-only .wn-figure .down{background:#fff1dd}
 #read-only .wn-figure .keep,#read-only .wn-comparison td:last-child{background:#e4f6ee}
-@media(max-width:480px){#read-job .jp-needs>div{padding:.8em 0;border-top:1px solid #d8dee5}
-#read-job .jp-needs>div>span,#read-job .jp-deep small,#read-job .jp-value strong,#read-job .jp-hyp b{display:block;color:#145a56;font-weight:bold}
-#read-job .jp-needs strong{display:block}
-#read-job .jp-value{padding:1em;background:#f1f6f6}
-#read-job .jp-value figcaption{font-weight:bold;margin-bottom:.6em}
-#read-only .wn-compact,#read-only .wn-mobile-caption{display:block}#read-only .wn-trend table,#read-only .wn-table-caption{display:none}}
+@media(max-width:480px){#read-only .wn-compact,#read-only .wn-mobile-caption{display:block}#read-only .wn-trend table,#read-only .wn-table-caption{display:none}}
 #read-only .v9-lead-static img{max-height:350px;object-fit:contain}#read-only .v9-points li{margin:9px 0}#read-only .v9-points strong,#read-only .v9-byline strong{margin-right:10px}#read-only .case-outcome{margin:22px 0;border-block:1px solid #d8dee5;padding:14px 0}
 #read-only .case-label,#read-only .outcome-main strong{color:#98430b}
 #read-only .decision-review,#read-only .review-plan{margin-block:24px;padding:clamp(14px,3vw,26px);border:1px solid #ccdcd8;border-radius:14px}
@@ -492,6 +640,79 @@ css+="""
 #read-only .wn-info .wn-meta{display:flex;gap:12px;color:#0e5e50;font-size:15px}
 #read-only .wn-supplement{text-align:right}
 """
+css+="""
+#read-only .read-voices ul{padding:0;list-style:none;margin:10px 0}
+#read-only .read-voices li{display:grid;grid-template-columns:clamp(56px,12vw,86px) minmax(0,1fr);align-items:center;gap:clamp(10px,2vw,20px);padding:16px 0;border-top:1px solid #d6e6e3;break-inside:avoid}
+#read-only .read-voices img{border-radius:50%;background:#f2fbfa;border:1px solid #c4e6de}
+#read-only .read-voices strong,#read-only .bus-stills strong,#read-only .bv-times b{color:#086457}
+#read-only .read-voices small{display:inline-block}
+#read-only .read-voices p{margin:3px 0 0;line-height:1.65}
+#read-only .bv-disclosure,#read-only .bv-study small{font-size:14px;color:#496363}
+#read-only .bv-evidence,#read-only .bv-takeaway{background:#edf8f6;padding:clamp(12px,2vw,22px);border-radius:12px;margin:18px 0}
+#read-only .bv-evidence h3{margin-top:0}
+#read-only .bv-times{display:flex;flex-wrap:wrap;gap:12px 36px}
+#read-only .bv-times b{margin:0;display:block;font-size:22px}
+#read-only .bus-stills{align-items:start}
+#read-only .bus-stills img{border:1px solid #d6e6e3}
+#read-only .bus-stills figcaption{font-size:16px}
+#read-only .read-search,#read-only .mt-pair{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0}
+#read-only .read-search{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+#read-only .read-search>div{border-top:2px solid #137565;padding:10px 0}
+#read-only .read-search dt{color:#116153}
+#read-only .read-search dd{margin:4px 0 0;line-height:1.6}
+#read-only .read-annotation{background:#202124;color:#ebedf0;padding:clamp(13px,3vw,26px);border-radius:14px;font-size:16px;line-height:1.65;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+#read-only .read-annotation h3{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px;color:#c8ccd1;font:500 14px/1.5 Arial,sans-serif;margin:24px 0 12px;padding-top:18px;border-top:1px solid #46484c}
+#read-only .read-annotation h3:first-child{padding-top:0;border:none;margin-top:0}
+#read-only .read-annotation h3 span{font:700 17px/1.5 "PingFang TC","Microsoft JhengHei",sans-serif;color:#c5e966}
+#read-only .read-annotation img{aspect-ratio:3/1;max-height:none}
+#read-only .read-poses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:clamp(12px,2vw,15px);text-align:center;gap:4px;color:#ebedf0;margin-top:9px}
+#read-only .read-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:#c5e966}
+#read-only .read-tags span{color:#f1f3f6;padding:3px 9px;border:1px solid #65685f;border-radius:5px;background:#303236}
+#read-only .mt-variant{border-radius:9px;background:#2f3035;border:1px solid #4b4f54;padding:14px;break-inside:avoid}
+#read-only .mt-variant h4{color:white;margin:0 0 9px}
+#read-only .mt-variant p{font-size:15px;margin:12px 0 0}
+#read-only .read-query{font:500 15px/1.45 Arial,sans-serif;color:white;min-height:4.4em;border:1px solid #95b84b;background:#18191c;padding:10px;border-radius:5px}
+#read-only .read-recording{color:#c7cad1;font-size:14px;margin-bottom:0}
+#read-only .read-recording a{color:#c5e966}
+#read-only .jp-needs{width:100%;min-width:0;text-align:left;line-height:1.65;font-size:16px;border-collapse:collapse}
+#read-only .jp-needs :is(th,td){padding:12px;vertical-align:top;border-bottom:1px solid #dbe3ec}
+#read-only .jp-needs thead{background:#f0f5fb;color:#1b4779}
+#read-only .jp-needs thead th:first-child{width:21%}
+#read-only .jp-needs thead th:nth-child(2){width:43%}
+#read-only .read-person{break-inside:avoid}
+#read-only .read-person+.read-person{margin-top:13px;padding-top:13px;border-top:1px dashed #d8e1ed}
+#read-only .read-person>div{display:flex;align-items:center;gap:9px}
+#read-only .read-person .ja-name{color:#183f69;margin:0}
+#read-only .read-person .ja-head{display:block;margin:9px 0 3px;font-size:15px}
+#read-only .read-person .ja-note{font-size:14px;margin:0;color:#435569;line-height:1.7}
+#read-only .read-portrait{display:block;flex:0 0 64px;height:64px;border-radius:50%;background:#f1f7ff url("data:image/png;base64,__PORTRAITS__") 0 0/200% 200% no-repeat;box-shadow:0 0 0 1px #dfe7f3;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+#read-only .read-person-1 .read-portrait{background-position:100% 0}
+#read-only .read-person-2 .read-portrait{background-position:0 100%}
+#read-only .read-person-3 .read-portrait{background-position:100% 100%}
+#read-only .jp-month dt span{color:#145a56;display:block}
+@media(max-width:640px){
+ #read-only .mt-pair{grid-template-columns:minmax(0,1fr)}
+ #read-only .jp-needs,#read-only .jp-needs :is(tbody,tr,th,td){display:block;border:none;padding:0}
+ #read-only .jp-needs thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #read-only .jp-needs tbody tr{padding:14px 0;border-top:1px solid #cfdedc}
+ #read-only .jp-needs tbody th{color:#145a56;font-size:17px}
+ #read-only .jp-needs tbody td:first-of-type{color:#456368;margin:3px 0 6px}
+ #read-only .jp-needs tbody td:first-of-type{margin:10px 0;padding:14px;background:#f5f8fc;border-radius:10px}
+ #read-only .jp-needs tbody td:last-child:before{content:"我怎麼規劃　";color:#145a56;font-weight:650}
+ #read-only .read-query{min-height:0}
+}
+#read-only .plan-reading table{width:100%;border-collapse:collapse;table-layout:auto;font-size:clamp(12px,2.3vw,17px);line-height:1.6}
+#read-only .plan-reading :is(th,td){padding:10px 3px;text-align:center;border-bottom:1px solid #dce5e7}
+#read-only .plan-reading :is(thead,tr:last-child){background:#edf6f3}
+#read-only .plan-excess{color:#9d4017;background:#fff0e4;font-weight:bold}
+#read-only :is(.plan-reading,.release-reading,.asset-more,.ready-criteria) summary{cursor:pointer;color:#165c53;font-weight:bold;padding:12px 0;border-top:1px solid #e2e9ed}
+#read-only :is(.asset-more,.ready-criteria,.asset-gates,.asset-compare,.plan-reading,.release-reading,.jp-insight){margin-block:18px;padding:15px;background:#f7f9fa;border-radius:12px}
+#read-only .jp-measures{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+#read-only .jp-measures>div{background:#e7f3ef;padding:12px}
+#read-only :is(.schedule-try small,.schedule-try strong){display:block}
+#read-only .case-strengths>span{display:inline-block;color:#176457;margin-right:12px;font-size:14px;font-weight:600}
+#read-only .schedule-try{display:block;text-decoration:none;padding:20px;background:#eef6f3;color:#105a4f;border-radius:12px}
+"""
 # Keep text, grid positions and labels in the two articles when JS is disabled.
 field_css=(ROOT/'src/styles/field.css').read_text(encoding='utf8')
 css+='\n'+field_css.replace('#landing','#read-only')
@@ -499,6 +720,7 @@ def swap(a,b):
     global source
     assert source.count(a)==1,a[:50]
     source=source.replace(a,b)
+css=css.replace('__PORTRAITS__',images['/images/JobAudience.png'])
 swap('</style></head>',css+'</style></head>')
 swap('<main><noscript>請以支援 JavaScript 的瀏覽器開啟這份本機預覽。</noscript></main>','<main>'+reader_html+'</main>')
 # Restore the image payloads from the reader before the offline viewer maps
@@ -509,7 +731,7 @@ for(const [path,id] of Object.entries(data.images)){
 }''')
 data['images']=image_ids
 swap(packed,json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))
-source=re.sub(r'(<title>).*?(</title>)',r'\1鄭人豪｜完整作品集 V30\2',source,count=1)
+source=re.sub(r'(<title>).*?(</title>)',r'\1鄭人豪｜完整作品集 V36\2',source,count=1)
 final=parse_document(source)
 ids=final.xpath('//*[@id]/@id')
 assert len(ids)==len(set(ids)), [k for k in set(ids) if ids.count(k)>1]
@@ -532,6 +754,45 @@ for path in field_paths:
     assert rendered.xpath('.//*[@data-figure]/@data-figure')==original.xpath('//main//*[@data-figure and not(ancestor::dialog)]/@data-figure')
 
 assert len(select(static,'xr-static'))>=2 and select(static,'wire-docs')
+assert len(select(static,'read-voices'))==2
+bus_source=parse_document(data['pages']['/bus-plus/'])
+for heading,group in [('research','interview'),('revision','test')]:
+    transcript=final.get_element_by_id(heading).get_element_by_id('read-bus-voices-'+group)
+    people=select(bus_source.get_element_by_id('voices-'+group),'bv-person')
+    rows=transcript.xpath('./ul/li')
+    assert len(rows)==len(people)==3
+    for row,person in zip(rows,people):
+        assert row.xpath('./div/p')[0].text_content()==select(person,'bv-words')[0].text_content()
+        assert row.xpath('./img/@id')==[image_ids[person.xpath('.//img/@src')[0]]]
+        assert not row.xpath('.//*[@hidden]')
+stills=select(final.get_element_by_id('revision'),'bus-stills')[0]
+assert stills.xpath('./figure/img/@id')==[image_ids['/images/bus'+s+'.jpg'] for s in ('before','after')]
+assert stills.xpath('./figure/figcaption/strong/text()')==['測試版','修訂版']
+assert len(select(final.get_element_by_id('search'),'read-search')[0].xpath('./div/dt'))==3
+compare=final.get_element_by_id('annotation').get_element_by_id('read-actor-mt-compare')
+variants=select(compare,'mt-variant')
+assert [v.get('id') for v in variants]==['read-actor-mt-a','read-actor-mt-b']
+assert [v.xpath('./h4/text()')[0] for v in variants]==['Keyword Search','Deep Search']
+assert len(select(compare,'read-query'))==2
+assert compare.xpath('.//a/@href')==['https://www.youtube.com/watch?v=AM50tAZAT8s']
+assert compare.getparent().xpath('./img/@id')==[image_ids['/images/ActorStages.png']]
+assert len(select(compare.getparent(),'read-tags')[0].xpath('./span'))==3
+assert '試用搜尋' not in compare.text_content()
+table=select(final.get_element_by_id('job-priorities'),'jp-needs')[0]
+assert table.tag=='table' and table.get('aria-labelledby')=='job-features'
+assert len(table.xpath('./thead/tr/th[@scope="col"]'))==3
+assert len(table.xpath('./tbody/tr[th[@scope="row"] and count(td)=2]'))==3
+job_source=parse_document(data['pages']['/1111/'])
+people=select(job_source,'ja-person')
+portraits=select(table,'read-person')
+assert len(people)==len(portraits)==4 and not select(static,'ja-hint')
+assert [len(select(tr,'read-person')) for tr in table.xpath('./tbody/tr')]==[1,1,2]
+assert 'url("data:image/png;base64,'+images['/images/JobAudience.png']+'")' in css
+for i,(person,portrait) in enumerate(zip(people,portraits)):
+    assert portrait.get('class').endswith('read-person-'+str(i))
+    assert len(select(portrait,'read-portrait'))==1
+    for key in ('ja-name','ja-head','ja-note'):
+        assert select(person,key)[0].text_content()==select(portrait,key)[0].text_content()
 assert not any(select(static,key) for key in ('xr-interactive','offer-views','offer-now','bus-lab','bus-interactive'))
 assert INPUT.resolve()!=OUTPUT.resolve()
 if str(OUTPUT)=='-':

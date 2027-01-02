@@ -57,6 +57,7 @@ export default function ActorSearch(){
   const [draft,setDraft]=useState('')
   const [query,setQuery]=useState('')
   const [panel,setPanel]=useState('')
+  const [guide,point]=useState(0)
   const [busy,setBusy]=useState(false)
   const [sort,setSort]=useState('match')
   const [preview,setPreview]=useState(null)
@@ -68,6 +69,20 @@ export default function ActorSearch(){
   const tips=useRef(null)
   const mode=deep?'Deep Search':'Keyword Search'
   const example=deep?'A scared child turns around and runs away':'Run Escape'
+  const targets=[t('切換模式','Mode'),t('輸入提示','Input'),t('搜尋教學','Tips')]
+  const instructions=[
+    t('點這裡切換模式','Switch search mode'),
+    deep?t('輸入動作或情境','Describe a motion'):t('輸入素材名稱','Enter a motion name'),
+    t('在這裡看範例','View examples here')
+  ]
+  function pointer(index){
+    if(index!==guide)return null
+    return <span id="ac-pointer" data-at={index} aria-hidden="true"><span id="ac-hint-note">{instructions[index]}</span></span>
+  }
+  function guideTo(index){
+    setPanel('')
+    point(index)
+  }
   const motions=filterMotions(query,deep)
   if (sort!=='match')motions.sort((a,b)=>(a[3]-b[3])*(sort==='low'?1:-1))
   useEffect(()=>()=>clearTimeout(clock.current),[])
@@ -94,6 +109,7 @@ export default function ActorSearch(){
     setPanel('')
     setPreview(null)
     setBusy(true)
+    point(null)
     clock.current=setTimeout(()=>{
       setQuery(value);setBusy(false);setDraft('');setSort('match')
     },420)
@@ -108,32 +124,38 @@ export default function ActorSearch(){
     if(preview!==null){closePreview();return}
     if(panel){(panel==='modes'?picker:tips).current?.focus();setPanel('');return}
     if(busy)edit(draft)
+    point(null)
   }
   return <>
     <style>{styles}</style>
     <div className="ac-demo" ref={shell} onKeyDown={key} onBlur={event=>{if(event.relatedTarget&&!event.currentTarget.contains(event.relatedTarget))setPanel('')}}>
+      <div className="ac-targets" role="group" aria-label={t('搜尋欄操作提示','Search bar walkthrough')}>
+        {targets.map((name,i)=><button type="button" id={'ac-hint-'+i} key={i} className="ac-hint" aria-pressed={guide===i}
+          onClick={()=>guideTo(i)}><span aria-hidden="true">0{i+1}</span>{name}</button>)}
+      </div>
       <form className="ac-head" onSubmit={search} role="search" aria-label={t('ActorCore 搜尋示範','ActorCore search demo')}>
         <span className="ac-brand"><span>actorcore</span><b>MOTION</b></span>
         <div className="ac-searchbox">
-          <button type="button" className="ac-mode" ref={picker} aria-label={t('切換搜尋模式，目前為 ','Change search mode, currently ')+mode} aria-expanded={panel==='modes'} onClick={()=>setPanel(panel==='modes'?'':'modes')}>
-            <ModeIcon deep={deep}/><ChevronDown size={15}/>
+          <button type="button" className="ac-mode" ref={picker} aria-label={t('切換搜尋模式，目前為 ','Change search mode, currently ')+mode} aria-expanded={panel==='modes'} onClick={()=>{point(0);setPanel(panel==='modes'?'':'modes')}}>
+            {pointer(0)}<ModeIcon deep={deep}/><ChevronDown size={15}/>
           </button>
           {panel==='modes'&&<div className="ac-options">
-            {[true,false].map(v=><button type="button" key={String(v)} aria-pressed={deep===v} onClick={()=>{setDeep(v);edit(query||draft);input.current?.focus()}}>
+            {[true,false].map(v=><button type="button" key={String(v)} aria-pressed={deep===v} onClick={()=>{setDeep(v);edit(query||draft);point(1);input.current?.focus()}}>
               <ModeIcon deep={v}/>{v?'Deep Search':'Keyword Search'}
             </button>)}
           </div>}
           {query&&<button type="button" className="ac-token" title={query} aria-label={t('清除查詢 ','Clear search ')+query} onClick={()=>{edit('');input.current?.focus()}}><span>{query}</span><X size={14}/></button>}
+          {pointer(1)}
           <input ref={input} className="ac-input" type="text" aria-label={mode} placeholder={deep?'Search for motions':'Search by keyword'} autoComplete="off" maxLength="128"
-            value={draft} onFocus={()=>setPanel('')} onChange={event=>edit(event.target.value)} enterKeyHint="search"/>
+            value={draft} onFocus={()=>guideTo(1)} onChange={event=>{edit(event.target.value);point(event.target.value?null:1)}} enterKeyHint="search"/>
           {draft&&<button className="ac-erase" type="button" aria-label={busy?t('取消搜尋','Cancel search'):t('清除輸入','Clear text')} onClick={()=>{edit('');input.current?.focus()}}><X size={16}/></button>}
           <button type="submit" className="ac-submit" aria-label={t('送出搜尋','Search')} disabled={busy}><Search size={20}/></button>
         </div>
-        <button type="button" ref={tips} className="ac-tips" aria-label="Search Tips" aria-expanded={panel==='tips'} onClick={()=>setPanel(panel==='tips'?'':'tips')}><Lightbulb size={16}/><span>SEARCH<br/>TIPS</span></button>
+        <button type="button" ref={tips} className="ac-tips" aria-label="Search Tips" aria-expanded={panel==='tips'} onClick={()=>{point(2);setPanel(panel==='tips'?'':'tips')}}>{pointer(2)}<Lightbulb size={16}/><span>SEARCH<br/>TIPS</span></button>
       </form>
       <div className="ac-guide">
         <span className="ac-guide-label">{mode}</span>
-        <button className="ac-example" type="button" onClick={()=>{edit(example);input.current?.focus()}}>{t('試填','Try')} “{example}”</button>
+        <button className="ac-example" type="button" onClick={()=>{edit(example);input.current?.focus();point(1)}}>{t('試填','Try')} “{example}”</button>
       </div>
       {panel==='tips'&&<div className="ac-tip-content">{deep?
         t('試著描述誰在做什麼，加上情緒或方向，例如「小孩害怕地轉身跑開」。','Describe the person and action, then add a feeling or direction. Try “a child running away in fear”.'):
@@ -154,7 +176,7 @@ export default function ActorSearch(){
             <span>{t('試著切換左側的搜尋模式，或換個說法。','Try a different phrase or switch search modes on the left.')}</span>
             <button type="button" onClick={()=>{edit(query);input.current?.focus()}}>{t('修改查詢','Edit search')}</button></div>:
           <div className="ac-grid">
-            {motions.map(motion=><button type="button" key={motion[0]} className="ac-result" tabIndex={preview===null?0:-1} aria-label={t('預覽 ','Preview ')+motion[0]} onClick={event=>{previewButton.current=event.currentTarget;setPanel('');setPreview(motions.indexOf(motion))}}>
+            {motions.map(motion=><button type="button" key={motion[0]} className="ac-result" tabIndex={preview===null?0:-1} aria-label={t('預覽 ','Preview ')+motion[0]} onClick={event=>{previewButton.current=event.currentTarget;point(null);setPanel('');setPreview(motions.indexOf(motion))}}>
               <span className="ac-title">{motion[0]}</span><Pose motion={motion}/><span className="ac-price">${motion[3]}</span>
             </button>)}
             {preview!==null&&<div className="ac-detail" role="group" aria-label={t('動作定格預覽','Motion still')}>

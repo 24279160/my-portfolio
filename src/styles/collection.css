@@ -1,0 +1,26 @@
+/* Skills float inside their links without moving the click target. */
+#landing .story .case-strengths{display:flex;flex-wrap:wrap;align-items:center;gap:11px 12px;margin:14px 0 5px;font-size:13px;color:#115d52;letter-spacing:.005em;line-height:1.48}
+#landing .story .case-strengths>span{display:inline-flex;max-width:100%}
+#landing .story .case-strengths>span>span{display:inline-block;border-radius:20px;padding:4px 10px;background:#eef7f4;border:1px solid #cde5dc;font-weight:650;text-wrap:balance}
+#landing #product-sample .sample-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+#landing #product-sample .sample-meta b{margin-inline-end:0}
+#landing #product-sample .sample-personal{color:#5d6979;font-weight:550;font-size:14px;border-inline-start:1px solid #c6cfdb;padding-inline-start:12px}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ #landing .story .cover-link:hover .case-strengths>span>span{transform:var(--escape,translate(0,0)) translateY(-2px);box-shadow:0 3px 8px #1052420c;transition:transform .19s ease-out,box-shadow .2s}
+}
+@media(max-width:540px){
+}
+#landing #product-sample{scroll-margin-top:24px}
+#landing .wn-body .schedule-try{padding:23px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;background:#ecf7f3;border:1px solid #c0dfd5;color:#0e584d;border-radius:14px;text-decoration:none;line-height:1.6;margin:34px 0;font-size:16px}
+#landing .schedule-try small{display:block;font-weight:630;font-size:14px}
+#landing .schedule-try strong{display:block;color:#182339;margin:5px 0;font-weight:700;font-size:20px}
+#landing .schedule-try svg{flex:none}
+#landing .schedule-try:hover strong{text-decoration:underline;text-underline-offset:4px}
+#reader #ready .ready-criteria{grid-column:1/-1;border-block:1px solid #ceddd9;padding:15px 0;color:#23354b;margin-top:18px}
+#reader #ready .ready-criteria summary{font-weight:680;cursor:pointer;color:#0c5e51;line-height:1.7}
+#reader #ready .ready-criteria :is(ol,p){font-size:16px;line-height:1.78;margin:12px 0}
+#reader #ready .ready-criteria ol{padding-inline-start:1.35em;list-style:decimal}
+#reader #ready .ready-criteria li+li{margin-top:9px}
+@media(max-width:740px){
+ #landing .wn-body .schedule-try{gap:8px;padding:17px}
+}

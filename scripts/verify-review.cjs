@@ -18,7 +18,7 @@ for(const [path,body] of Object.entries(origin.videos)){
 }
 assert(origin.js===bundle.js,'Browser JavaScript changed during packaging')
 assert.deepEqual(Object.keys(bundle.images).sort(),Object.keys(origin.images).sort())
-assert(header.includes('完整作品集 V30'))
+assert(header.includes('完整作品集 V36'))
 assert(header.includes('<header hidden>'))
 for(const id of ['shortcuts','changes','back','go-projects','go-workflow','go-notes','gohome','openbar','closebar']){
  assert(header.includes('id="'+id+'"'),'Missing preview control '+id)
@@ -93,6 +93,7 @@ const checkPage=page=>{
  assert(!html.includes('src="/assets/'))
  assert(!html.includes('href="/assets/'))
  if(page==='workflow'||page==='en-workflow')assert(body.includes('id="review"')&&body.includes('class="lab-box"'))
+ else if(page==='store'||page==='en-store')assert(body.includes('id="capacity"')&&body.includes('id="ownership"'))
  else if(page==='job'||page==='en-job')assert(body.includes('id="lead-bg"') && body.includes('id="checkB"'))
  else assert(body.includes('src="blob:'),page+' missing inline image')
  const js=html.split('<script type="module">')[1].split('</script>')[0]
@@ -102,30 +103,51 @@ const checkPage=page=>{
   assert(body.includes('id="card-bus"'),page+' Bus+ cover')
   go(phone)
  }
+ if(page==='job'||page==='en-job'){
+  assert(body.includes(blobs['/images/JobAudience.png']))
+  for(let i=0;i<4;i++)assert(body.includes('id="job-person-'+i+'-bubble"'))
+  assert(body.includes('<table class="jp-needs" aria-labelledby="job-features"'))
+ }
  if(page==='store'||page==='en-store'){
   for(const path of Object.keys(origin.videos))assert(js.includes(blobs[path]),path+' missing video mapping')
   for(const name of ['fight','swat','explosion'])assert(body.includes(blobs['/images/wire'+name+'.jpg']),name)
  }
+ if(page==='actor'||page==='en-actor'){
+  for(const url of ['/media/actor-guide.mp4','/images/actor-guide-cover.jpg','/images/ActorStages.png','/images/actor-search-cover.jpg','/media/actor-search.mp4'])assert(body.includes(blobs[url]),url)
+  for(const id of ['at-video','at-route-0','at-step-2','oe-group-slot','oe-step-2','mt-movie','mt-scrub','mt-jump-0','mt-jump-1','mt-jump-2'])assert(body.includes('id="'+id+'"'))
+  for(const type of [0,1])assert(body.includes('searchType='+type))
+  for(const id of ['ac-hint-0','ac-hint-1','ac-hint-2','ac-pointer','mt-a','mt-b'])assert(body.includes('id="'+id+'"'))
+ }
  if(page==='bus'||page==='en-bus'){
   for(const name of ['bushomeold.png','bushomenew.png'])assert(body.includes(blobs['/images/'+name]),name)
+  for(const stage of ['interview','test']){
+   for(let i=0;i<3;i++)assert(body.includes('id="'+stage+'-rider-'+i+'-bubble"'))
+  }
+  for(let i=1;i<=6;i++)assert(body.includes(blobs['/images/BusPlus-0'+i+'.png']))
   assert(body.includes(blobs['/images/busbefore.jpg']))
   assert(js.includes(blobs['/images/busafter.jpg']))
   assert.equal((body.match(/<section /g)||[]).length,(origin.pages['/bus-plus/'].match(/<section /g)||[]).length)
  }
 }
-checkPage('job')
+checkPage('home')
 assert.equal(current.contentWindow.scrollY,0)
 assert.equal(state['#shortcuts'].hidden,false)
-assert.equal(state['#gohome']['aria-current'],'false')
+assert.equal(state['#gohome']['aria-current'],'page')
 assert.equal(state['#back'].disabled,true)
 go('/')
 checkPage('home')
 assert.equal(current.contentWindow.scrollY,0)
 assert.equal(state['#gohome']['aria-current'],'page')
-for(const [hash,route] of [['','/1111/'],['projects','/#projects'],['workflow','/workflow/'],['01','/notes/prd/'],['02','/notes/wire-stunts/'],['03','/notes/summer/'],['04','/notes/campaign/'],['05','/notes/ai/'],['07','/notes/interviews/'],['08','/notes/schedule/'],['notes','/notes/'],['methods','/#methods'],['/','/'],['/en/notes/schedule/','/en/notes/schedule/'],['/xr/#scenario','/xr/#scenario'],['/bad/','/']]){
+for(const [hash,route] of [['','/'],['planning','/content-store/#capacity'],['projects','/#projects'],['workflow','/workflow/'],['01','/notes/prd/'],['02','/notes/wire-stunts/'],['03','/notes/summer/'],['04','/notes/campaign/'],['05','/notes/ai/'],['07','/notes/interviews/'],['08','/notes/schedule/'],['notes','/notes/'],['methods','/#methods'],['/','/'],['/en/notes/schedule/','/en/notes/schedule/'],['/xr/#scenario','/xr/#scenario'],['/bad/','/']]){
  assert.equal(vm.runInContext('initialRoute('+JSON.stringify(hash)+')',context),route)
 }
-const reviewLinks=["/1111/#job-priorities", "/1111/#entry", "/1111/#interactive", "/1111/#reminder", "/1111/#interactive2", "/1111/#delivery", "/1111/#evaluation", "/notes/summer/#signals", "/notes/summer/#summer-plan", "/notes/summer/#decision"]
+const reviewLinks=['/actorcore/#context', '/actorcore/#annotation', '/actorcore/#offer-editor', '/actorcore/#search', '/1111/#job-features', '/1111/#job-priorities', '/bus-plus/#research', '/bus-plus/#revision']
+const previousLinks=['/#projects','/#selected','/content-store/#release','/content-store/#capacity','/content-store/#pl-tab-1','/content-store/#pl-tab-2','/content-store/#pl-tab-3','/content-store/#pl-tab-4','/content-store/#ownership','/actorcore/#compatibility','/notes/campaign/#try-rush','/notes/schedule/#try-planning','/1111/#entry','/notes/summer/#signals']
+for(const route of previousLinks){
+ const hash=route.split('#')[1]
+ assert.equal(vm.runInContext('initialRoute('+JSON.stringify(hash)+')',context),route)
+ assert(header.includes('id="'+hash+'"'),'Missing older reader anchor '+hash)
+}
 assert.deepEqual(options.map(o=>o.value),['',...reviewLinks])
 assert(header.includes('<article id="read-home"')&&header.indexOf('<article id="read-home"')===header.indexOf('<article id="read-'))
 for(const route of reviewLinks){
@@ -261,4 +283,4 @@ assert.equal(state['#openbar'].hidden,false)
 state['#openbar'].onclick()
 assert.equal(state.header.hidden,false)
 assert.equal(state['#openbar'].hidden,true)
-console.log('PASS V30, 30 bilingual pages, document and AI workflow shortcuts, numbered articles, sample actions, language events, videos, JS and images, review jumps, toolbar, offline navigation, contact links, image mapping, scroll restoration, viewport selector and case anchors.')
+console.log('PASS V36, 8 review links and earlier bookmarks, 6 Bus+ excerpts, ActorCore recording and real query links, four 1111 portraits, 30 bilingual pages, document and AI workflow shortcuts, numbered articles, sample actions, language events, videos, JS and images, review jumps, toolbar, offline navigation, contact links, image mapping, scroll restoration, viewport selector and case anchors.')

@@ -13,6 +13,7 @@ import newNotesStyles from './styles/new-notes.css?inline'
 import fieldStyles from './styles/field.css?inline'
 import notesStyles from './styles/notes.css?inline'
 import Workflow from './Workflow.jsx'
+import updates from './styles/collection.css?inline'
 import v8 from './styles/v8.css?inline'
 import Home from './Home.jsx'
 import ActorCore from './cases/ActorCore.jsx'
@@ -95,7 +96,7 @@ export default function App({page:initial}) {
    return ()=>{current?.link.removeAttribute("aria-current");cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule)}
  },[isCase,en])
  return <LanguageContext.Provider value={{en,alternate,toggle}}>
-   <style>{styles[page]+(isCase?reader:'')+extra+(page==='bus'?busStyles:'')+intro+v8+motionStyles+shared+notesStyles+archiveStyles+newNotesStyles+fieldStyles+(isCase?decisions:'')}</style>
+   <style>{styles[page]+(isCase?reader:'')+extra+(page==='bus'?busStyles:'')+intro+v8+motionStyles+shared+notesStyles+archiveStyles+newNotesStyles+fieldStyles+(isCase?decisions:'')+updates}</style>
    <a className="skip" href={isCase?'#overview':'#intro'}>{en?'Skip to content':'跳至主要內容'}</a>
    <i aria-hidden="true" className="read-progress"/>
    <Component/>

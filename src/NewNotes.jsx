@@ -70,7 +70,7 @@ function Trend({en}){
  const t=(zh,eng)=>en?eng:zh
  const months=en?['May–Jun','Jul','Aug','Sep']:['5–6 月','7 月','8 月','9 月']
  const data=[
-  [t('日均瀏覽與點擊','Daily views & clicks'),t('基準','Baseline'),t('上升','Up'),t('回落','Down'),null],
+  [t('App 日均瀏覽與點擊','Daily app views & clicks'),t('基準','Baseline'),t('上升','Up'),t('回落','Down'),null],
   [t('成功投遞次數','Applications sent'),null,t('基準','Baseline'),t('降幅較大','Larger drop'),null],
   [t('兼差打工職缺數','Part-time listings'),null,null,t('基準','Baseline'),t('大致持平','Steady')]
  ]
@@ -80,7 +80,7 @@ function Trend({en}){
    <tbody>{data.map(([label,...cells],i)=><tr key={i}><th scope="row">{label}</th>{cells.map((val,j)=><td key={j} className={!val?'na':j===i?'base':j===2?'down':'keep'}>{val||'—'}</td>)}</tr>)}</tbody>
   </table>
   <dl className="wn-compact">
-   <div><dt>{t('日均瀏覽與點擊','Daily views and clicks')}</dt><dd>{t('5–6 月為基準，7 月上升，8 月回落。','Up in July from May–June, then down in August.')}</dd></div>
+   <div><dt>{t('App 日均瀏覽與點擊','Daily app views and clicks')}</dt><dd>{t('5–6 月為基準，7 月上升，8 月回落。','Up in July from May–June, then down in August.')}</dd></div>
    <div><dt>{t('成功投遞次數','Completed applications')}</dt><dd>{t('8 月比 7 月少，降幅大於瀏覽與點擊。','Down from July to August, more sharply than views and clicks.')}</dd></div>
    <div><dt>{t('兼差打工職缺數','Part-time listings')}</dt><dd>{t('8 月和 9 月的職缺量大致持平。','Little change between August and September.')}</dd></div>
   </dl>
@@ -88,23 +88,19 @@ function Trend({en}){
   <p className="wn-table-caption">{t('各列從「基準」開始，依序與前一段期間比較。「—」表示未納入比較。表中呈現變化方向，沒有列出內部數值。','Each row starts at its own baseline. Later cells compare with the previous period. A dash means no comparison. Internal figures are omitted.')}</p>
  </NoteFigure>
 }
-function MonthPlan({en}){
- const plan=en?[
-  ['July','Help students find summer jobs','Highlight short-term and restaurant openings with clear shift times.'],
-  ['Early August','Find where applications fall off','Check the records, then compare application starts and completion rates before changing the form.'],
-  ['Mid-August','Help graduates tailor their résumés','Assess how AI reviews could help graduates match their experience to an opening. Track whether they apply after the review.'],
-  ['Late August to September','Work around class schedules','Highlight shifts after class, in the evenings and on weekends.'],
-  ['On return','Keep résumés current','Remind returning applicants to add recent experience without interrupting their applications.']
+function ApplicationChecks({en}){
+ const checks=en?[
+  ['Fewer starts','Are the shifts a good fit?','If completion holds steady, compare active openings and shift hours for the same role and area in July and August.'],
+  ['Lower completion rate','Can people submit?','If starts hold steady but completion falls, check where people leave and try to reproduce submission errors.'],
+  ['More report views','Do people apply next?','Compare edits and submissions after a review separately. More reports alone would leave the priority unchanged.']
  ]:[
-  ['7 月','讓學生找到合適的打工','優先呈現短期、餐飲職缺，列出班別和工作時段。'],
-  ['8 月上旬','查明應徵在哪一步減少','核對紀錄，再比較開始應徵的次數與完成率，決定是否調整應徵流程。'],
-  ['8 月中旬','協助畢業生準備履歷','評估如何用 AI 健檢協助畢業生針對職缺調整履歷，並追蹤健檢後的投遞情形。'],
-  ['8 月下旬至 9 月','配合開學後的時間找工作','把推薦重點轉向課後、晚班及假日兼職。'],
-  ['回流時','讓履歷反映近況','提醒久未更新履歷的求職者補上近期經歷，同時讓他們可以繼續應徵。']
+  ['開始應徵次數減少','班別合不合適？','完成率持平時，先挑同一區、同一職類，比較兩個月實際能投的職缺和時段。'],
+  ['應徵完成率下降','表單送得出去嗎？','開始次數差不多，完成率卻下降時，先找出求職者停在哪一欄，試著重現送出時的錯誤。'],
+  ['健檢報告瀏覽增加','看完後有投遞嗎？','分開看修改履歷和送出應徵兩件事。只知道報告看得更多，我會維持原來的開發順序。']
  ]
  return <NoteFigure className="wn-figure wn-plan">
-   <figcaption><small>02</small>{en?'My proposed summer priorities':'暑期規劃建議與提醒時機'}</figcaption>
-   <ol>{plan.map(([month,goal,plan])=><li key={month}><strong>{month}</strong><div><b>{goal}</b><p>{plan}</p></div></li>)}</ol>
+   <figcaption><small>02</small>{en?'How I’d follow up on three possible findings':'三種可能的結果，我會怎麼查下去？'}</figcaption>
+   <ol>{checks.map(([signal,ask,check])=><li key={signal}><strong>{signal}</strong><div><b>{ask}</b><p>{check}</p></div></li>)}</ol>
  </NoteFigure>
 }
 
@@ -150,7 +146,8 @@ export function ArticleFigure({article,anchor}){
   <a className="wn-case-jump" href={(en?'/en':'')+'/1111/#target'}>{en?'Try changing jobs in the mobile prototype':'在 1111 手機原型試一次改選職缺'}</a>
  </>
  if(article==='wire'&&anchor==='characters')return <Scenes en={en}/>
- if(article==='summer'&&anchor==='summer-plan')return <><Trend en={en}/><MonthPlan en={en}/></>
+ if(article==='summer'&&anchor==='signals')return <Trend en={en}/>
+ if(article==='summer'&&anchor==='summer-plan')return <ApplicationChecks en={en}/>
  if(article==='campaign'&&anchor==='scope')return <Choices en={en}/>
  if(article==='ai'&&anchor==='commitments')return <Commitment en={en}/>
  return null

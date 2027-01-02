@@ -1,0 +1,197 @@
+/* The two Reallusion case studies share these review and handoff patterns. */
+#reader :is(.asset-label,.asset-cycle,.asset-more,.asset-gates) {
+  --asset-padding:clamp(17px, 2.4vw, 28px);
+  font-size:16px;
+  line-height:1.75;
+  text-wrap:pretty;
+  scroll-margin-top:18px;
+}
+#reader :is(.asset-label,.asset-cycle,.asset-gates) h3 {
+  margin:6px 0 10px;
+  font-size:clamp(20px, 2vw, 25px);
+  line-height:1.4;
+  letter-spacing:-.015em;
+}
+#reader :is(.asset-label,.asset-cycle,.asset-more,.asset-gates) p {
+  margin:0;
+  font-size:inherit;
+  line-height:inherit;
+}
+#reader .asset-eyeline {
+  font:700 14px/1.5 var(--eng),sans-serif;
+  color:var(--copper);
+  letter-spacing:.035em;
+}
+#reader .asset-more {
+  margin:20px 0 0;
+  border-block:1px solid var(--line);
+}
+#reader .asset-more summary {
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:15px 0;
+  cursor:pointer;
+  font-weight:700;
+  line-height:1.5;
+  color:var(--copper);
+  touch-action:manipulation;
+}
+#reader .asset-more summary::-webkit-details-marker {display:none}
+#reader .asset-more summary:after {content:none}
+#reader .asset-more summary:hover {color:var(--ink)}
+#reader .asset-more summary svg {flex:none}
+#reader .asset-more[open] summary svg {transform:rotate(180deg)}
+#reader .asset-more>div {padding:0 0 15px}
+#reader .asset-rows {margin:15px 0 0}
+#reader .asset-rows>div {
+  display:grid;
+  grid-template-columns:minmax(0,23%) minmax(0,1fr);
+  gap:12px;
+  padding:13px 0;
+  border-top:1px solid var(--line);
+}
+#reader .asset-rows dt {font-weight:700}
+#reader .asset-rows dd {margin:0}
+#reader .asset-more .asset-note {font-size:14px; color:var(--dull)}
+#reader .asset-label {
+  margin-top:24px;
+  padding:var(--asset-padding);
+  background:var(--fog);
+  border-radius:16px;
+}
+#reader .asset-label>p {color:var(--dull)}
+#reader .asset-pick {display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 12px}
+#reader :is(.asset-pick,.asset-stages) button {
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  cursor:pointer;
+  gap:8px;
+  justify-content:center;
+  font:inherit;
+  font-size:15px;
+  font-weight:700;
+  line-height:1.35;
+  background:white;
+  color:var(--ink);
+  touch-action:manipulation;
+}
+#reader :is(.asset-pick,.asset-stages) button span {
+  font:700 12px var(--eng);
+  letter-spacing:.045em;
+  color:var(--dull);
+}
+#reader .asset-pick button {
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:8px 16px;
+}
+#reader :is(.asset-pick,.asset-stages) button:hover {background:var(--sand)}
+#reader .asset-pick button[aria-pressed=true] {
+  color:white;
+  background:var(--ink);
+  border-color:var(--ink);
+}
+#reader .asset-pick button[aria-pressed=true] span {color:var(--accent)}
+#reader :is(.asset-more summary,.asset-pick button,.asset-stages button):focus-visible {
+  outline:3px solid var(--copper);
+  outline-offset:3px;
+}
+#reader .asset-compare {
+  display:grid;
+  grid-template-columns:minmax(130px,.75fr) auto minmax(0,1.6fr);
+  align-items:start;
+  column-gap:clamp(14px,2vw,28px);
+  padding:clamp(14px,2vw,22px);
+  background:white;
+  border-radius:11px;
+}
+#reader .asset-compare svg {margin-top:33px;color:var(--copper)}
+#reader .asset-compare b {display:block;font-size:14px;color:var(--dull)}
+#reader .asset-compare strong {display:block;margin:5px 0;line-height:1.55;font-size:17px}
+#reader #asset-correction b {color:var(--copper)}
+#reader #asset-correction p {font-size:15px;color:var(--dull)}
+#reader .asset-gates {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(20px,3vw,36px);
+  margin-top:24px;
+}
+#reader .asset-gates>div {border-top:2px solid var(--ink);padding-top:20px}
+#reader .asset-gates h3 {margin:10px 0 6px;font-size:20px}
+#reader .asset-gates svg {color:var(--copper)}
+#reader .asset-gates p {color:var(--dull)}
+#reader .asset-cross {
+  display:inline-block;
+  margin-top:19px;
+  padding:9px 0;
+  color:var(--copper);
+  font-size:15px;
+  font-weight:700;
+  text-decoration:none;
+}
+#reader .asset-cross:is(:hover,:focus-visible) {text-decoration:underline}
+#reader .asset-cycle {
+  margin-top:24px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:hidden;
+}
+#reader .asset-stages {
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:1px;
+  background:var(--line);
+  border-bottom:1px solid var(--line);
+}
+#reader .asset-stages button {
+  flex-direction:column;
+  padding:14px 5px;
+  border:none;
+  border-radius:0;
+  gap:5px;
+  font-size:15px;
+  box-shadow:none;
+}
+#reader .asset-stages button[aria-pressed=true] {
+  color:var(--copper);
+  background:var(--sand);
+  box-shadow:inset 0 -3px var(--accent);
+}
+#reader .asset-stages button[aria-pressed=true] span {color:inherit}
+#reader .asset-stages button:focus-visible {outline-offset:-4px}
+#reader #release-stage {padding:var(--asset-padding)}
+#reader .asset-check {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  gap:18px;
+  margin-top:16px;
+  padding:15px 18px;
+  border-radius:9px;
+  background:var(--fog);
+}
+#reader .asset-check b {color:var(--copper)}
+@media(max-width:850px){
+  #reader .asset-stages {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #reader .asset-stages button {padding:11px 4px;gap:4px}
+}
+@media(max-width:590px){
+  #reader .asset-gates {grid-template-columns:minmax(0,1fr);gap:14px}
+  #reader .asset-gates>div {padding-top:14px}
+  #reader .asset-gates h3 {margin-top:0}
+  #reader .asset-gates svg {float:left;margin:2px 9px 7px 0}
+  #reader .asset-gates p {clear:both}
+  #reader .asset-rows>div,#reader .asset-check {grid-template-columns:minmax(0,1fr);gap:4px}
+  #reader .asset-pick button {flex:1 1 0;padding:8px 4px}
+  #reader .asset-compare {grid-template-columns:minmax(0,1fr);row-gap:12px}
+  #reader .asset-compare svg {display:none}
+  #reader .asset-compare #asset-correction {padding-top:10px;border-top:1px solid var(--line)}
+  #reader .asset-stages button {font-size:14px;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:no-preference){
+  #reader #release-stage>div {animation:asset-stage-enter .22s ease-out}
+  @keyframes asset-stage-enter {from {opacity:.52;transform:translateY(3px)} to {opacity:1;transform:none}}
+}

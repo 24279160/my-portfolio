@@ -2,17 +2,12 @@ import {WorkNotes} from './WorkNotes.jsx'
 import Portrait from './Portrait.jsx'
 import { useEnglish } from './language.js'
 import WorkSample from './WorkSample.jsx'
-import {useRef} from 'react'
 import SelectedWork from './SelectedWork.jsx'
 import { Greeting } from './Widgets.jsx'
 import { Header, Footer } from './SiteFrame.jsx'
 
 export default function Home(){
  const en=useEnglish()
- const sample=useRef(null)
- function tryPass(e){
-  if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey)sample.current?.()
- }
  const t=(zh,english)=>en?english:zh
  const workflow=en?'/en/workflow/':'/workflow/'
  const jobs=[
@@ -80,7 +75,7 @@ export default function Home(){
 <SelectedWork en={en}/>
 </section>
 
- <WorkSample demo={sample} onDemo={tryPass}/>
+ <WorkSample/>
  <WorkNotes/>
  </main><Footer/></div>
 }

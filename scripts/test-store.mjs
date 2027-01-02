@@ -36,7 +36,9 @@ await build({logLevel:'error',publicDir:false,plugins:[{
   if(id===resolve('src/render.jsx'))return exportsSource
   // This isolated test exercises the gallery and catalog, not the shared case header.
   if(id===resolve('src/CaseIntro.jsx'))return 'export default function CaseIntro(){return null}'
-  if(!id.endsWith('ContentStore.jsx')&&!id.endsWith('WireGallery.jsx')&&!id.endsWith('PackDirectory.jsx'))return
+  // Exercise the embedded schedule in verify-actions separately.
+  if(id===resolve('src/Planning.jsx'))return 'export default function Planning(){return null}'
+  if(!id.endsWith('ContentStore.jsx')&&!id.endsWith('WireGallery.jsx')&&!id.endsWith('AssetReviews.jsx')&&!id.endsWith('PackDirectory.jsx'))return
   return src.replace(/from '(?:react|\.\.?\/(?:language.js|Widgets.jsx))'/g,"from 'virtual:store-hooks'")
  }
 }],build:{ssr:'src/render.jsx',outDir,emptyOutDir:true,rollupOptions:{output:{entryFileNames:'handlers.mjs'}}}})

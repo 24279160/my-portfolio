@@ -262,9 +262,7 @@ nav{gap:10px}
 .sample7 .sample-head p{max-width:46em}
 .sample7 button,.sample7 input{font:inherit;color:inherit;min-width:0}
 .sample7 button{border:0;cursor:pointer;background:none;padding:0}
-.sample7 .sample-head .sample-shortcuts a,.sample7 .sample-link{display:inline-flex;align-items:center;gap:6px;color:var(--rust);font-weight:700;font-size:16px;min-height:42px}
-.sample-head .sample-shortcuts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;flex:none}
-@media(min-width:761px){.sample-head .sample-shortcuts{flex-direction:column;align-items:flex-start}}
+.sample7 .sample-link{display:inline-flex;align-items:center;gap:6px;color:var(--rust);font-weight:700;font-size:16px;min-height:42px}
 .sample7 a:hover,.sample7 button.sample-link:hover{text-decoration:underline;text-underline-offset:5px}
 .sample-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:31px}
 .sample7 .sample-tabs button{display:flex;align-items:center;justify-content:center;gap:10px;border-bottom:2px solid #dce1e8;padding:14px 6px;font-size:16px;font-weight:650;color:var(--ink2)}
@@ -313,7 +311,6 @@ nav{gap:10px}
 }
 @media(max-width:670px){
  #landing .sample-head{display:block}
- #landing .sample-head .sample-shortcuts a{margin-top:9px}
  .sample-tabs{margin-top:14px}
  .sample7 .sample-tabs button{font-size:13px;padding:11px 2px}
  #landing[lang=en] .sample-tabs button{font-size:12px;overflow-wrap:anywhere}

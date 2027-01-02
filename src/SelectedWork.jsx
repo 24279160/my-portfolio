@@ -1,8 +1,52 @@
+import {useEffect, useRef} from 'react'
 import { JobArt } from './JobArt'
 
+// The hit area stays put. Measure the wrapper so a moving tag cannot repel itself.
+function Strengths({items}){
+ const row=useRef(null)
+ useEffect(()=>{
+  const root=row.current,card=root.closest('.cover-link')
+  const fine=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)')
+  let frame=0,x,y
+  const wrappers=Array.from(root.children)
+  function reset(){
+   cancelAnimationFrame(frame)
+   frame=0
+   for(const wrap of wrappers)wrap.style.removeProperty('--escape')
+  }
+  function paint(){
+   frame=0
+   const rects=wrappers.map(w=>w.getBoundingClientRect())
+   rects.forEach((box,i)=>{
+    const dx=box.left+box.width/2-x,dy=box.top+box.height/2-y
+    const d=Math.hypot(dx,dy), falloff=Math.max(0,1-d/120)**1.35
+    const lift=dy===0?(i===1?1:-1):Math.sign(dy)
+    const sx=dx/Math.max(18,d)*12*falloff
+    const sy=lift*(8+4*Math.abs(dy)/Math.max(15,d))*falloff
+    wrappers[i].style.setProperty('--escape','translate('+sx.toFixed(1)+'px,'+sy.toFixed(1)+'px)')
+   })
+  }
+  function move(e){
+   if(!fine.matches||e.pointerType==='touch')return
+   x=e.clientX;y=e.clientY
+   if(!frame)frame=requestAnimationFrame(paint)
+  }
+  const events=[[card,'pointermove',move],[card,'pointerleave',reset],[card,'pointercancel',reset],[window,'blur',reset],[window,'scroll',reset],[fine,'change',reset]]
+  for(const [o,t,fn] of events)o.addEventListener?.(t,fn,{passive:true})
+  return ()=>{reset();for(const [o,t,fn] of events)o.removeEventListener?.(t,fn)}
+ },[items])
+ return <div className="case-strengths" ref={row}>{items.map(item=><span key={item}><span>{item}</span></span>)}</div>
+}
 export default function SelectedWork({en}){
  const t=(zh,eng)=>en?eng:zh
  const manager=t('甲尚 · 商品化經理','Reallusion · Commercialization Manager')
+ const strengths={
+  actor:t(['AI 搜尋','產品規劃','資訊架構'],['AI search','Product planning','Information architecture']),
+  store:t(['商品策略','多專案管理','資源協調'],['Product strategy','Multi-project planning','Team coordination']),
+  xr:t(['需求訪談','系統整合','專案驗收'],['Interviews','Integration','Acceptance']),
+  job:t(['產品策略','數據分析','AI 應用'],['Product strategy','Analytics','Applied AI']),
+  bus:t(['使用者研究','UX 設計','易用性測試'],['Research','UX design','Usability testing'])
+ }
  const cards=[
   {id:'actor',name:'ActorCore',period:'2025.02 – 2026.03',role:manager,
    title:t('AI 搜尋與 3D 素材探索','Finding 3D assets by scene'),
@@ -16,7 +60,7 @@ export default function SelectedWork({en}){
   {id:'store',name:'Content Store',period:'2024.10 – 2026.03',role:manager,
    title:t('3D 商品企劃與系列上市','Launching 3D asset packs'),
    context:t('同一批特技動作，依格鬥、特勤和爆炸場景分成三款商品，方便創作者按鏡頭選材。','We grouped one stunt collection into three packs for fights, tactical scenes and explosions.'),
-   facts:[t('規劃收錄內容、命名、商品頁及示範片。','Defined pack contents, naming, product pages and demo concepts.'),
+   facts:[t('規劃商品內容與示範片，協調多案的製作、審稿與上架時程。','Planned pack contents and demos, coordinating production, reviews and release dates across projects.'),
     t('營運、3D 團隊與海外創作者。','Operations, 3D artists and overseas creators.'),
     t('負責的 10 多個商品頁全數如期上架。','All 10+ pages I planned launched on schedule.')],
    cover:'/images/alien.jpg',preview:'/images/stunts.webp',alt:t('HD Alien Mixer 角色展示','HD Alien Mixer character lineup'),
@@ -57,6 +101,7 @@ export default function SelectedWork({en}){
     </div>
     <div className="number" id={'case-label-'+card.id}><em aria-hidden="true">0{i+1}</em>{card.name}</div>
     <h3 id={'case-title-'+card.id}>{card.title}<span className="action-arrow" aria-hidden="true">↗</span></h3>
+   <Strengths items={strengths[card.id]}/>
    <div className="work-meta"><span>{card.period}</span>{card.role}</div>
    <p>{card.context}</p>
    <ul>{card.facts.map((fact,j)=><li key={j}><strong>{keys[j]}</strong>{fact}</li>)}</ul>

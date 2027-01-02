@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>鄭人豪｜完整作品集 V30</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>鄭人豪｜完整作品集 V36</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#eef1f4;color:#141e2d;font:14px "PingFang TC","Microsoft JhengHei",Arial,sans-serif}
@@ -45,7 +45,7 @@ button:focus-visible,#changes:focus-visible{outline:3px solid #a44305;outline-of
 }
 </style></head>
 <body>
-<header hidden><b id="version">完整作品集 V30</b>
+<header hidden><b id="version">完整作品集 V36</b>
 <nav aria-label="切換預覽寬度"><button data-width="100%" aria-pressed="true">全寬</button><button data-width="768px" aria-pressed="false">平板 768</button><button data-width="390px" aria-pressed="false">手機 390</button><button data-width="320px" aria-pressed="false">小螢幕 320</button></nav>
 <span id="width"></span><button id="closebar">隱藏工具列</button></header>
 <main><noscript>請以支援 JavaScript 的瀏覽器開啟這份本機預覽。</noscript></main>
@@ -53,16 +53,14 @@ button:focus-visible,#changes:focus-visible{outline:3px solid #a44305;outline-of
  <button id="back" disabled>← 返回</button>
  <select id="changes" aria-label="前往本次修改">
   <option value="" disabled selected data-en="Changes">本次修改</option>
-  <option value="/1111/#job-priorities" data-en="1111 · Summer priorities">1111｜暑期需求排序</option>
-  <option value="/1111/#entry" data-en="1111 · AI review">1111｜健檢入口</option>
-  <option value="/1111/#interactive" data-en="1111 · Job picker">1111｜試用職缺改選</option>
-  <option value="/1111/#reminder" data-en="1111 · Returning applicants">1111｜更新提醒與企業價值</option>
-  <option value="/1111/#interactive2" data-en="1111 · Reminders">1111｜試用更新提醒</option>
-  <option value="/1111/#delivery" data-en="1111 · Release checks">1111｜交付與驗收</option>
-  <option value="/1111/#evaluation" data-en="1111 · Evaluation">1111｜成效驗證</option>
-  <option value="/notes/summer/#signals" data-en="03 · Application data">03 暑期策略｜判讀投遞數據</option>
-  <option value="/notes/summer/#summer-plan" data-en="03 · Summer plan">03 暑期策略｜規劃時間表</option>
-  <option value="/notes/summer/#decision" data-en="03 · Prioritization">03 暑期策略｜優先順序</option>
+  <option value="/actorcore/#context" data-en="ActorCore · Guided store recording">ActorCore｜三步商城導覽</option>
+  <option value="/actorcore/#annotation" data-en="ActorCore · Adding context to Deep Search">ActorCore｜搜尋情境與動作標註</option>
+  <option value="/actorcore/#offer-editor" data-en="ActorCore · Edit the offer page">ActorCore｜活動頁後台</option>
+  <option value="/actorcore/#search" data-en="ActorCore · Search bar walkthrough">ActorCore｜搜尋欄的三個提示</option>
+  <option value="/1111/#job-features" data-en="1111 · Four job search situations">1111｜四位求職者的使用情境</option>
+  <option value="/1111/#job-priorities" data-en="1111 · Summer priorities">1111｜暑期產品策略</option>
+  <option value="/bus-plus/#research" data-en="Bus+ · Rider interviews">Bus+｜訪談回饋與通勤時間</option>
+  <option value="/bus-plus/#revision" data-en="Bus+ · Usability tests and revisions">Bus+｜測試回饋與班次卡修訂</option>
  </select>
  <button id="openbar" hidden>預覽工具</button>
  <button id="gohome">首頁</button>
@@ -102,14 +100,14 @@ const base='https://portfolio.invalid'
 const changes=one('#changes')
 function localize(en){
  document.documentElement.lang=en?'en':'zh-Hant-TW'
- document.title=en?'Ren Hao Zheng | Portfolio V30':'鄭人豪｜完整作品集 V30'
+ document.title=en?'Ren Hao Zheng | Portfolio V36':'鄭人豪｜完整作品集 V36'
  one('#shortcuts').setAttribute('aria-label',en?'Preview shortcuts':'預覽捷徑')
  changes.setAttribute('aria-label',en?'Jump to a change':'前往本次修改')
  for(const option of changes.options){
   option.dataset.zh??=option.textContent
   option.textContent=en?option.dataset.en:option.dataset.zh
  }
- const labels={'#go-projects':['文件範例','Samples'],'#go-workflow':['AI 協作','AI workflow'],'#go-notes':['全部筆記','All notes'],'#gohome':['首頁','Home'],'#version':['完整作品集 V30','Portfolio V30'],'#back':['← 返回','← Back'],'#closebar':['隱藏工具列','Hide bar'],'#openbar':['預覽工具','Tools']}
+ const labels={'#go-projects':['文件範例','Samples'],'#go-workflow':['AI 協作','AI workflow'],'#go-notes':['全部筆記','All notes'],'#gohome':['首頁','Home'],'#version':['完整作品集 V36','Portfolio V36'],'#back':['← 返回','← Back'],'#closebar':['隱藏工具列','Hide bar'],'#openbar':['預覽工具','Tools']}
  for(const [key,pair] of Object.entries(labels))if(one(key))one(key).textContent=pair[+en]
  one('nav').setAttribute('aria-label',en?'Preview width':'切換預覽寬度')
  document.querySelectorAll('button[data-width]').forEach((b,i)=>b.textContent=(en?['Full','Tablet 768','Phone 390','Small 320']:['全寬','平板 768','手機 390','小螢幕 320'])[i])
@@ -143,7 +141,9 @@ function jump(id,y){
  }
  if(typeof y==='number'){frame.contentWindow.scrollTo(0,y);return}
  const target=doc.getElementById(/^pass-(?:invite|short)$/.test(id)?'pass-demo':id)
- if(target){target.scrollIntoView({block:'start'});if(!target.hasAttribute('tabindex'))target.tabIndex=-1;target.focus({preventScroll:true})}
+ if(target){
+  if(/^pl-tab-[0-4]$/.test(id))target.click?.()
+  if(target.tagName==='DETAILS')target.open=true;target.scrollIntoView({block:'start'});if(!target.hasAttribute('tabindex'))target.tabIndex=-1;target.focus({preventScroll:true})}
  else frame.contentWindow.scrollTo(0,0)
 }
 function navigate(path,isBack=false,y){
@@ -243,10 +243,12 @@ one('#closebar').onclick=()=>{one('header').hidden=true;one('#openbar').hidden=f
 one('#openbar').onclick=()=>{one('header').hidden=false;one('#openbar').hidden=true;one('#closebar').focus()}
 window.addEventListener('resize',titleWidth)
 function initialRoute(entry){
- if(!entry)return '/1111/'
- if(entry==='projects')return '/#projects'
+ if(!entry)return '/'
+ // Keep bookmarks from previous previews without cluttering the change menu.
+ const previousTargets=['/#projects','/#selected','/content-store/#release','/content-store/#capacity','/content-store/#pl-tab-1','/content-store/#pl-tab-2','/content-store/#pl-tab-3','/content-store/#pl-tab-4','/content-store/#ownership','/actorcore/#compatibility','/notes/campaign/#try-rush','/notes/schedule/#try-planning','/1111/#entry','/notes/summer/#signals']
+ for(const route of previousTargets)if(route.endsWith('#'+entry))return route
  for(const option of changes.options)if(option.value.endsWith('#'+entry))return option.value
- const routes={'01':'/notes/prd/','02':'/notes/wire-stunts/','03':'/notes/summer/','04':'/notes/campaign/','05':'/notes/ai/','07':'/notes/interviews/','08':'/notes/schedule/',methods:'/#methods',notes:'/notes/',workflow:'/workflow/',home:'/'}
+ const routes={planning:'/content-store/#capacity','01':'/notes/prd/','02':'/notes/wire-stunts/','03':'/notes/summer/','04':'/notes/campaign/','05':'/notes/ai/','07':'/notes/interviews/','08':'/notes/schedule/',methods:'/#methods',notes:'/notes/',workflow:'/workflow/',home:'/'}
  if(Object.hasOwn(routes,entry))return routes[entry]
  if(sampleHash({pathname:'/',hash:'#'+entry}))return '/#'+entry
  return entry.startsWith('/')&&Object.hasOwn(data.pages,entry.split(/[?#]/)[0])?entry:'/'
